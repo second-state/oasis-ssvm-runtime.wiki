@@ -1,5 +1,3 @@
-# Deploy SSVM Runtime on Oasis Amber Network
-
 ## Requirements
 
 - You need to have a entity with some stake.
