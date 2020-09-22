@@ -150,7 +150,7 @@ make
 ```
 
 ## Requirements before setting up a new compute node
-
+- You must create your own entity first. If you don't have an entity, please follow the [Oasis Official Guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/running-a-node#creating-your-entity) to generate one.
 - You must send your entity id to us. This information is required to register for the allowlist of joining our ParaTime.
 - You need to have an entity with some stake.
 - To add compute nodes to your entity, you must have 100 AMBER in stake per node.
