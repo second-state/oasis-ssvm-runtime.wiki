@@ -149,16 +149,16 @@ make symlink-artifacts OASIS_CORE_SRC_PATH=../oasis-core
 make
 ```
 
-## Requirements before setting up your compute node
+## Requirements before setting up a new compute node
 
+- You must send your entity id to us. This information is required to register for the allowlist of joining our ParaTime.
 - You need to have an entity with some stake.
-- To deploy runtimes on Amber Network, you need to have 10000 AMBER in stake per runtime.
-- To add nodes to your runtime, you need to have 100 AMBER in stake per node.
-- For example, to check status of account `oasis1qrmeqm709yht440e2ypf672p3h2r3gteyqyn6wcp`, use:
+- To add compute nodes to your entity, you must have 100 AMBER in stake per node.
+- If you have no idea about your stack status, use the following command to get the escrow information:
 
 ```
 oasis-node stake account info -a unix:/path/to/internal.sock \
-  --stake.account.address oasis1qrmeqm709yht440e2ypf672p3h2r3gteyqyn6wcp
+  --stake.account.address your_account_address
 
 (output below)
 General Account:
@@ -173,61 +173,23 @@ Escrow Account:
     Total Shares: 0
 ```
 
-## Register Runtime
-
-- Choose a runtime ID you'd like to use. Make sure your runtime ID follows [Runtime ID Spec](https://github.com/oasisprotocol/oasis-core/blob/master/docs/runtime/identifiers.md).
-- You can use `--runtime.genesis.state` option to initialize your runtime state.
-- Run the following commands on your validator node with enough stake:
-
-```
-export ENTITY_ID=<YOUR_ENTITY_ID>
-export RUNTIME_ID=<YOUR_RUNTIME_ID>
-export NONCE=<YOUR_NONCE>
-export ENTITY_DIR=/path/to/entity/
-export GENESIS_JSON=/path/to/genesis.json
-export OUTPUT_TX=/path/to/register_runtime.tx
-
-oasis-node registry runtime gen_register \
-  --transaction.fee.gas 10000 \
-  --transaction.fee.amount 0 \
-  --transaction.file $OUTPUT_TX \
-  --transaction.nonce $NONCE \
-  --genesis.file $GENESIS_JSON \
-  --signer.backend file \
-  --signer.dir $ENTITY_DIR \
-  --runtime.id $RUNTIME_ID \
-  --runtime.kind compute \
-  --runtime.executor.group_size 1 \
-  --runtime.merge.group_size 1 \
-  --runtime.txn_scheduler.group_size 1 \
-  --runtime.storage.group_size 1 \
-  --runtime.admission_policy entity-whitelist \
-  --runtime.admission_policy_entity_whitelist $ENTITY_ID \
-  --debug.dont_blame_oasis \
-  --debug.allow_test_keys \
-  --runtime.genesis.state /path/to/oasis_genesis_testing.json
-
-oasis-node consensus submit_tx \
-    --transaction.file $OUTPUT_TX \
-    --address unix:/path/to/internal.sock
-```
-
 ## Run a Runtime Node
 
 - Make sure you should use proper IP for `$EXTERNAL_IP`.
 - Your `$EXTERNAL_IP:9100` should be able to connect by gateway.
-- If you have multiple runtime nodes, your `$EXTERNAL_IP:9200` should be able to connect by other runtime nodes.
+- Your `$EXTERNAL_IP:9200` should be able to connect by other runtime nodes.
+- Your `$EXTERNAL_IP:26656` should be able to connect by tendermint.
 
 ```
 export ENTITY_ID=<YOUR_ENTITY_ID>
-export RUNTIME_ID=<YOUR_RUNTIME_ID>
+export RUNTIME_ID=<SSVM_RUNTIME_ID, see the specification in the bottom of this wiki>
 export NONCE=<YOUR_NONCE>
 export EXTERNAL_IP=<YOUR_EXTERNAL_IP>
 export ENTITY_JSON=/path/to/entity/entity.json
 export GENESIS_JSON=/path/to/genesis.json
 export RUNTIME_BINARY=/path/to/oasis-ssvm-runtime
 export DATA_DIR=/path/to/runtime-node/
-export SEED_NODE_ADDRESS=902521223C5095D74CF97E6CEE86A85038467547@34.86.145.181:26656
+export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 
 mkdir -m 0700 $DATA_DIR
 oasis-node \
@@ -368,7 +330,7 @@ node completed initial syncing
 
 ## Run Gateway and Connect to Runtime Node
 
-- First, make sure your gatewy can connect to you runtime node:
+- First, make sure your gateway can connect to you runtime node:
 
 ```
 nc -vz <EXTERNAL_IP> 9100
