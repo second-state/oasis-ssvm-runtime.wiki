@@ -1,9 +1,9 @@
 # NOTICE
-The following guide is based on Oasis **TEST** network. If you are looking for a guide to deploy ParaTime on the Oasis **Mainnet**, please refer to this document instead.
+The following guide is based on the Oasis **TEST** network. If you are looking for a guide to deploy ParaTime on the Oasis **Mainnet beta**, please refer to [this document](https://github.com/second-state/oasis-ssvm-runtime/wiki/SSVM-ParaTime-node-operator-on-Oasis-MAINNET-beta-network) instead.
 
 # Overview
 
-In this guide, you will deploy two different nodes including (a) one runtime node which runs SSVM runtime and (b) one client node which provides JSONRPC gateway and websocket to your web3 client. 
+In this guide, you will deploy two different nodes including (a) one runtime node which runs SSVM runtime and (b) one client node which provides JSONRPC gateway and WebSocket to your web3 client. 
 
 # Current TEST network parameters
 - RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff01`
@@ -73,7 +73,7 @@ The **entity id** is required. We must add your entity id to our ParaTime allowl
 ## Requirements before setting up a new runtime node
 - You must create your own entity first. If you don't have an entity, please follow the [Oasis Official Guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/running-a-node#creating-your-entity) to generate one.
 - You must submit your entity id to us. This information is required to register for the allowlist of joining our ParaTime.
-- To run one runtime node, you must have 100 TEST token in stack. This is limited by oasis-genesis, 100 TEST per runtime node.
+- To run one runtime node, you must have 100 TEST token to stack. This is limited by oasis-genesis, 100 TEST per runtime node.
 - You can use the following command to get your escrow information and NONCE:
 
 ```
@@ -96,7 +96,7 @@ Escrow Account:
 ## Run a Runtime Node
 
 - Make sure you should use proper IP for `$EXTERNAL_IP`.
-- Your `$EXTERNAL_IP:9100` should be able to connect by gateway.
+- Your `$EXTERNAL_IP:9100` should be able to connect by the gateway.
 - Your `$EXTERNAL_IP:9200` should be able to connect by other runtime nodes.
 - Your `$EXTERNAL_IP:26656` should be able to connect by tendermint.
 
@@ -235,13 +235,13 @@ oasis-node control is-synced -a unix:/path/to/internal.sock
 node completed initial syncing
 ```
 
-If your runtime nodes is synced and registered, please wait about an epoch time to join the consensus if your nodes are selected by the oasis consensus layer.
+After your runtime nodes are synced and registered, please wait about an epoch time to join the consensus if your nodes are selected by the oasis consensus layer.
 
 # For setting up a client node for the JSONRPC gateway
 
 ## Environment Setup
 
-On client node, you only need the `oasis-core`, `libssvm-evmc.so`, and `gateway`.
+On the client node, you only need the `oasis-core`, `libssvm-evmc.so`, and `gateway`.
 We provide pre-built binaries for Ubuntu 18.04 or 20.04.
 
 ### Get SSVM
