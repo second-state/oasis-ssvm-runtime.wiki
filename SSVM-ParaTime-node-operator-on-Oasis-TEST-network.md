@@ -1,34 +1,23 @@
-# TOC
-- [NOTICE](#notice)
-- [Overview](#overview)
-- [Current TEST network parameters](#current-test-network-parameters)
-- [For setting up a runtime node](#for-setting-up-a-runtime-node)
-  * [Environment Setup](#environment-setup)
-    + [Get SSVM](#get-ssvm)
-    + [Get oasis-core, testnet genesis, and oasis-ssvm-runtime](#get-oasis-core--testnet-genesis--and-oasis-ssvm-runtime)
-    + [Create your entity if you don't have one](#create-your-entity-if-you-don-t-have-one)
-    + [The file structure](#the-file-structure)
-  * [Requirements before setting up a new runtime node](#requirements-before-setting-up-a-new-runtime-node)
-  * [Run a Runtime Node](#run-a-runtime-node)
-  * [Update your Entity Registration](#update-your-entity-registration)
-  * [Check Your Runtime & Node Status](#check-your-runtime---node-status)
-- [For setting up a client node for the JSONRPC gateway](#for-setting-up-a-client-node-for-the-jsonrpc-gateway)
-  * [Environment Setup](#environment-setup-1)
-    + [Get SSVM](#get-ssvm-1)
-    + [Get latest oasis-core, testnet genesis, and oasis-ssvm-runtime](#get-latest-oasis-core--testnet-genesis--and-oasis-ssvm-runtime)
-    + [The file structure](#the-file-structure-1)
-  * [Run a client node and gateway](#run-a-client-node-and-gateway)
-    + [Create config.lightweight.yml in your/testnet/folder](#create-configlightweightyml-in-your-testnet-folder)
-    + [Run client node](#run-client-node)
-    + [Run gateway in another window](#run-gateway-in-another-window)
-
-
 # NOTICE
 The following guide is based on the Oasis **TEST** network. If you are looking for a guide to deploy ParaTime on the Oasis **Mainnet beta**, please refer to [this document](https://github.com/second-state/oasis-ssvm-runtime/wiki/SSVM-ParaTime-node-operator-on-Oasis-MAINNET-beta-network) instead.
 
 # Overview
 
 In this guide, you will deploy two different nodes including (a) one runtime node which runs SSVM runtime and (b) one client node which provides JSONRPC gateway and WebSocket to your web3 client. 
+
+
+# TOC
+- [Current TEST network parameters](#current-test-network-parameters)
+- [For setting up a runtime node](#for-setting-up-a-runtime-node)
+  * [Environment Setup](#environment-setup)
+  * [Requirements before setting up a new runtime node](#requirements-before-setting-up-a-new-runtime-node)
+  * [Run a Runtime Node](#run-a-runtime-node)
+  * [Update your Entity Registration](#update-your-entity-registration)
+  * [Check Your Runtime & Node Status](#check-your-runtime---node-status)
+- [For setting up a client node for the JSONRPC gateway](#for-setting-up-a-client-node-for-the-jsonrpc-gateway)
+  * [Environment Setup](#environment-setup-1)
+  * [Run a client node and gateway](#run-a-client-node-and-gateway)
+
 
 # Current TEST network parameters
 - RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff01`
