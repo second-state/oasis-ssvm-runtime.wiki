@@ -16,9 +16,7 @@ In this guide, you will deploy two different nodes including (a) one runtime nod
 
 We provide pre-built binaries for Ubuntu 18.04 or 20.04.
 
-### Get pre-built binaries of SSVM, oasis-core, and oasis-ssvm-runtime
-
-#### SSVM
+### Get SSVM
 
 The `libssvm-evmc.so` must be put into `/ssvm` folder.
 
@@ -28,17 +26,19 @@ mkdir /ssvm \
     && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
 ```
 
-#### Get latest oasis-core, testnet genesis, and oasis-ssvm-runtime
+### Get oasis-core, testnet genesis, and oasis-ssvm-runtime
 
 ```bash
 mkdir /path/to/your/testnet/folder
 cd /path/to/your/testnet/folder
 
-# Oasis-Core and Oasis genesis.json
+# Oasis-Core
 wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11/oasis_core_20.11_linux_amd64.tar.gz
 tar zxvf oasis_core_20.11_linux_amd64.tar.gz
 cp oasis_core_20.11_linux_amd64/oasis-node ./
 rm -r oasis_core_20.11_linux_amd64 oasis_core_20.11_linux_amd64.tar.gz
+
+# Testnet genesis
 wget https://github.com/oasisprotocol/public-testnet-artifacts/releases/download/2020-09-15/genesis.json
 
 # oasis-ssvm-runtime
@@ -47,14 +47,14 @@ tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
 
-#### Create your entity if you don't have one
+### Create your entity if you don't have one
 
 Please refer to the [Oasis: Create your entity guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator#creating-your-entity) to generate your own entity.
 
 The **entity id** is required. We must add your entity id to our ParaTime allowlist to make sure you have the permission to run a runtime node.
 
 
-#### The file structure
+### The file structure
 
 ```bash
 /ssvm/libssvm-evmc.so
@@ -135,7 +135,7 @@ $HOME/testnet/oasis-node \
   --worker.p2p.addresses $EXTERNAL_IP:9200
 ```
 
-After running runtime node, your runtime node ID will be at `$DATA_DIR/identity_pub.pem`
+After running runtime node, your runtime node ID will be generated automatically at `$DATA_DIR/identity_pub.pem`
 
 ```
 cat $DATA_DIR/identity_pub.pem
