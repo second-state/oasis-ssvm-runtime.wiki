@@ -1,5 +1,5 @@
 # NOTICE
-The following guide is based on Oasis **MAINNET** network. If you are looking for a guide to deploy ParaTime on the Oasis **TEST** network, please refer to [this document](https://github.com/second-state/oasis-ssvm-runtime/wiki/ParaTime-node-operator-on-TEST-network) instead.
+The following guide is based on Oasis **MAINNET** beta network. If you are looking for a guide to deploy ParaTime on the Oasis **TEST** network, please refer to [this document](https://github.com/second-state/oasis-ssvm-runtime/wiki/ParaTime-node-operator-on-TEST-network) instead.
 
 The network parameters of SSVM ParaTime on Oasis Mainnet beta will be announced at **2020/10/05 16:00 UTC**. Please notice that this is ***NOT a production version of ParaTime***. We will run the SSVM ParaTime beta for several weeks before we launch the production version.
 
