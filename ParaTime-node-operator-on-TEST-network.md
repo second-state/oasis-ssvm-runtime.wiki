@@ -241,60 +241,96 @@ If your runtime nodes is synced and registered, please wait about an epoch time 
 
 ## Environment Setup
 
-On client node, you only need the `oasis-core`, 
+On client node, you only need the `oasis-core`, `libssvm-evmc.so`, and `gateway`.
 We provide pre-built binaries for Ubuntu 18.04 or 20.04.
 
-#### Get latest oasis-core, testnet genesis, and oasis-ssvm-runtime
+### Get SSVM
+
+The `libssvm-evmc.so` must be put into `/ssvm` folder.
 
 ```bash
-mkdir /path/to/your/testnet/folder
-cd /path/to/your/testnet/folder
+mkdir /ssvm \
+    && cd /ssvm \
+    && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
+```
 
-# Oasis-Core and Oasis genesis.json
+### Get latest oasis-core, testnet genesis, and oasis-ssvm-runtime
+```bash
+# oasis-node
 wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11/oasis_core_20.11_linux_amd64.tar.gz
 tar zxvf oasis_core_20.11_linux_amd64.tar.gz
 cp oasis_core_20.11_linux_amd64/oasis-node ./
 rm -r oasis_core_20.11_linux_amd64 oasis_core_20.11_linux_amd64.tar.gz
+
+# genesis
 wget https://github.com/oasisprotocol/public-testnet-artifacts/releases/download/2020-09-15/genesis.json
 
-# oasis-ssvm-runtime
+# oasis-ssvm-runtime and gateway
 wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.1.0/oasis-ssvm-runtime.tgz
 tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
 
-#### Create your entity if you don't have one
-
-Please refer to the [Oasis: Create your entity guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator#creating-your-entity) to generate your own entity.
-
-The **entity id** is required. We must add your entity id to our ParaTime allowlist to make sure you have the permission to run a runtime node.
-
-
-#### The file structure
+### The file structure
 
 ```bash
 /ssvm/libssvm-evmc.so
 
 /path/to/your/testnet/folder
-├── entity 
-│   ├── entity.json
-│   ├── entity.pem
-│   └── entity_genesis.json
 ├── genesis.json
 ├── gateway
 ├── oasis-node
 └── oasis-ssvm-runtime
 ```
 
-## Run a client node
+## Run a client node and gateway
 
-If your want to expose your gateway, add `--interface 0.0.0.0` if your want to expose your gateway and also expose 8545 port in your firewall.
+### Create config.lightweight.yml in your/testnet/folder
 
+```yml
+datadir: /path/to/your/testnet/data_dir
+log:
+  level: warn
+  format: json
+  file: /path/to/your/log
+genesis:
+  file: /path/to/your/testnet/genesis.json
+storage:
+  backend: client
+grpc:
+  log:
+    debug: true
+runtime:
+  supported: "<RUNTIME_ID>"
+  history:
+    tag_indexer:
+      backend: bleve
+worker:
+  p2p:
+    enabled: true
+consensus:
+  tendermint:
+    core:
+      listen_address: tcp://0.0.0.0:26656
+    p2p:
+      seed:
+        - "<OASIS_SEED_NODE_ADDRESS>"
 ```
+
+### Run client node
+
+```bash
+# run node
+oasis-node --config ./config.lightweight.yml
+```
+
+### Run gateway in another window
+
+```bash
+# run gateway
 export RUNTIME_ID=<RUNTIME_ID>
-/path/to/gateway \
-    --node-address unix:/path/to/internal.sock \
-    --runtime-id $RUNTIME_ID
+gateway \
+  --interface 0.0.0.0 \ # Remove this line, if you don't want to expose your gateway.
+  --node-address unix:./node/internal.sock \
+  --runtime-id $RUNTIME_ID
 ```
-
-## TEST YOUR GATEWAY
