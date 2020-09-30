@@ -1,157 +1,65 @@
-## Environment Setup
-You can pull our official docker image or install the dependencies manually.
+# NOTICE
+The following guide is based on Oasis **TEST** network. If you are looking for a guide to deploy ParaTime on the Oasis **Mainnet**, please refer to this document instead.
 
-### Use our docker image
+# Environment Setup
 
-#### Get latest docker image
+We provide pre-built binaries for Ubuntu 18.04 or 20.04.
+
+## Get pre-built binaries of SSVM, oasis-core, and oasis-ssvm-runtime
+
+### SSVM
+
+The `libssvm-evmc.so` must be put into `/ssvm` folder.
+
 ```bash
-docker pull secondstate/oasis-ssvm
-```
-
-#### Get latest oasis-core & oasis-ssvm-runtime
-```bash
-git clone https://github.com/oasisprotocol/oasis-core.git --branch v20.9
-git clone https://github.com/second-state/oasis-ssvm-runtime.git --branch ssvm
-```
-
-#### Launch environment
-```bash
-docker run -it \
-  --name oasis-ssvm \
-  --security-opt apparmor:unconfined \
-  --security-opt seccomp=unconfined \
-  -e OASIS_UNSAFE_SKIP_AVR_VERIFY=1 \
-  -e OASIS_UNSAFE_SKIP_KM_POLICY=1 \
-  -v $(pwd):/root/code \
-  -w /root/code \
-  secondstate/oasis-ssvm \
-  bash
-```
-
-#### Build oasis-core & oasis-ssvm-runtime
-```bash
-cd ~/code/oasis-ssvm-runtime
-rustup target add x86_64-fortanix-unknown-sgx
-make -C ../oasis-core
-make symlink-artifacts OASIS_CORE_SRC_PATH=../oasis-core
-make
-```
-
-#### Check results
-- After compilation, you'll get the following binaries:
-    - `oasis-core/go/oasis-node/oasis-node`
-    - `oasis-ssvm-runtime/target/default/debug/gateway`
-    - `oasis-ssvm-runtime/target/default/debug/oasis-ssvm-runtime`
-
-### Setup environment manually
-
-#### Install dependencies
-```bash
-export GO_VERSION=1.15.1
-export GO_PROTOC_VERSION=3.6.1
-export GO_PROTOC_GEN_GO_VERSION=1.21.0
-export GOLANGCILINT_VERSION=1.28.2
-export GOCOVMERGE_VERSION=b5bfa59ec0adc420475f97f89b58045c721d761c
-export GOFUMPT_VERSION=abc0db2c416aca0f60ea33c23c76665f6e7ba0b6
-export RUST_NIGHTLY_VERSION=2020-08-29
-
-export DEBIAN_FRONTEND=noninteractive
-
-apt-get update -qq && apt-get upgrade -qq && apt-get install -qq \
-    build-essential git gdb cmake \
-    curl wget unzip \
-    pkg-config software-properties-common \
-    python python-pyelftools \
-    # for gitlint
-    python-pip \
-    # for rust openssl
-    libssl-dev libcurl4-openssl-dev \
-    # for benchmarks
-    python3-prometheus-client \
-    # for seccomp Go bindings support
-    libseccomp-dev \
-    # for bubblewrap
-    libcap2 && \
-    apt-get autoclean && apt-get autoremove && rm -rf /var/cache/apt/archives/* && \
-    # for linting Git commits
-    pip install gitlint
-
-export GOPATH="/go"
-export PATH="${HOME}/.cargo/bin:/go/bin:/usr/local/go/bin:${PATH}"
-
-# Install protobuf (apt system v3.0 fails to compile our protos).
-wget https://github.com/google/protobuf/releases/download/v${GO_PROTOC_VERSION}/protoc-${GO_PROTOC_VERSION}-linux-x86_64.zip && \
-    unzip protoc-${GO_PROTOC_VERSION}-linux-x86_64.zip -x readme.txt -d /usr && \
-    rm protoc-${GO_PROTOC_VERSION}-linux-x86_64.zip && \
-    chmod a+rx /usr/bin/protoc
-
-# Install Rust.
-curl "https://sh.rustup.rs" -sfo rustup.sh && \
-    sh rustup.sh -y --default-toolchain nightly-${RUST_NIGHTLY_VERSION} && \
-    rustup target add x86_64-fortanix-unknown-sgx && \
-    rustup component add rustfmt && \
-    cargo install --version 0.4.0 fortanix-sgx-tools && \
-    cargo install --version 0.8.2 sgxs-tools && \
-    cargo install cargo-audit
-
-# Install Go and utilities.
-wget https://dl.google.com/go/go${GO_VERSION}.linux-amd64.tar.gz && \
-    tar -C /usr/local -xzf go${GO_VERSION}.linux-amd64.tar.gz && \
-    rm go${GO_VERSION}.linux-amd64.tar.gz && \
-    mkdir -p /go/bin && \
-    # Install a specific version of protoc-gen-go.
-    GO111MODULE=on go get google.golang.org/protobuf/cmd/protoc-gen-go@v${GO_PROTOC_GEN_GO_VERSION} && \
-    go get github.com/golang/protobuf/protoc-gen-go && \
-    # Install golangci-lint.
-    curl -sfL https://install.goreleaser.com/github.com/golangci/golangci-lint.sh | bash -s -- -b /tmp/bin v${GOLANGCILINT_VERSION} && \
-    mv /tmp/bin/golangci-lint /go/bin && \
-    # Install gocovmerge for e2e coverage.
-    GO111MODULE=on go get github.com/wadey/gocovmerge@${GOCOVMERGE_VERSION} && \
-    # Install nancy for auditing dependencies.
-    curl -sfL -o nancy https://github.com/sonatype-nexus-community/nancy/releases/download/v0.0.39/nancy-linux.amd64-v0.0.39 && \
-    echo 'eb3a93d7db24d115e6e67a2b17dba402978f856c891fa6f0ff09ad17ac53ebb5 nancy' | sha256sum -c && \
-    mv nancy /go/bin/nancy && \
-    chmod +x /go/bin/nancy && \
-    # Install gofumpt for code formatting.
-    GO111MODULE=on go get mvdan.cc/gofumpt@${GOFUMPT_VERSION} && \
-    GO111MODULE=on go get mvdan.cc/gofumpt/gofumports@${GOFUMPT_VERSION}
-
-# Install bubblewrap (we need version 0.3.3 which is not available for 18.04).
-wget http://archive.ubuntu.com/ubuntu/pool/main/b/bubblewrap/bubblewrap_0.3.3-2_amd64.deb && \
-    echo '1cf9bdae5cfab75f292fad9ee0ef76a7c55243dbc0515709624b2a9573d19447 bubblewrap_0.3.3-2_amd64.deb' | sha256sum -c && \
-    dpkg -i bubblewrap_0.3.3-2_amd64.deb && \
-    rm bubblewrap_0.3.3-2_amd64.deb
-
-# Install ssvm dependency
 mkdir /ssvm \
-    && cd ssvm \
+    && cd /ssvm \
     && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
-
-# (Optional) Install nodejs for running web3.js
-curl -sL https://deb.nodesource.com/setup_14.x | bash
-apt update && apt install -y clang llvm nodejs 
 ```
 
-#### Get latest oasis-core & oasis-ssvm-runtime
+### Get latest oasis-core & oasis-ssvm-runtime
+
 ```bash
-git clone https://github.com/oasisprotocol/oasis-core.git --branch v20.9
-git clone https://github.com/second-state/oasis-ssvm-runtime.git --branch ssvm
+mkdir /path/to/your/testnet/folder
+cd /path/to/your/testnet/folder
+
+# Oasis-Core and Oasis genesis.json
+wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11/oasis_core_20.11_linux_amd64.tar.gz
+tar zxvf oasis_core_20.11_linux_amd64.tar.gz
+cp oasis_core_20.11_linux_amd64/oasis-node ./
+rm -r oasis_core_20.11_linux_amd64 oasis_core_20.11_linux_amd64.tar.gz
+wget https://github.com/oasisprotocol/public-testnet-artifacts/releases/download/2020-09-15/genesis.json
+
+# oasis-ssvm-runtime
+
 ```
 
-#### Build oasis-core & oasis-ssvm-runtime
+### Create your entity if you don't have one
+
+Please refer to the [Oasis: Create your entity guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator#creating-your-entity) to generate your own entity.
+
+Before you run the compute node, you must submit your **entity id** to us. Then, we can add your entity id to our ParaTime allowlist.
+
+
+### The file structure
+
 ```bash
-export OASIS_UNSAFE_SKIP_AVR_VERIFY=1
-export OASIS_UNSAFE_SKIP_KM_POLICY=1
-cd oasis-ssvm-runtime
-rustup target add x86_64-fortanix-unknown-sgx
-make -C ../oasis-core
-make symlink-artifacts OASIS_CORE_SRC_PATH=../oasis-core
-make
+/ssvm/libssvm-evmc.so
+
+/path/to/your/testnet/folder
+├── entity
+│   ├── entity.json
+│   ├── entity.pem
+│   └── entity_genesis.json
+├── genesis.json
+├── gateway
+├── oasis-node
+└── oasis-ssvm-runtime
 ```
 
-## Requirements before setting up a new compute node
+# Requirements before setting up a new compute node
 - You must create your own entity first. If you don't have an entity, please follow the [Oasis Official Guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/running-a-node#creating-your-entity) to generate one.
-- You must send your entity id to us. This information is required to register for the allowlist of joining our ParaTime.
+- You must submit your entity id to us. This information is required to register for the allowlist of joining our ParaTime.
 - You need to have an entity with some stake.
 - To add compute nodes to your entity, you must have 100 AMBER in stake per node.
 - If you have no idea about your stack status, use the following command to get the escrow information:
