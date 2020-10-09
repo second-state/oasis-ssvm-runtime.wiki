@@ -1,16 +1,19 @@
 # NOTICE
-The following guide is based on Oasis **MAINNET** beta network. If you are looking for a guide to deploy ParaTime on the Oasis **TEST** network, please refer to [this document](https://github.com/second-state/oasis-ssvm-runtime/wiki/SSVM-ParaTime-node-operator-on-Oasis-TEST-network) instead.
+The following guide is based on Oasis **MAINNET beta** network. If you are looking for a guide to deploy ParaTime on the Oasis **TEST** network, please refer to [this document](https://github.com/second-state/oasis-ssvm-runtime/wiki/SSVM-ParaTime-node-operator-on-Oasis-TEST-network) instead.
 
-The network parameters of SSVM ParaTime on Oasis Mainnet beta will be announced at **2020/10/05 16:00 UTC**. Please notice that this is ***NOT a production version of ParaTime***. We will run the SSVM ParaTime beta for several weeks before we launch the production version.
+Please notice that this is ***NOT a production version of ParaTime***. We will run the SSVM ParaTime beta for several weeks before we launch the production version.
 
 # Overview
 
-In this guide, you will deploy two different nodes including (a) one runtime node which runs SSVM runtime and (b) one client node which provides JSONRPC gateway and WebSocket to your web3 client. 
+In this guide, you will deploy two different nodes including (a) one runtime node which runs SSVM runtime and (b) one client node which provides JSONRPC gateway to your web3 client. 
 
-# Current MAINNET network parameters
-- RUNTIME_ID: `To be announced`
-- OASIS_SEED_NODE_ADDRESS: `To be announced`
-- CHAIN ID: `To be announced`
+# Current MAINNET BETA network parameters
+- RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff00`
+- OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
+- CHAIN ID: `69`
+- Oasis-SSVM-Runtime & Gateway Version: [v1.2.0](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.2.0)
+- Oasis-node Version: [v20.10](https://github.com/oasisprotocol/oasis-core/releases/tag/v20.10)
+
 
 # For setting up a runtime node
 
@@ -20,7 +23,7 @@ We provide pre-built binaries for Ubuntu 18.04 or 20.04.
 
 ### Get SSVM
 
-The `libssvm-evmc.so` must be put into `/ssvm` folder.
+The `libssvm-evmc.so` MUST be put into `/ssvm` folder.
 
 ```bash
 mkdir /ssvm \
@@ -28,33 +31,45 @@ mkdir /ssvm \
     && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
 ```
 
-### Get oasis-core, mainnet genesis, and oasis-ssvm-runtime
+### Get oasis-core, mainnet beta genesis, and oasis-ssvm-runtime
 
 ```bash
 mkdir /path/to/your/mainnet/folder
 cd /path/to/your/mainnet/folder
 
 # Oasis-Core
-wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11/oasis_core_20.11_linux_amd64.tar.gz
-tar zxvf oasis_core_20.11_linux_amd64.tar.gz
-cp oasis_core_20.11_linux_amd64/oasis-node ./
-rm -r oasis_core_20.11_linux_amd64 oasis_core_20.11_linux_amd64.tar.gz
+wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.10/oasis_core_20.10_linux_amd64.tar.gz
+tar zxvf oasis_core_20.10_linux_amd64.tar.gz
+cp oasis_core_20.10_linux_amd64/oasis-node ./
+rm -r oasis_core_20.10_linux_amd64 oasis_core_20.10_linux_amd64.tar.gz
 
 # Mainnet genesis
 wget https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-10-01/genesis.json
 
 # oasis-ssvm-runtime
-wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.1.0/oasis-ssvm-runtime.tgz
+wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.2.0/oasis-ssvm-runtime.tgz
 tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
 
-### Create your entity if you don't have one
+### Copy the `entity.json` from your validator/non-validator node
+
+```bash
+cd /path/to/your/mainnet/folder
+mkdir entity
+cd entity
+scp YourOtherNode:/path/to/your/entity.json ./entity.json
+```
+
+#### Create your entity if you don't have one
 
 Please refer to the [Oasis: Create your entity guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator#creating-your-entity) to generate your own entity.
 
 The **entity id** is required. We must add your entity id to our ParaTime allowlist to make sure you have the permission to run a runtime node.
 
+#### Setup a validator/non-validator node if you don't have one
+
+You must need a validator/non-validator node to submit `register node` transactions. If you don't have one of these nodes, please follow the oasis docs to set up a [Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator) or a [Non-Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-non-validator)
 
 ### The file structure
 
@@ -63,24 +78,27 @@ The **entity id** is required. We must add your entity id to our ParaTime allowl
 
 /path/to/your/mainnet/folder
 ├── entity 
-│   ├── entity.json
-│   ├── entity.pem
-│   └── entity_genesis.json
+│   └── entity.json
 ├── genesis.json
 ├── gateway
 ├── oasis-node
 └── oasis-ssvm-runtime
 ```
 
+## Submit your entity id
+
+Please refer to [our ParaTime entities repo](https://github.com/second-state/oasis-ssvm-paratime-entities).
+Follow the README and [an example](https://github.com/second-state/oasis-ssvm-paratime-entities/pull/1) to learn how to submit your entity id. 
+
 ## Requirements before setting up a new runtime node
 - You must create your own entity first. If you don't have an entity, please follow the [Oasis Official Guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/running-a-node#creating-your-entity) to generate one.
 - You must submit your entity id to us. This information is required to register for the allowlist of joining our ParaTime.
-- To run one runtime node, you must have 100 TEST token to stack. This is limited by oasis-genesis, 100 TEST per runtime node.
-- You can use the following command to get your escrow information and NONCE:
+- To run one runtime compute node, you must have 100 ROSE token to stack. This is limited by oasis-genesis, 100 ROSE per runtime compute node.
+- You can use the following command to check your escrow information and NONCE on your validator/non-validator node:
 
 ```
-oasis-node stake account info -a unix:/path/to/internal.sock \
-  --stake.account.address your_account_address
+oasis-node stake account info -a unix:/path/to/your/internal.sock \
+  --stake.account.address <your_account_address>
 
 (output below)
 General Account:
@@ -103,18 +121,17 @@ Escrow Account:
 - Your `$EXTERNAL_IP:26656` should be able to connect by tendermint.
 
 ```
-export ENTITY_ID=<YOUR_ENTITY_ID>
-export RUNTIME_ID=<SSVM_RUNTIME_ID, see the specification in the bottom of this wiki>
-export NONCE=<YOUR_NONCE>
+# In /path/to/your/mainnet/folder folder
+export RUNTIME_ID=<SSVM_RUNTIME_ID, see the current parameters section in this wiki>
 export EXTERNAL_IP=<YOUR_EXTERNAL_IP>
-export ENTITY_JSON=/path/to/mainnet/folder/entity/entity.json
-export GENESIS_JSON=/path/to/mainnet/folder/genesis.json
-export RUNTIME_BINARY=/path/to/mainnet/folder/oasis-ssvm-runtime
-export DATA_DIR=/path/to/mainnet/folder/node
+export ENTITY_DIR=/path/to/your/mainnet/folder/entity
+export DATA_DIR=/path/to/your/mainnet/folder/node
+export GENESIS_JSON=/path/to/your/mainnet/folder/genesis.json
+export RUNTIME_BINARY=/path/to/your/mainnet/folder/oasis-ssvm-runtime
 export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 
-mkdir -m 0700 $DATA_DIR
-$HOME/mainnet/oasis-node \
+mkdir -m 700 -p node
+oasis-node \
   --datadir $DATA_DIR \
   --log.level warn \
   --log.format json \
@@ -148,7 +165,7 @@ k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
 -----END ED25519 PUBLIC KEY-----
 ```
 
-## Update your Entity Registration
+## Update your Entity Registration on your Validator/Non-Validator node
 
 - This step is to add your new runtime node to your entity.
 - Join all your node IDs by `,` to get `$NODE_IDS`.
@@ -173,20 +190,19 @@ oasis-node registry entity gen_register \
   --transaction.fee.gas 7000 \
   --transaction.fee.amount 0 \
   --transaction.nonce $NONCE \
-  --debug.dont_blame_oasis \
-  --debug.allow_test_keys
+  --debug.dont_blame_oasis
 
 oasis-node consensus submit_tx \
     --transaction.file $OUTPUT_TX \
-    --address unix:/path/to/your/node/internal.sock
+    --address unix:/path/to/internal.sock
 ```
 
 ## Check Your Runtime & Node Status
 
-- Check runtime node is ready (on validator node):
+- Check runtime node is ready (on your validator/non-validator node):
 
 ```
-oasis-node registry node list -v -a unix:/path/to/internal.sock | grep <YOUR_RUNTIME_NODE_ID>
+oasis-node registry node list -v -a unix:/path/to/internal.sock | grep <RUNTIME_NODE_ID>
 
 (output below)
 {
@@ -259,16 +275,16 @@ mkdir /ssvm \
 ### Get latest oasis-core, mainnet genesis, and oasis-ssvm-runtime
 ```bash
 # oasis-node
-wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11/oasis_core_20.11_linux_amd64.tar.gz
-tar zxvf oasis_core_20.11_linux_amd64.tar.gz
-cp oasis_core_20.11_linux_amd64/oasis-node ./
-rm -r oasis_core_20.11_linux_amd64 oasis_core_20.11_linux_amd64.tar.gz
+wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.10/oasis_core_20.10_linux_amd64.tar.gz
+tar zxvf oasis_core_20.10_linux_amd64.tar.gz
+cp oasis_core_20.10_linux_amd64/oasis-node ./
+rm -r oasis_core_20.10_linux_amd64 oasis_core_20.10_linux_amd64.tar.gz
 
 # genesis
 wget https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-10-01/genesis.json
 
 # oasis-ssvm-runtime and gateway
-wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.1.0/oasis-ssvm-runtime.tgz
+wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.2.0/oasis-ssvm-runtime.tgz
 tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
@@ -287,7 +303,7 @@ rm oasis-ssvm-runtime.tgz
 
 ## Run a client node and gateway
 
-### Create config.lightweight.yml in your/mainnet/folder
+### Create config.lightweight.yml in /your/mainnet/folder
 
 ```yml
 datadir: /path/to/your/mainnet/data_dir
