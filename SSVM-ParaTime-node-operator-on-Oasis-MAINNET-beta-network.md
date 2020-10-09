@@ -7,6 +7,23 @@ Please notice that this is ***NOT a production version of ParaTime***. We will r
 
 In this guide, you will deploy two different nodes including (a) one runtime node which runs SSVM runtime and (b) one client node which provides JSONRPC gateway to your web3 client. 
 
+# TOC
+
+- [NOTICE](#notice)
+- [Overview](#overview)
+- [Current MAINNET BETA network parameters](#current-mainnet-beta-network-parameters)
+- [For setting up a runtime node](#for-setting-up-a-runtime-node)
+  * [Environment Setup](#environment-setup)
+  * [Submit your entity id](#submit-your-entity-id)
+  * [Requirements before setting up a new runtime node](#requirements-before-setting-up-a-new-runtime-node)
+  * [Run a Runtime Node](#run-a-runtime-node)
+  * [Update your Entity Registration on your Validator/Non-Validator node](#update-your-entity-registration-on-your-validator-non-validator-node)
+  * [Check Your Runtime & Node Status](#check-your-runtime---node-status)
+- [For setting up a client node for the JSONRPC gateway](#for-setting-up-a-client-node-for-the-jsonrpc-gateway)
+  * [Environment Setup](#environment-setup-1)
+  * [Run a client node and gateway](#run-a-client-node-and-gateway)
+
+
 # Current MAINNET BETA network parameters
 - RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff00`
 - OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
