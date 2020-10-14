@@ -23,6 +23,9 @@ In this guide, you will deploy two different nodes including (a) one runtime nod
 - RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff01`
 - OASIS_SEED_NODE_ADDRESS: `05EAC99BB37F6DAAD4B13386FF5E087ACBDDC450@34.86.165.6:26656`
 - CHAIN ID: `69`
+- Oasis-SSVM-Runtime & Gateway Version: [v1.2.1](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.2.1)
+- Oasis-node Version: [v20.11.2](https://github.com/oasisprotocol/oasis-core/releases/tag/v20.11.2)
+
 
 # For setting up a runtime node
 
@@ -47,16 +50,16 @@ mkdir /path/to/your/testnet/folder
 cd /path/to/your/testnet/folder
 
 # Oasis-Core
-wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11/oasis_core_20.11_linux_amd64.tar.gz
-tar zxvf oasis_core_20.11_linux_amd64.tar.gz
-cp oasis_core_20.11_linux_amd64/oasis-node ./
-rm -r oasis_core_20.11_linux_amd64 oasis_core_20.11_linux_amd64.tar.gz
+wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11.2/oasis_core_20.11.2_linux_amd64.tar.gz
+tar zxvf oasis_core_20.11.2_linux_amd64.tar.gz
+cp oasis_core_20.11.2_linux_amd64/oasis-node ./
+rm -r oasis_core_20.11.2_linux_amd64 oasis_core_20.11.2_linux_amd64.tar.gz
 
 # Testnet genesis
 wget https://github.com/oasisprotocol/public-testnet-artifacts/releases/download/2020-09-15/genesis.json
 
 # oasis-ssvm-runtime
-wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.1.0/oasis-ssvm-runtime.tgz
+wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.2.1/oasis-ssvm-runtime.tgz
 tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
@@ -115,18 +118,17 @@ Escrow Account:
 - Your `$EXTERNAL_IP:26656` should be able to connect by tendermint.
 
 ```
-export ENTITY_ID=<YOUR_ENTITY_ID>
-export RUNTIME_ID=<SSVM_RUNTIME_ID, see the specification in the bottom of this wiki>
-export NONCE=<YOUR_NONCE>
+# In /path/to/your/testnet/folder folder
+export RUNTIME_ID=<SSVM_RUNTIME_ID, see the current parameters section in this wiki>
 export EXTERNAL_IP=<YOUR_EXTERNAL_IP>
-export ENTITY_JSON=/path/to/testnet/folder/entity/entity.json
-export GENESIS_JSON=/path/to/testnet/folder/genesis.json
-export RUNTIME_BINARY=/path/to/testnet/folder/oasis-ssvm-runtime
-export DATA_DIR=/path/to/testnet/folder/node
+export ENTITY_DIR=/path/to/your/testnet/folder/entity
+export DATA_DIR=/path/to/your/testnet/folder/node
+export GENESIS_JSON=/path/to/your/testnet/folder/genesis.json
+export RUNTIME_BINARY=/path/to/your/testnet/folder/oasis-ssvm-runtime
 export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 
-mkdir -m 0700 $DATA_DIR
-$HOME/testnet/oasis-node \
+mkdir -m 700 -p node
+oasis-node \
   --datadir $DATA_DIR \
   --log.level warn \
   --log.format json \
@@ -185,12 +187,11 @@ oasis-node registry entity gen_register \
   --transaction.fee.gas 7000 \
   --transaction.fee.amount 0 \
   --transaction.nonce $NONCE \
-  --debug.dont_blame_oasis \
-  --debug.allow_test_keys
+  --debug.dont_blame_oasis
 
 oasis-node consensus submit_tx \
     --transaction.file $OUTPUT_TX \
-    --address unix:/path/to/your/node/internal.sock
+    --address unix:/path/to/internal.sock
 ```
 
 ## Check Your Runtime & Node Status
@@ -271,16 +272,16 @@ mkdir /ssvm \
 ### Get latest oasis-core, testnet genesis, and oasis-ssvm-runtime
 ```bash
 # oasis-node
-wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11/oasis_core_20.11_linux_amd64.tar.gz
-tar zxvf oasis_core_20.11_linux_amd64.tar.gz
-cp oasis_core_20.11_linux_amd64/oasis-node ./
-rm -r oasis_core_20.11_linux_amd64 oasis_core_20.11_linux_amd64.tar.gz
+wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.11.2/oasis_core_20.11.2_linux_amd64.tar.gz
+tar zxvf oasis_core_20.11.2_linux_amd64.tar.gz
+cp oasis_core_20.11.2_linux_amd64/oasis-node ./
+rm -r oasis_core_20.11.2_linux_amd64 oasis_core_20.11.2_linux_amd64.tar.gz
 
 # genesis
 wget https://github.com/oasisprotocol/public-testnet-artifacts/releases/download/2020-09-15/genesis.json
 
 # oasis-ssvm-runtime and gateway
-wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.1.0/oasis-ssvm-runtime.tgz
+wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.2.1/oasis-ssvm-runtime.tgz
 tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
