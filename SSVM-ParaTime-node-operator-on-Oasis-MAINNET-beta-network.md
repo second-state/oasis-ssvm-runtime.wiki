@@ -141,9 +141,11 @@ Escrow Account:
 ## Run a Runtime Node
 
 - Make sure you should use proper IP for `$EXTERNAL_IP`.
-- Your `$EXTERNAL_IP:9100` should be able to connect by the gateway.
-- Your `$EXTERNAL_IP:9200` should be able to connect by other runtime nodes.
-- Your `$EXTERNAL_IP:26656` should be able to connect by tendermint.
+- You should expose the following ports: `9100`, `9200`, `26657`, `8545`
+  - `9100`: This port is for OasisParaTime gateway connection.
+  - `9200`: This port is for OasisParaTime P2P connection.
+  - `26657`: This port is for tendermint.
+  - `8545`: This port is for JSONRPC endpoint.
 
 ```
 # In /path/to/your/mainnet/folder folder
@@ -327,6 +329,12 @@ rm oasis-ssvm-runtime.tgz
 ```
 
 ## Run a client node and gateway
+
+- You should expose the following ports: `9100`, `9200`, `26657`, `8545`
+  - `9100`: This port is for OasisParaTime gateway connection.
+  - `9200`: This port is for OasisParaTime P2P connection.
+  - `26657`: This port is for tendermint.
+  - `8545`: This port is for JSONRPC endpoint.
 
 ### Create config.lightweight.yml in /your/mainnet/folder
 
