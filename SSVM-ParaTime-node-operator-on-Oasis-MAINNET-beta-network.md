@@ -12,6 +12,7 @@ In this guide, you will deploy two different nodes including (a) one runtime nod
 - [NOTICE](#notice)
 - [Overview](#overview)
 - [Current MAINNET BETA network parameters](#current-mainnet-beta-network-parameters)
+- [Recommended Hardware](#recommended-hardware)
 - [For setting up a runtime node](#for-setting-up-a-runtime-node)
   * [Environment Setup](#environment-setup)
   * [Submit your entity id](#submit-your-entity-id)
@@ -30,6 +31,13 @@ In this guide, you will deploy two different nodes including (a) one runtime nod
 - CHAIN ID: `69`
 - Oasis-SSVM-Runtime & Gateway Version: [v1.2.0](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.2.0)
 - Oasis-node Version: [v20.10](https://github.com/oasisprotocol/oasis-core/releases/tag/v20.10)
+
+# Recommended Hardware
+
+- CPU: 2.0 GHz x86-64 CPU
+- Memory: 16GB RAM
+- Disk: 500GB High Speed Storage
+- For your reference, we deploy our own ParaTime runtime on Azure D4S V3 instances (4 VCPU, 16GB Memory, 500GB Disk space)
 
 
 # For setting up a runtime node
