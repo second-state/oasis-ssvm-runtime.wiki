@@ -24,11 +24,11 @@ We suggest each node to be deployed on a separate virtual machine. To learn more
   * [Submit your entity id](#submit-your-entity-id)
   * [Requirements before setting up a new ParaTime node](#requirements-before-setting-up-a-new-paratime-node)
   * [Run a ParaTime Node](#run-a-paratime-node)
-  * [Update your Entity Registration on your Validator node](#update-your-entity-registration-on-your-validator-node)
-  * [Check Your Runtime & Node Status](#check-your-runtime---node-status)
-- [For setting up a gateway node for the web3 JSONRPC](#for-setting-up-a-client-node-for-the-jsonrpc-gateway)
+  * [Update Entity Registration on your Oasis validator node](##update-entity-registration-on-your-oasis-validator-node)
+  * [Check Your ParaTime node Status](#check-your-paratime-node-status)
+- [For setting up a gateway node for the web3 JSONRPC](#for-setting-up-a-gateway-node-for-the-web3-jsonrpc)
   * [Environment Setup](#environment-setup-1)
-  * [Run a gateway node](#run-a-client-node-and-gateway)
+  * [Run a web3 gateway node](#run-a-web3-gateway-node)
 
 # Architecture
 
@@ -217,7 +217,7 @@ k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
 -----END ED25519 PUBLIC KEY-----
 ```
 
-## Update your Entity Registration on your Oasis validator node
+## Update Entity Registration on your Oasis validator node
 
 - This step is to add your new ParaTime node to your entity.
 - Join all your node IDs by `,` to get `$NODE_IDS`.
