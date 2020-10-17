@@ -5,24 +5,50 @@ Please notice that this is ***NOT a production version of ParaTime***. We will r
 
 # Overview
 
-In this guide, you will deploy two different nodes including (a) one runtime node which runs SSVM runtime and (b) one client node which provides JSONRPC gateway to your web3 client. 
+In this guide, you will deploy two different nodes including 
+
+1. an Oasis Ethereum ParaTime node (**required**) and
+1. a gateway node that provides public web3 RPC services (**optional**)
+
+We suggest each node to be deployed on a separate virtual machine. To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasiseth.org/ 
 
 # TOC
 
 - [NOTICE](#notice)
 - [Overview](#overview)
+- [Architecture](#architecture)
 - [Current MAINNET BETA network parameters](#current-mainnet-beta-network-parameters)
 - [Recommended Hardware](#recommended-hardware)
-- [For setting up a runtime node](#for-setting-up-a-runtime-node)
+- [For setting up a ParaTime node](#for-setting-up-a-paratime-node)
   * [Environment Setup](#environment-setup)
   * [Submit your entity id](#submit-your-entity-id)
-  * [Requirements before setting up a new runtime node](#requirements-before-setting-up-a-new-runtime-node)
-  * [Run a Runtime Node](#run-a-runtime-node)
-  * [Update your Entity Registration on your Validator/Non-Validator node](#update-your-entity-registration-on-your-validator-non-validator-node)
+  * [Requirements before setting up a new ParaTime node](#requirements-before-setting-up-a-new-paratime-node)
+  * [Run a ParaTime Node](#run-a-paratime-node)
+  * [Update your Entity Registration on your Validator node](#update-your-entity-registration-on-your-validator-node)
   * [Check Your Runtime & Node Status](#check-your-runtime---node-status)
-- [For setting up a client node for the JSONRPC gateway](#for-setting-up-a-client-node-for-the-jsonrpc-gateway)
+- [For setting up a gateway node for the web3 JSONRPC](#for-setting-up-a-client-node-for-the-jsonrpc-gateway)
   * [Environment Setup](#environment-setup-1)
-  * [Run a client node and gateway](#run-a-client-node-and-gateway)
+  * [Run a gateway node](#run-a-client-node-and-gateway)
+
+# Architecture
+
+To run the ParaTime node, you must already be an  Oasis validator with a registered entity ID on the network. You are probably already running:
+- One or more validator nodes
+- Optional non-validator nodes
+
+The ParaTime node can replace a non-validator node since the ParaTime node provides all services the non-validator node provides. If you do not have any non-validator node, we recommend you spin up a new virtual machine to run the ParaTime node.
+
+In this document, we will discuss how to
+- Run a ParaTime node alongside with your validator node.
+- Run an **optional** web3 gateway node to provide services to the public
+
+The web3 gateway node is entirely optional. Your ParaTime node will participate in the consensus and earn OETHs regardless of whether you run the web3 gateway. However, if you do run a web3 gateway, it must reside on its own virtual machine.
+
+In summary, your node network may look like this:
+- Required: validator node
+- Required: ParaTime node that also serves as a non-validator node
+- Optional: additional non-validator nodes
+- Optional: web3 gateway nodes
 
 
 # Current MAINNET BETA network parameters
@@ -36,11 +62,10 @@ In this guide, you will deploy two different nodes including (a) one runtime nod
 
 - CPU: 2.0 GHz x86-64 CPU
 - Memory: 16GB RAM
-- Disk: 500GB High Speed Storage
-- For your reference, we deploy our own ParaTime runtime on Azure D4S V3 instances (4 VCPU, 16GB Memory, 500GB Disk space)
+- Disk: 500GB High-Speed Storage (SSD)
+- For your reference, we deploy our own ParaTime node on Azure D4S V3 instances (4 VCPU, 16GB Memory, 500GB Disk space)
 
-
-# For setting up a runtime node
+# For setting up a ParaTime node
 
 ## Environment Setup
 
@@ -77,7 +102,7 @@ tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
 
-### Copy the `entity.json` from your validator/non-validator node
+### Copy the `entity.json` from your validator node
 
 ```bash
 cd /path/to/your/mainnet/folder
@@ -92,9 +117,9 @@ Please refer to the [Oasis: Create your entity guide](https://docs.oasis.dev/gen
 
 The **entity id** is required. We must add your entity id to our ParaTime allowlist to make sure you have the permission to run a runtime node.
 
-#### Setup a validator/non-validator node if you don't have one
+#### Setup an Oasis node if you don't have one
 
-You must need a validator/non-validator node to submit `register node` transactions. If you don't have one of these nodes, please follow the oasis docs to set up a [Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator) or a [Non-Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-non-validator)
+You need an Oasis node to submit `register node` transactions. If you don't have one of these nodes, please follow the oasis docs to set up a [Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator) or a [Non-Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-non-validator)
 
 ### The file structure
 
@@ -115,10 +140,10 @@ You must need a validator/non-validator node to submit `register node` transacti
 Please refer to [our ParaTime entities repo](https://github.com/second-state/oasis-ssvm-paratime-entities).
 Follow the README and [an example](https://github.com/second-state/oasis-ssvm-paratime-entities/pull/1) to learn how to submit your entity id. 
 
-## Requirements before setting up a new runtime node
+## Requirements before setting up a new ParaTime node
 - You must create your own entity first. If you don't have an entity, please follow the [Oasis Official Guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/running-a-node#creating-your-entity) to generate one.
 - You must submit your entity id to us. This information is required to register for the allowlist of joining our ParaTime.
-- To run one runtime compute node, you must have 100 ROSE token to stack. This is limited by oasis-genesis, 100 ROSE per runtime compute node.
+- To run one runtime compute node, you must have 100 ROSE token to stake. This is limited by oasis-genesis, 100 ROSE per runtime compute node.
 - You can use the following command to check your escrow information and NONCE on your validator/non-validator node:
 
 ```
@@ -138,9 +163,9 @@ Escrow Account:
     Total Shares: 0
 ```
 
-## Run a Runtime Node
+## Run a ParaTime Node
 
-- Make sure you should use proper IP for `$EXTERNAL_IP`.
+- Make sure you should use a proper IP for `$EXTERNAL_IP`.
 - You should expose the following ports: `9100`, `9200`, `26657`, `8545`
   - `9100`: This port is for OasisParaTime gateway connection.
   - `9200`: This port is for OasisParaTime P2P connection.
@@ -181,7 +206,7 @@ oasis-node \
   --worker.p2p.addresses $EXTERNAL_IP:9200
 ```
 
-After running runtime node, your runtime node ID will be generated automatically at `$DATA_DIR/identity_pub.pem`
+After starting the ParaTime node, your ParaTime node ID will be generated automatically at `$DATA_DIR/identity_pub.pem`
 
 ```
 cat $DATA_DIR/identity_pub.pem
@@ -192,9 +217,9 @@ k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
 -----END ED25519 PUBLIC KEY-----
 ```
 
-## Update your Entity Registration on your Validator/Non-Validator node
+## Update your Entity Registration on your Oasis validator node
 
-- This step is to add your new runtime node to your entity.
+- This step is to add your new ParaTime node to your entity.
 - Join all your node IDs by `,` to get `$NODE_IDS`.
 - Run the following commands on **your validator node** with enough stake:
 
@@ -224,9 +249,9 @@ oasis-node consensus submit_tx \
     --address unix:/path/to/internal.sock
 ```
 
-## Check Your Runtime & Node Status
+## Check Your ParaTime node Status
 
-- Check runtime node is ready (on your validator/non-validator node):
+- Check ParaTime node is ready. Peform the following on your Oasis validator node:
 
 ```
 oasis-node registry node list -v -a unix:/path/to/internal.sock | grep <RUNTIME_NODE_ID>
@@ -271,7 +296,7 @@ oasis-node registry node list -v -a unix:/path/to/internal.sock | grep <RUNTIME_
 }
 ```
 
-- Check runtime node is synced (on runtime node):
+- Check ParaTime node is synced. Perform the following on the ParaTime node you just setup:
 
 ```
 oasis-node control is-synced -a unix:/path/to/internal.sock
@@ -282,11 +307,11 @@ node completed initial syncing
 
 After your runtime nodes are synced and registered, please wait about an epoch time to join the consensus if your nodes are selected by the oasis consensus layer.
 
-# For setting up a client node for the JSONRPC gateway
+# For setting up a gateway node for the web3 JSONRPC
 
 ## Environment Setup
 
-On the client node, you only need the `oasis-core`, `libssvm-evmc.so`, and `gateway`.
+On the gateway node, you only need the `oasis-core`, `libssvm-evmc.so`, and `gateway`.
 We provide pre-built binaries for Ubuntu 18.04 or 20.04.
 
 ### Get SSVM
@@ -328,7 +353,7 @@ rm oasis-ssvm-runtime.tgz
 └── oasis-ssvm-runtime
 ```
 
-## Run a client node and gateway
+## Run a web3 gateway node
 
 - You should expose the following ports: `9100`, `9200`, `26657`, `8545`
   - `9100`: This port is for OasisParaTime gateway connection.
@@ -368,7 +393,7 @@ consensus:
         - "<OASIS_SEED_NODE_ADDRESS>"
 ```
 
-### Run client node
+### Run web3 gateway node
 
 ```bash
 # run node
