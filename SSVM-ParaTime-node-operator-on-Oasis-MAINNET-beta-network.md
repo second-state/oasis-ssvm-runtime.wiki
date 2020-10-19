@@ -222,7 +222,7 @@ k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
 ## Update Entity Registration on your Oasis validator node
 
 - This step is to add your new ParaTime node to your entity.
-- Join all your node IDs by `,` to get `$NODE_IDS`.
+- Join all your node IDs (Including your **validator node ID** and **other node IDs**) by `,` to get `$NODE_IDS`.
 - Run the following commands on **your validator node** with enough stake:
 
 ```
