@@ -168,10 +168,10 @@ Escrow Account:
 ## Run a ParaTime Node
 
 - Make sure you should use a proper IP for `$EXTERNAL_IP`.
-- You should expose the following ports: `9100`, `9200`, `26657`, `8545`
+- You should expose the following ports: `9100`, `9200`, `26656`, `8545`
   - `9100`: This port is for OasisParaTime gateway connection.
   - `9200`: This port is for OasisParaTime P2P connection.
-  - `26657`: This port is for tendermint.
+  - `26656`: This port is for tendermint consensus gossip.
   - `8545`: This port is for JSONRPC endpoint.
 
 ```
@@ -203,7 +203,7 @@ oasis-node \
   --worker.runtime.paths $RUNTIME_ID=$RUNTIME_BINARY \
   --debug.dont_blame_oasis \
   --consensus.tendermint.p2p.seed $SEED_NODE_ADDRESS \
-  --consensus.tendermint.core.listen_address tcp://0.0.0.0:26657 \
+  --consensus.tendermint.core.listen_address tcp://0.0.0.0:26656 \
   --worker.client.addresses $EXTERNAL_IP:9100 \
   --worker.p2p.addresses $EXTERNAL_IP:9200
 ```
@@ -357,10 +357,10 @@ rm oasis-ssvm-runtime.tgz
 
 ## Run a web3 gateway node
 
-- You should expose the following ports: `9100`, `9200`, `26657`, `8545`
+- You should expose the following ports: `9100`, `9200`, `26656`, `8545`
   - `9100`: This port is for OasisParaTime gateway connection.
   - `9200`: This port is for OasisParaTime P2P connection.
-  - `26657`: This port is for tendermint.
+  - `26656`: This port is for tendermint consensus gossip.
   - `8545`: This port is for JSONRPC endpoint.
 
 ### Create config.lightweight.yml in /your/mainnet/folder
