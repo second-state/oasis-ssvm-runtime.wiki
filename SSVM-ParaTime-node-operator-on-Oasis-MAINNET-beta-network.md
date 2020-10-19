@@ -67,9 +67,11 @@ In summary, your node network may look like this:
 
 # For setting up a ParaTime node
 
-## Environment Setup
+## Environment Setup: Prepare environment and download pre-built binaries
 
-We provide pre-built binaries for Ubuntu 18.04 or 20.04.
+### Operating System
+
+We provide pre-built binaries for ***Ubuntu 18.04/20.04***.
 
 ### Get SSVM
 
