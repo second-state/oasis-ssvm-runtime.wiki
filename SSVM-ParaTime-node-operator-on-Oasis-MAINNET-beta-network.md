@@ -61,7 +61,7 @@ In summary, your node network may look like this:
 # Recommended Hardware
 
 - CPU: 2.0 GHz x86-64 CPU
-- Memory: 16GB RAM
+- Memory: 4GB RAM
 - Disk: 500GB High-Speed Storage (SSD)
 - For your reference, we deploy our own ParaTime node on Azure D4S V3 instances (4 VCPU, 16GB Memory, 500GB Disk space)
 
