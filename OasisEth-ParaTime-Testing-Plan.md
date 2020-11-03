@@ -1,5 +1,9 @@
 # OasisEth ParaTime Testing Plan
 
+## Current Parameters
+1. We will have two entities: EntityA (Initialer), EntityB (Follower)
+2. Each entity will have only one ParaTime node.
+
 ## Workflow
 1. Initialize:
 	1. Specify new runtime id `RUNTIME_ID`
