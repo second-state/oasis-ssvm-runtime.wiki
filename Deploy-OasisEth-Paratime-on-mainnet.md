@@ -156,7 +156,7 @@ Follow the README and [an example](https://github.com/second-state/oasis-ssvm-pa
 mkdir -m 700 -p /home/user/mainnet/node
 ```
 
-### 1-3-2 Run a ParaTime Node
+### 1-3-3 Run a ParaTime Node
 ```
 # The following commands should be executed in /home/user/mainnet folder
 cd /home/user/mainnet
@@ -192,7 +192,7 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
   --worker.p2p.addresses $EXTERNAL_IP:9200
 ```
 
-### 1-3-3 Sign an update entity registration transaction on the machine which **has the private key**
+### 1-3-4 Sign an update entity registration transaction on the machine which **has the private key**
 
 - **Since your private key is not on any online machine, you should sign this transaction offline.**
 - This step is to add your new ParaTime node to your entity.
@@ -234,7 +234,7 @@ oasis-node registry entity gen_register \
   --debug.dont_blame_oasis
 ```
 
-### 1-3-4 Submit your update entity registration transaction
+### 1-3-5 Submit your update entity registration transaction
 
 ```bash
 oasis-node consensus submit_tx \
@@ -304,14 +304,21 @@ oasis-node control status
 
 # Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC
 
-## Environment Setup
+## 2-1. Environment
 
-On the gateway node, you only need the `oasis-core`, `libssvm-evmc.so`, and `gateway`.
-We provide pre-built binaries for Ubuntu 18.04 or 20.04.
+Prepare environment and download pre-built binaries
 
-### Get SSVM
+### 2-1-1 Operating System
 
-The `libssvm-evmc.so` must be put into `/ssvm` folder.
+Our pre-built binaries only support ***Ubuntu 18.04 and Ubuntu 20.04***
+
+Please use the ***Ubuntu 18.04/20.04*** to set up a machine.
+
+### 2-1-2 Setup Dependency: SSVM
+
+The `libssvm-evmc.so` MUST be put into `/ssvm` folder.
+
+So you will need to create a folder at path `/ssvm` and download ssvm dependency into this folder.
 
 ```bash
 mkdir /ssvm \
@@ -319,53 +326,66 @@ mkdir /ssvm \
     && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
 ```
 
-### Get latest oasis-core, mainnet genesis, and oasis-ssvm-runtime
+### 2-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime
+
+In the following guide, we use `/home/user/mainnet` as an example. Feel free to replace this path with your own `/path/to/mainnet/folder/`.
+
 ```bash
-# oasis-node
-wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.10/oasis_core_20.10_linux_amd64.tar.gz
-tar zxvf oasis_core_20.10_linux_amd64.tar.gz
-cp oasis_core_20.10_linux_amd64/oasis-node ./
-rm -r oasis_core_20.10_linux_amd64 oasis_core_20.10_linux_amd64.tar.gz
+mkdir -p /home/user/mainnet
+cd /home/user/mainnet
 
-# genesis
-wget https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-10-01/genesis.json
+# Oasis-Core
+wget <Oasis-Core-Binary URL, see the network parameter on the above section>
 
-# oasis-ssvm-runtime and gateway
-wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.2.0/oasis-ssvm-runtime.tgz
+# Mainnet genesis
+wget <Oasis-Genesis URL, see the network parameter on the above section>
+
+# oasis-ssvm-runtime
+wget <Oasis-SSVM-runtime URL, see the network parameter on the above section>
 tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
 
-### The file structure
+### 2-1-4 In summary, your file structure should look like this:
 
 ```bash
 /ssvm/libssvm-evmc.so
 
-/path/to/your/mainnet/folder
+/home/user/mainnet
 ├── genesis.json
 ├── gateway
 ├── oasis-node
 └── oasis-ssvm-runtime
 ```
 
-## Run a web3 gateway node
 
+## 2-2 Setup a web3 gateway node
+
+### 2-2-1 Expose network ports
+
+- Make sure you should use a proper IP for `$EXTERNAL_IP`.
 - You should expose the following ports: `9100`, `9200`, `26656`, `8545`
   - `9100`: This port is for OasisParaTime gateway connection.
   - `9200`: This port is for OasisParaTime P2P connection.
   - `26656`: This port is for tendermint consensus gossip.
   - `8545`: This port is for JSONRPC endpoint.
 
-### Create config.lightweight.yml in /your/mainnet/folder
+### 2-2-2 Create your runtime data folder
+
+```bash
+mkdir -m 700 -p /home/user/mainnet/node
+```
+
+### 2-2-3 Create config.lightweight.yml in your `/home/user/mainnet
 
 ```yml
-datadir: /path/to/your/mainnet/data_dir
+datadir: /home/user/mainnet/node
 log:
   level: warn
   format: json
-  file: /path/to/your/log
+  file: /home/user/mainnet/client.log
 genesis:
-  file: /path/to/your/mainnet/genesis.json
+  file: /home/user/mainnet/genesis.json
 storage:
   backend: client
 grpc:
@@ -388,14 +408,17 @@ consensus:
         - "<OASIS_SEED_NODE_ADDRESS>"
 ```
 
-### Run web3 gateway node
+### 2-2-4 Run client node
+
+This is only running the oasis-node
 
 ```bash
+cd /home/user/mainnet
 # run node
-oasis-node --config ./config.lightweight.yml
+oasis-node --config ./config.lightweight.yml &
 ```
 
-### Run gateway in another window
+### 2-2-5 Run web3 rpc gateway
 
 ```bash
 # run gateway
@@ -405,6 +428,8 @@ gateway \
   --node-address unix:./node/internal.sock \
   --runtime-id $RUNTIME_ID
 ```
+
+## 2-3 Now, your web3 rpc node is working
 
 # Reference
 
