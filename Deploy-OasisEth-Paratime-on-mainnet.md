@@ -1,0 +1,419 @@
+# NOTICE
+The following guide is based on Oasis **MAINNET** network.
+
+Please notice that this is ***NOT a production version of ParaTime***. We will run the SSVM ParaTime beta for several weeks before we launch the production version.
+
+# Overview
+
+In this guide, you will learn how to setup a OasisEth Paratime to join our committee. You will deploy two different nodes including 
+
+1. an Oasis Ethereum ParaTime node (**required**) and
+1. a gateway node that provides public web3 RPC services (**optional**)
+
+We suggest each node to be deployed on a separate virtual machine, due to the network ports will have conflict with different nodes on the same machine.
+
+To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasiseth.org/ 
+
+# TOC
+
+- [NOTICE](#notice)
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Current MAINNET BETA network parameters](#current-mainnet-beta-network-parameters)
+- [Recommended Hardware](#recommended-hardware)
+- [For setting up a ParaTime node](#for-setting-up-a-paratime-node)
+  * [Environment Setup](#environment-setup)
+  * [Submit your entity id](#submit-your-entity-id)
+  * [Requirements before setting up a new ParaTime node](#requirements-before-setting-up-a-new-paratime-node)
+  * [Run a ParaTime Node](#run-a-paratime-node)
+  * [Update Entity Registration on your Oasis validator node](##update-entity-registration-on-your-oasis-validator-node)
+  * [Check Your ParaTime node Status](#check-your-paratime-node-status)
+- [For setting up a gateway node for the web3 JSONRPC](#for-setting-up-a-gateway-node-for-the-web3-jsonrpc)
+  * [Environment Setup](#environment-setup-1)
+  * [Run a web3 gateway node](#run-a-web3-gateway-node)
+
+# Architecture
+
+To run the ParaTime node, you MUST already be an Oasis validator with a registered entity ID on the network. You are probably already running:
+- (**Required**) One or more validator nodes with at least 100 ROSE staked
+- (**Optional**) non-validator nodes
+
+Due to the current design of oasis paratime limitation, we only accept those entity IDs who are validators on oasis mainnet. This limitation will be removed, only when the oasis supports paratime governance in the future release.
+
+In this document, we will discuss how to
+- Run a ParaTime node alongside with your validator node.
+- Run an **optional** web3 gateway node to provide services to the public
+
+The web3 gateway node is entirely optional. Your ParaTime node will participate in the consensus and earn OETHs regardless of whether you run the web3 gateway. However, if you do run a web3 gateway, it must reside on its own virtual machine.
+
+In summary, your node network may look like this:
+- Required: validator node
+- Required: ParaTime node
+- Optional: additional non-validator nodes
+- Optional: web3 gateway nodes
+
+# Current MAINNET network parameters
+- RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff00`
+- OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
+- CHAIN ID: `69`
+- Oasis-SSVM-Runtime & Gateway Version: [v1.5.1](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.5.1)
+- Oasis-node Version(Oasis-Core-Binary): [v20.12.2 with patched, this is an unreleased version based on oasis-core](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis-node)
+- Oasis-Genesis: [mainnet 2020-11-18](https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-11-18/genesis.json)
+
+# Recommended Hardware
+
+- CPU: 2.0 GHz x86-64 CPU
+- Memory: 4GB RAM
+- Disk: 500GB High-Speed Storage (SSD)
+- For your reference, we deploy our own ParaTime node on Azure D4S V3 instances (4 VCPU, 16GB Memory, 500GB Disk space)
+
+# Part 1. Setting up a ParaTime node
+
+## 1-1. Environment
+
+Prepare environment and download pre-built binaries
+
+### 1-1-1 Operating System
+
+Our pre-built binaries only support ***Ubuntu 18.04 and Ubuntu 20.04***
+
+Please use the ***Ubuntu 18.04/20.04*** to set up a machine.
+
+### 1-1-2 Setup Dependency: SSVM
+
+The `libssvm-evmc.so` MUST be put into `/ssvm` folder.
+
+So you will need to create a folder at path `/ssvm` and download ssvm dependency into this folder.
+
+```bash
+mkdir /ssvm \
+    && cd /ssvm \
+    && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
+```
+
+### 1-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime
+
+In the following guide, we use `/home/user/mainnet` as an example. Feel free to replace this path with your own `/path/to/mainnet/folder/`.
+
+```bash
+mkdir -p /home/user/mainnet
+cd /home/user/mainnet
+
+# Oasis-Core
+wget <Oasis-Core-Binary URL, see the network parameter on the above section>
+
+# Mainnet genesis
+wget <Oasis-Genesis URL, see the network parameter on the above section>
+
+# oasis-ssvm-runtime
+wget <Oasis-SSVM-runtime URL, see the network parameter on the above section>
+tar zxvf oasis-ssvm-runtime.tgz
+rm oasis-ssvm-runtime.tgz
+```
+
+### 1-1-4 Copy the `entity.json` from your validator node
+
+```bash
+mkdir -p /home/user/mainnet/entity
+cd /home/user/mainnet/entity
+scp YourValidatorNode:/path/to/your/entity.json ./entity.json
+```
+
+
+### 1-1-5 In summary, your file structure should look like this:
+
+```bash
+/ssvm/libssvm-evmc.so
+
+/home/user/mainnet
+├── entity 
+│   └── entity.json
+├── genesis.json
+├── gateway
+├── oasis-node
+└── oasis-ssvm-runtime
+```
+
+## 1-2 Submit your entity id to join oasiseth whitelist
+
+Please refer to [our ParaTime entities repo](https://github.com/second-state/oasis-ssvm-paratime-entities).
+Follow the README and [an example](https://github.com/second-state/oasis-ssvm-paratime-entities/pull/1) to learn how to submit your entity id. 
+
+## 1-3 Setup a ParaTime Node
+
+### 1-3-1 Expose network ports
+
+- Make sure you should use a proper IP for `$EXTERNAL_IP`.
+- You should expose the following ports: `9100`, `9200`, `26656`, `8545`
+  - `9100`: This port is for OasisParaTime gateway connection.
+  - `9200`: This port is for OasisParaTime P2P connection.
+  - `26656`: This port is for tendermint consensus gossip.
+  - `8545`: This port is for JSONRPC endpoint.
+
+### 1-3-2 Create your runtime data folder
+
+```bash
+mkdir -m 700 -p /home/user/mainnet/node
+```
+
+### 1-3-2 Run a ParaTime Node
+```
+# The following commands should be executed in /home/user/mainnet folder
+cd /home/user/mainnet
+
+export RUNTIME_ID=<SSVM_RUNTIME_ID, see the current parameters section in this wiki>
+export EXTERNAL_IP=<YOUR_EXTERNAL_IP>
+export ENTITY_DIR=/home/user/mainnet/entity
+export DATA_DIR=/home/user/mainnet/node
+export GENESIS_JSON=/home/user/mainnet/genesis.json
+export RUNTIME_BINARY=/home/user/mainnet/oasis-ssvm-runtime
+export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
+
+/home/user/mainnet/oasis-node \
+  --datadir $DATA_DIR \
+  --log.level debug \
+  --log.format json \
+  --log.file $DATA_DIR/node.log \
+  --worker.registration.entity $ENTITY_DIR/entity.json \
+  --genesis.file $GENESIS_JSON \
+  --worker.storage.backend badger \
+  --worker.storage.enabled \
+  --worker.compute.enabled \
+  --worker.runtime.provisioner unconfined \
+  --worker.executor.schedule_check_tx.enabled \
+  --grpc.log.debug \
+  --runtime.history.tag_indexer.backend bleve \
+  --runtime.supported $RUNTIME_ID \
+  --worker.runtime.paths $RUNTIME_ID=$RUNTIME_BINARY \
+  --debug.dont_blame_oasis \
+  --consensus.tendermint.p2p.seed $SEED_NODE_ADDRESS \
+  --consensus.tendermint.core.listen_address tcp://0.0.0.0:26656 \
+  --worker.client.addresses $EXTERNAL_IP:9100 \
+  --worker.p2p.addresses $EXTERNAL_IP:9200
+```
+
+### 1-3-3 Sign an update entity registration transaction on the machine which **has the private key**
+
+- **Since your private key is not on any online machine, you should sign this transaction offline.**
+- This step is to add your new ParaTime node to your entity.
+- Join all your node IDs (Including your **validator node ID** and **other node IDs**) by `,` to get `$NODE_IDS`.
+
+#### How to find your node ID
+From `$DATA_DIR/identity_pub.pem`. Or `/home/user/mainnet/node/identity_pub.pem` in this guide.
+
+```
+cat $DATA_DIR/identity_pub.pem
+
+(output below)
+-----BEGIN ED25519 PUBLIC KEY-----
+k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
+-----END ED25519 PUBLIC KEY-----
+```
+
+#### Commands to sign the transaction
+
+```
+export NONCE=<YOUR_NONCE>
+export ENTITY_DIR=/home/user/mainnet/entity/
+export GENESIS_JSON=/home/user/genesis.json
+export OUTPUT_TX=/home/user/update_entity.tx
+export NODE_IDS=<VALIDATOR_NODE_ID>,<PARATIME_NODE_ID>,<OTHER_NODE_ID_1>,...,<OTHER_NODE_ID_N>
+
+oasis-node registry entity update \
+  --signer.dir $ENTITY_DIR  \
+  --entity.node.id $NODE_IDS
+
+oasis-node registry entity gen_register \
+  --genesis.file $GENESIS_JSON \
+  --signer.backend file \
+  --signer.dir $ENTITY_DIR \
+  --transaction.file $OUTPUT_TX \
+  --transaction.fee.gas 7000 \
+  --transaction.fee.amount 0 \
+  --transaction.nonce $NONCE \
+  --debug.dont_blame_oasis
+```
+
+### 1-3-4 Submit your update entity registration transaction
+
+```bash
+oasis-node consensus submit_tx \
+    --transaction.file /path/to/your/tx/file/in/previous/step \
+    --address unix:/path/to/internal.sock
+```
+
+## 1-4 Check Your ParaTime node Status
+
+### 1-4-1 Make sure your ParaTime node is fully synced up
+
+```bash
+oasis-node control is-synced -a unix:/path/to/internal.sock
+
+(output below)
+node completed initial syncing
+```
+
+### 1-4-2 Verify your ParaTime node is registered
+
+If your paratime node is registered, you can find an external `runtimes` information in the `registration` like this:
+
+```bash
+oasis-node control status
+
+(output below)
+{
+  "software_version": "20.12.2-git3df52204f",
+  "identity": {
+    ...(omitted)...
+  },
+  "consensus": {
+    ...(omitted)...
+  },
+  "runtimes": {
+    ...(omitted)...
+  },
+  "registration": {
+    "last_registration": "2020-11-26T05:13:31Z",
+    "descriptor": {
+        ...(omitted)...
+      },
+      "p2p": {
+        ...(omitted)...
+      },
+      "consensus": {
+        ...(omitted)...
+      },
+      "runtimes": [
+        {
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
+          "version": {
+            "minor": 3
+          },
+          "capabilities": {},
+          "extra_info": null
+        }
+      ],
+      "roles": 3
+    }
+  }
+}
+```
+
+## 1-5 Your paratime nodes are synced and registered
+
+
+# Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC
+
+## Environment Setup
+
+On the gateway node, you only need the `oasis-core`, `libssvm-evmc.so`, and `gateway`.
+We provide pre-built binaries for Ubuntu 18.04 or 20.04.
+
+### Get SSVM
+
+The `libssvm-evmc.so` must be put into `/ssvm` folder.
+
+```bash
+mkdir /ssvm \
+    && cd /ssvm \
+    && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
+```
+
+### Get latest oasis-core, mainnet genesis, and oasis-ssvm-runtime
+```bash
+# oasis-node
+wget https://github.com/oasisprotocol/oasis-core/releases/download/v20.10/oasis_core_20.10_linux_amd64.tar.gz
+tar zxvf oasis_core_20.10_linux_amd64.tar.gz
+cp oasis_core_20.10_linux_amd64/oasis-node ./
+rm -r oasis_core_20.10_linux_amd64 oasis_core_20.10_linux_amd64.tar.gz
+
+# genesis
+wget https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-10-01/genesis.json
+
+# oasis-ssvm-runtime and gateway
+wget https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.2.0/oasis-ssvm-runtime.tgz
+tar zxvf oasis-ssvm-runtime.tgz
+rm oasis-ssvm-runtime.tgz
+```
+
+### The file structure
+
+```bash
+/ssvm/libssvm-evmc.so
+
+/path/to/your/mainnet/folder
+├── genesis.json
+├── gateway
+├── oasis-node
+└── oasis-ssvm-runtime
+```
+
+## Run a web3 gateway node
+
+- You should expose the following ports: `9100`, `9200`, `26656`, `8545`
+  - `9100`: This port is for OasisParaTime gateway connection.
+  - `9200`: This port is for OasisParaTime P2P connection.
+  - `26656`: This port is for tendermint consensus gossip.
+  - `8545`: This port is for JSONRPC endpoint.
+
+### Create config.lightweight.yml in /your/mainnet/folder
+
+```yml
+datadir: /path/to/your/mainnet/data_dir
+log:
+  level: warn
+  format: json
+  file: /path/to/your/log
+genesis:
+  file: /path/to/your/mainnet/genesis.json
+storage:
+  backend: client
+grpc:
+  log:
+    debug: true
+runtime:
+  supported: "<RUNTIME_ID>"
+  history:
+    tag_indexer:
+      backend: bleve
+worker:
+  p2p:
+    enabled: true
+consensus:
+  tendermint:
+    core:
+      listen_address: tcp://0.0.0.0:26656
+    p2p:
+      seed:
+        - "<OASIS_SEED_NODE_ADDRESS>"
+```
+
+### Run web3 gateway node
+
+```bash
+# run node
+oasis-node --config ./config.lightweight.yml
+```
+
+### Run gateway in another window
+
+```bash
+# run gateway
+export RUNTIME_ID=<RUNTIME_ID>
+gateway \
+  --interface 0.0.0.0 \ # Remove this line, if you don't want to expose your gateway.
+  --node-address unix:./node/internal.sock \
+  --runtime-id $RUNTIME_ID
+```
+
+# Reference
+
+## Create your entity if you don't have one
+
+Please refer to the [Oasis: Create your entity guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator#creating-your-entity) to generate your own entity.
+
+The **entity id** is required. We must add your entity id to our ParaTime allowlist to make sure you have the permission to run a runtime node.
+
+## Setup an Oasis Validator node if you don't have one
+
+You need an Oasis node to submit `register node` transactions. If you don't have one of these nodes, please follow the oasis docs to set up a [Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator) or a [Non-Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-non-validator)
