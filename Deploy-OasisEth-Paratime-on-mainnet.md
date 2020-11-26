@@ -5,12 +5,12 @@ Please notice that this is ***NOT a production version of ParaTime***. We will r
 
 # Overview
 
-In this guide, you will learn how to setup a OasisEth Paratime to join our committee. You will deploy two different nodes including 
+In this guide, you will learn how to set up an OasisEth Paratime to join our committee. You will deploy two different nodes including 
 
 1. an Oasis Ethereum ParaTime node (**required**) and
 1. a gateway node that provides public web3 RPC services (**optional**)
 
-We suggest each node to be deployed on a separate virtual machine, due to the network ports will have conflict with different nodes on the same machine.
+We suggest each node to be deployed on a separate virtual machine because the network ports will have a conflict with different nodes on the same machine.
 
 To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasiseth.org/ 
 
@@ -66,10 +66,10 @@ To run the ParaTime node, you MUST already be an Oasis validator with a register
 - (**Required**) One or more validator nodes with at least 100 ROSE staked
 - (**Optional**) non-validator nodes
 
-Due to the current design of oasis paratime limitation, we only accept those entity IDs who are validators on oasis mainnet. This limitation will be removed, only when the oasis supports paratime governance in the future release.
+Due to the current design of the oasis paratime limitation, we only accept those entity IDs who are validators on the oasis mainnet. This limitation will be removed, only when the oasis supports paratime governance in the future release.
 
 In this document, we will discuss how to
-- Run a ParaTime node alongside with your validator node.
+- Run a ParaTime node alongside your validator node.
 - Run an **optional** web3 gateway node to provide services to the public
 
 The web3 gateway node is entirely optional. Your ParaTime node will participate in the consensus and earn OETHs regardless of whether you run the web3 gateway. However, if you do run a web3 gateway, it must reside on its own virtual machine.
@@ -99,7 +99,7 @@ In summary, your node network may look like this:
 
 ## 1-1. Environment
 
-Prepare environment and download pre-built binaries
+Prepare the environment and download pre-built binaries
 
 ### 1-1-1 Operating System
 
@@ -173,10 +173,10 @@ Follow the README and [an example](https://github.com/second-state/oasis-ssvm-pa
 
 - Make sure you should use a proper IP for `$EXTERNAL_IP`.
 - You should expose the following ports: `9100`, `9200`, `26656`, `8545`
-  - `9100`: This port is for OasisParaTime gateway connection.
-  - `9200`: This port is for OasisParaTime P2P connection.
+  - `9100`: This port is for the Oasis ParaTime gateway connection.
+  - `9200`: This port is for the Oasis ParaTime P2P connection.
   - `26656`: This port is for tendermint consensus gossip.
-  - `8545`: This port is for JSONRPC endpoint.
+  - `8545`: This port is for the JSONRPC endpoint.
 
 ### 1-3-2 Create your runtime data folder
 
@@ -334,7 +334,7 @@ oasis-node control status
 
 ## 2-1. Environment
 
-Prepare environment and download pre-built binaries
+Prepare the environment and download pre-built binaries
 
 ### 2-1-1 Operating System
 
@@ -393,10 +393,10 @@ rm oasis-ssvm-runtime.tgz
 
 - Make sure you should use a proper IP for `$EXTERNAL_IP`.
 - You should expose the following ports: `9100`, `9200`, `26656`, `8545`
-  - `9100`: This port is for OasisParaTime gateway connection.
-  - `9200`: This port is for OasisParaTime P2P connection.
+  - `9100`: This port is for the Oasis ParaTime gateway connection.
+  - `9200`: This port is for the Oasis ParaTime P2P connection.
   - `26656`: This port is for tendermint consensus gossip.
-  - `8545`: This port is for JSONRPC endpoint.
+  - `8545`: This port is for the JSONRPC endpoint.
 
 ### 2-2-2 Create your runtime data folder
 
@@ -457,7 +457,7 @@ gateway \
   --runtime-id $RUNTIME_ID
 ```
 
-## 2-3 Now, your web3 rpc node is working
+## 2-3 Now, your web3 RPC node is working
 
 # Reference
 
