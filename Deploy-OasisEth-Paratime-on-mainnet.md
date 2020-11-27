@@ -114,7 +114,7 @@ The `libssvm-evmc.so` MUST be put into `/ssvm` folder.
 So you will need to create a folder at path `/ssvm` and download ssvm dependency into this folder.
 
 ```bash
-mkdir /ssvm \
+mkdir -p /ssvm \
     && cd /ssvm \
     && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
 ```
@@ -406,7 +406,7 @@ rm oasis-ssvm-runtime.tgz
 mkdir -m 700 -p /home/user/mainnet/node
 ```
 
-### 2-2-3 Create config.lightweight.yml in your `/home/user/mainnet
+### 2-2-3 Create config.lightweight.yml in your `/home/user/mainnet`
 
 ```yml
 datadir: /home/user/mainnet/node
