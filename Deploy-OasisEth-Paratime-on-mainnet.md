@@ -84,8 +84,8 @@ In summary, your node network may look like this:
 - RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff00`
 - OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
 - CHAIN ID: `69`
-- Oasis-SSVM-Runtime & Gateway Version: [v1.5.1](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.5.1)
-- Oasis-node Version(Oasis-Core-Binary): [v20.12.2 with patched, this is an unreleased version based on oasis-core](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis-node)
+- Oasis-SSVM-Runtime & Gateway Version: [v1.5.1](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis-ssvm-runtime.tgz)
+- Oasis-node Version(Oasis-Core-Binary): [v20.12.2-git3df52204f, with several storage related patches](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz)
 - Oasis-Genesis: [mainnet 2020-11-18](https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-11-18/genesis.json)
 
 # Recommended Hardware
@@ -129,6 +129,8 @@ cd /home/user/mainnet
 
 # Oasis-Core
 wget <Oasis-Core-Binary URL, see the network parameter on the above section>
+tar zxvf oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz
+rm oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz
 
 # Mainnet genesis
 wget <Oasis-Genesis URL, see the network parameter on the above section>
