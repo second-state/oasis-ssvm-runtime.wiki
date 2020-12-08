@@ -87,7 +87,7 @@ In summary, your node network may look like this:
 - OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
 - CHAIN ID: `69`
 - The genesis timestamp is set to `2020/12/09 UTC 00:00:00`.
-- To verify the coin unlock mechanism, we will set the speedup to 100x, which means every unlock round is set to 8 hours.
+- To verify the coin unlock mechanism, we will set the speedup to `100x`, which means every unlock round is set to 8 hours.
  
 - SSVM-EVMC Version: [evmc6-0.1.1](https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so)
 - Oasis-SSVM-Runtime & Gateway Version: [v1.5.1](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis-ssvm-runtime.tgz)
