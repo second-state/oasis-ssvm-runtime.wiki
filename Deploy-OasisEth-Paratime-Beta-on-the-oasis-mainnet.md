@@ -132,8 +132,8 @@ cd /home/user/mainnet
 
 # Oasis-Core
 wget <Oasis-Core-Binary URL, see the network parameter on the above section>
-tar zxvf oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz
-rm oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz
+tar zxvf oasis_core_20.12.3_linux_amd64.tar.gz
+rm oasis_core_20.12.3_linux_amd64.tar.gz
 
 # Mainnet genesis
 wget <Oasis-Genesis URL, see the network parameter on the above section>
@@ -204,7 +204,7 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 
 /home/user/mainnet/oasis-node \
   --datadir $DATA_DIR \
-  --log.level debug \
+  --log.level warn \
   --log.format json \
   --log.file $DATA_DIR/node.log \
   --worker.registration.entity $ENTITY_DIR/entity.json \
@@ -214,7 +214,6 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
   --worker.compute.enabled \
   --worker.runtime.provisioner unconfined \
   --worker.executor.schedule_check_tx.enabled \
-  --grpc.log.debug \
   --runtime.history.tag_indexer.backend bleve \
   --runtime.supported $RUNTIME_ID \
   --worker.runtime.paths $RUNTIME_ID=$RUNTIME_BINARY \
@@ -421,9 +420,6 @@ genesis:
   file: /home/user/mainnet/genesis.json
 storage:
   backend: client
-grpc:
-  log:
-    debug: true
 runtime:
   supported: "<RUNTIME_ID>"
   history:
