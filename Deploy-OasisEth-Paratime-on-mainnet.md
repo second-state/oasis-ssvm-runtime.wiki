@@ -1,3 +1,7 @@
+# **Under construction**
+
+If you want to join the OasisEth mainnet beta, please refer to [this guide](https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-Beta-on-the-oasis-mainnet)
+
 # NOTICE
 The following guide is based on Oasis **MAINNET** network.
 
