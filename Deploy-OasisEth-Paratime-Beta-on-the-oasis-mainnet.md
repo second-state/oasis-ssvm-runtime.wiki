@@ -99,7 +99,7 @@ In summary, your node network may look like this:
 - CPU: 2.0 GHz x86-64 CPU
 - Memory: 4GB RAM
 - Disk: 500GB High-Speed Storage (SSD)
-- For your reference, we deploy our own ParaTime node on Azure F2s v2 instances (2 VCPU, 4GB Memory, 500GB Disk space, 0.106USD/hour)
+- For your reference, we deploy our own ParaTime node on Azure D2S instances (2 VCPU, 4GB Memory, 500GB Disk space, 0.0496USD/hour)
 
 # Part 1. Setting up a ParaTime node
 
