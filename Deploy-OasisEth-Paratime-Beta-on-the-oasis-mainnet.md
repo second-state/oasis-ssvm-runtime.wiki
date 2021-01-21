@@ -463,6 +463,24 @@ gateway \
 
 ## 2-3 Now, your web3 RPC node is working
 
+# Maintenance
+
+## Part 1. OasisEth Paratime node
+
+1. Stop your paratime node
+2. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
+3. Replace the old ones with the new ones which is downloaded in step 2
+4. Start your node
+
+## Part 2. Web3 RPC node
+
+1. Stop your gateway
+2. Stop your web3 rpc node
+3. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
+4. Replace the old ones with the new ones which is downloaded in step 3
+5. Start your web3 rpc node
+6. Start your gateway
+
 # Reference
 
 ## Create your entity if you don't have one
