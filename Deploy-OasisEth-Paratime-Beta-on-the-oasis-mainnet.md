@@ -90,8 +90,8 @@ In summary, your node network may look like this:
 - To verify the coin unlock mechanism, we will set the speedup to `100x`, which means every unlock round is set to 8 hours.
  
 - SSVM-EVMC Version: [evmc6-0.1.1](https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so)
-- Oasis-SSVM-Runtime & Gateway Version: [v1.5.1](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis-ssvm-runtime.tgz)
-- Oasis-node Version(Oasis-Core-Binary): [v20.12.3](https://github.com/oasisprotocol/oasis-core/releases/download/v20.12.3/oasis_core_20.12.3_linux_amd64.tar.gz)
+- Oasis-SSVM-Runtime & Gateway Version: [v1.5.2](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.2/oasis-ssvm-runtime.tgz)
+- Oasis-node Version(Oasis-Core-Binary): [v20.12.4](https://github.com/oasisprotocol/oasis-core/releases/download/v20.12.4/oasis_core_20.12.4_linux_amd64.tar.gz)
 - Oasis-Genesis: [mainnet 2020-11-18](https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-11-18/genesis.json)
 
 # Recommended Hardware
@@ -99,7 +99,7 @@ In summary, your node network may look like this:
 - CPU: 2.0 GHz x86-64 CPU
 - Memory: 4GB RAM
 - Disk: 500GB High-Speed Storage (SSD)
-- For your reference, we deploy our own ParaTime node on Azure B2S/F2s V2 instances (2 VCPU, 4GB Memory, 500GB Disk space)
+- For your reference, we deploy our own ParaTime node on Azure B2S instances (2 VCPU, 4GB Memory, 500GB Disk space)
 
 # Part 1. Setting up a ParaTime node
 
