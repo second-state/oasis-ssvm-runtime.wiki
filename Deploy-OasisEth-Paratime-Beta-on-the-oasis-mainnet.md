@@ -37,8 +37,6 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
     + [1-3-2 Create your runtime data folder](#1-3-2-create-your-runtime-data-folder)
     + [1-3-3 Run a ParaTime Node](#1-3-3-run-a-paratime-node)
     + [1-3-4 Sign an update entity registration transaction on the machine which **has the private key**](#1-3-4-sign-an-update-entity-registration-transaction-on-the-machine-which---has-the-private-key--)
-      - [How to find your node ID](#how-to-find-your-node-id)
-      - [Commands to sign the transaction](#commands-to-sign-the-transaction)
     + [1-3-5 Submit your update entity registration transaction](#1-3-5-submit-your-update-entity-registration-transaction)
   * [1-4 Check Your ParaTime node Status](#1-4-check-your-paratime-node-status)
     + [1-4-1 Make sure your ParaTime node is fully synced up](#1-4-1-make-sure-your-paratime-node-is-fully-synced-up)
@@ -53,13 +51,18 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [2-2 Setup a web3 gateway node](#2-2-setup-a-web3-gateway-node)
     + [2-2-1 Expose network ports](#2-2-1-expose-network-ports)
     + [2-2-2 Create your runtime data folder](#2-2-2-create-your-runtime-data-folder)
-    + [2-2-3 Create config.lightweight.yml in your `/home/user/mainnet](#2-2-3-create-configlightweightyml-in-your---home-user-mainnet)
+    + [2-2-3 Create config.lightweight.yml in your `/home/user/mainnet`](#2-2-3-create-configlightweightyml-in-your---home-user-mainnet-)
     + [2-2-4 Run client node](#2-2-4-run-client-node)
     + [2-2-5 Run web3 rpc gateway](#2-2-5-run-web3-rpc-gateway)
-  * [2-3 Now, your web3 rpc node is working](#2-3-now--your-web3-rpc-node-is-working)
+  * [2-3 Now, your web3 RPC node is working](#2-3-now--your-web3-rpc-node-is-working)
+- [Maintenance](#maintenance)
+  * [Part 1. OasisEth Paratime node](#part-1-oasiseth-paratime-node)
+  * [Part 2. Web3 RPC node](#part-2-web3-rpc-node)
 - [Reference](#reference)
   * [Create your entity if you don't have one](#create-your-entity-if-you-don-t-have-one)
   * [Setup an Oasis Validator node if you don't have one](#setup-an-oasis-validator-node-if-you-don-t-have-one)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 
 # Architecture
