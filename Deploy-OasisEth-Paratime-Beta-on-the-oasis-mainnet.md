@@ -138,8 +138,8 @@ cd /home/user/mainnet
 
 # Oasis-Core
 wget <Oasis-Core-Binary URL, see the network parameter on the above section>
-tar zxvf oasis_core_20.12.3_linux_amd64.tar.gz
-rm oasis_core_20.12.3_linux_amd64.tar.gz
+tar zxvf oasis_core_20.12.4_linux_amd64.tar.gz
+rm oasis_core_20.12.4_linux_amd64.tar.gz
 
 # Mainnet genesis
 wget <Oasis-Genesis URL, see the network parameter on the above section>
@@ -300,7 +300,7 @@ oasis-node control status
 
 (output below)
 {
-  "software_version": "20.12.2-git3df52204f",
+  "software_version": "20.12.4",
   "identity": {
     ...(omitted)...
   },
