@@ -277,7 +277,7 @@ oasis-node registry entity gen_register \
 ```bash
 oasis-node consensus submit_tx \
     --transaction.file /path/to/your/tx/file/in/previous/step \
-    --address unix:/path/to/internal.sock
+    --address unix:/home/user/mainnet/node/internal.sock
 ```
 
 ## 1-4 Check Your ParaTime node Status
@@ -285,7 +285,7 @@ oasis-node consensus submit_tx \
 ### 1-4-1 Make sure your ParaTime node is fully synced up
 
 ```bash
-oasis-node control is-synced -a unix:/path/to/internal.sock
+oasis-node control is-synced -a unix:/home/user/mainnet/node/internal.sock
 
 (output below)
 node completed initial syncing
