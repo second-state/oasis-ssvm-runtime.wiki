@@ -495,3 +495,41 @@ The **entity id** is required. We must add your entity id to our ParaTime allowl
 ## Setup an Oasis Validator node if you don't have one
 
 You need an Oasis node to submit `register node` transactions. If you don't have one of these nodes, please follow the oasis docs to set up a [Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator) or a [Non-Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-non-validator)
+
+# Troubleshooting
+
+## Start node with wrong seed
+
+### Error message
+
+If you get one of the following error message:
+
+```
+{"caller":"registry.go:435","err":"consensus: no committed blocks","level":"error","module":"registry/tendermint","msg":"runtime notifier: unable to get a list of runtimes","ts":"2021-01-11T16:26:31.847903663Z"}
+{"caller":"registry.go:423","err":"consensus: no committed blocks","level":"error","module":"registry/tendermint","msg":"node list notifier: unable to get a list of nodes","ts":"2021-01-11T16:26:31.885906513Z"}
+{"caller":"scheduler.go:152","err":"consensus: no committed blocks","level":"error","module":"scheduler/tendermint","msg":"couldn't get current committees. won't send them. good luck to the subscriber","ts":"2021-01-11T16:26:31.902684412Z"}
+{"caller":"grpc.go:202","err":"context canceled","level":"error","method":"/oasis-core.NodeController/WaitSync","module":"grpc/internal","msg":"request failed","req_seq":2,"ts":"2021-01-11T17:44:36.151422213Z"}
+```
+
+### How to fix it
+
+Please check your seed is setting to the right one.
+
+#### Command line options
+
+```
+oasis-node ...
+  --consensus.tendermint.p2p.seed $SEED_NODE_ADDRESS
+```
+
+#### Config.yml
+
+```yaml
+
+consensus:
+  tendermint:
+    ...
+    p2p:
+      seed:
+        - "<SEED_NODE_ADDRESS>"
+```
