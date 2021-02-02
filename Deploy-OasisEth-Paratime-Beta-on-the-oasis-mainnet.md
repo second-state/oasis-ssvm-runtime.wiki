@@ -42,6 +42,8 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
     + [1-4-1 Make sure your ParaTime node is fully synced up](#1-4-1-make-sure-your-paratime-node-is-fully-synced-up)
     + [1-4-2 Verify your ParaTime node is registered](#1-4-2-verify-your-paratime-node-is-registered)
   * [1-5 Your paratime nodes are synced and registered](#1-5-your-paratime-nodes-are-synced-and-registered)
+  * [1-6 (**Optional**) Set up the web3 RPC service within the paratime node](#1-6----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
+    + [1-6-1 Run web3 rpc gateway](#1-6-1-run-web3-rpc-gateway)
 - [Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC](#part-2----optional----set-up-a-gateway-node-for-the-web3-jsonrpc)
   * [2-1. Environment](#2-1-environment)
     + [2-1-1 Operating System](#2-1-1-operating-system)
@@ -61,8 +63,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
 - [Reference](#reference)
   * [Create your entity if you don't have one](#create-your-entity-if-you-don-t-have-one)
   * [Setup an Oasis Validator node if you don't have one](#setup-an-oasis-validator-node-if-you-don-t-have-one)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+- [Troubleshooting](#troubleshooting)
 
 
 # Architecture
@@ -339,6 +340,27 @@ oasis-node control status
 
 ## 1-5 Your paratime nodes are synced and registered
 
+Awesome! You already set up the paratime node!
+
+## 1-6 (**Optional**) Set up the web3 RPC service within the paratime node
+
+We don't recommend you run the web3 RPC service within the paratime node, but you can still do that.
+
+**If you are going to provide the web3 RPC service for public usage, please refer to the Part 2 to set up a single web3 RPC service node for stability and scalability.**
+
+### 1-6-1 Run web3 rpc gateway
+
+```bash
+# run gateway
+export RUNTIME_ID=<RUNTIME_ID>
+gateway \
+  --interface 0.0.0.0 \ # Remove this line, if you don't want to expose your gateway.
+  --node-address unix:/path/to/your/internal.sock \
+  --runtime-id $RUNTIME_ID
+```
+
+<br>
+<br>
 
 # Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC
 
@@ -472,7 +494,7 @@ gateway \
 
 1. Stop your paratime node
 2. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
-3. Replace the old ones with the new ones which is downloaded in step 2
+3. Replace the old ones with the new ones which are downloaded in step 2
 4. Start your node
 
 ## Part 2. Web3 RPC node
@@ -480,7 +502,7 @@ gateway \
 1. Stop your gateway
 2. Stop your web3 rpc node
 3. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
-4. Replace the old ones with the new ones which is downloaded in step 3
+4. Replace the old ones with the new ones which are downloaded in step 3
 5. Start your web3 rpc node
 6. Start your gateway
 
@@ -502,7 +524,7 @@ You need an Oasis node to submit `register node` transactions. If you don't have
 
 ### Error message
 
-If you get one of the following error message:
+If you get one of the following error messages:
 
 ```
 {"caller":"registry.go:435","err":"consensus: no committed blocks","level":"error","module":"registry/tendermint","msg":"runtime notifier: unable to get a list of runtimes","ts":"2021-01-11T16:26:31.847903663Z"}
