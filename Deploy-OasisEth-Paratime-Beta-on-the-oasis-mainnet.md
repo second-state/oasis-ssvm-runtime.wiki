@@ -253,7 +253,7 @@ k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
 ```
 export NONCE=<YOUR_NONCE>
 export ENTITY_DIR=/home/user/mainnet/entity/
-export GENESIS_JSON=/home/user/genesis.json
+export GENESIS_JSON=/home/user/mainnet/genesis.json
 export OUTPUT_TX=/home/user/update_entity.tx
 export NODE_IDS=<VALIDATOR_NODE_ID>,<PARATIME_NODE_ID>,<OTHER_NODE_ID_1>,...,<OTHER_NODE_ID_N>
 
