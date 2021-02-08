@@ -69,7 +69,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
 # Architecture
 
 To run the ParaTime node, you MUST already be an Oasis validator with a registered entity ID on the network. You are probably already running:
-- (**Required**) One or more validator nodes with at least 100 ROSE staked (This is for OasisEth Paratime)
+- (**Required**) One or more validator nodes with at least ***200 ROSEs staked*** (This is for OasisEth Paratime)
 - (**Optional**) non-validator nodes
 
 If you are starting from setting up an oasis validator node, please notice that oasis entity registration and validator node registration will ask extra ROSEs staked. See oasis document for more details: https://docs.oasis.dev/general/contribute-to-the-network/run-validator#stake-requirements
