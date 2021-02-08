@@ -570,3 +570,49 @@ consensus:
       seed:
         - "<SEED_NODE_ADDRESS>"
 ```
+
+## Why the `executor_role` and `storage_role` are `invalid`
+
+When you check the `oasis-node control status`, you can find your registration information and the worker status. You may find that your registration is done like this:
+
+```
+(...omitted...)
+"registration": {
+    "last_registration": "2021-02-08T10:38:06+01:00",
+    "descriptor": {
+      "v": 1,
+      "id": "...",
+      "entity_id": "...",
+      "expiration": 3148,
+(...omitted...)
+      "runtimes": [
+        {
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wE=",
+          "version": {
+            "minor": 3
+          },
+          "capabilities": {},
+          "extra_info": null
+        }
+      ],
+      "roles": 3
+    }
+  }
+(...omitted...)
+```
+
+But you still find that:
+
+```
+"is_validator": false
+"executor_role": "invalid",
+"storage_role": "invalid",
+"is_txn_scheduler": false,
+```
+
+* The `is_validator` means the current node is oasis validator or not. This should be always false, because paratime node is not a validator node.
+* The `executor_role` means the current node is in the executor committee in this epoch period. If is, the value will be `worker`, otherwise, the value will be `invalid`.
+* The `storage_role` means the current node is in the storage committee in this epoch period. If is, the value will be `worker`, otherwise, the value will be `invalid`.
+* The `is_txn_scheduler` means the current node is in executor/storage committee, and this node is the current block proposer. 
+
+Please notice that even your entity is in the paratime whitelist, you may not in each `executor` committee or `storage` committee. The committee will be chosen from the whitelist every epoch time.
