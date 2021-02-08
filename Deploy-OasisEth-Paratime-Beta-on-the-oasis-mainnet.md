@@ -72,10 +72,20 @@ To run the ParaTime node, you MUST already be an Oasis validator with a register
 - (**Required**) One or more validator nodes with at least ***200 ROSEs staked*** (This is for OasisEth Paratime)
 - (**Optional**) non-validator nodes
 
+According to the paratime architecture, a paratime node contains two roles (a) compute role and (b) storage role.
+* (a) compute role will do the execution jobs such as transferring OETH, deploying smart contracts, and executing the smart contracts.
+* (b) storage role will handle the paratime states such as smart contract bytecode, account balance...
+
+So it will need 100 ROSEs for compute role, and 100 ROSEs for storage role.
+
+<br> 
+
 If you are starting from setting up an oasis validator node, please notice that oasis entity registration and validator node registration will ask extra ROSEs staked. See oasis document for more details: https://docs.oasis.dev/general/contribute-to-the-network/run-validator#stake-requirements
 According to the oasis document, your first validator node setup should have:
 * 100 ROSE staked for your entity's registration since that is the current entity's staking threshold.
 * 100 ROSE staked for your validator node's registration since that is the current validator node's staking threshold.
+
+<br>
 
 Due to the current design of the oasis paratime limitation, we only accept those entity IDs who are validators on the oasis mainnet. This limitation will be removed, only when the oasis supports paratime governance in the future release.
 
