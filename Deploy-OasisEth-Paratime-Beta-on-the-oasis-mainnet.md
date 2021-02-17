@@ -87,7 +87,7 @@ According to the oasis document, your first validator node setup should have:
 
 <br>
 
-Due to the current design of the oasis paratime limitation, we only accept those entity IDs who are validators on the oasis mainnet. This limitation will be removed, only when the oasis supports paratime governance in the future release.
+Due to the current design of the oasis paratime limitation, we only accept those entity IDs who are running a validator nodes on the oasis mainnet, please notice that you don't need to be the top 80 on the consensus committee. This limitation will be removed, only when the oasis supports paratime governance in the future release.
 
 In this document, we will discuss how to
 - Run a ParaTime node alongside your validator node.
