@@ -253,6 +253,8 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 - Join all your node IDs (Including your **validator node ID** and **other node IDs**) by `,` to get `$NODE_IDS`.
 
 #### How to find your node ID
+Please notice that the node ID will be generated automatically after running the oasis-node command in the first time.
+
 From `$DATA_DIR/identity_pub.pem`. Or `/home/user/mainnet/node/identity_pub.pem` in this guide.
 
 ```
