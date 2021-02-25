@@ -1,0 +1,7 @@
+Dear OETH Community and Validators, 
+
+The Oasis Ethereum team has talked to the Oasis Network team and reached consensus on allowing all validators running nodes on Oasis (in the top 80 consensus committe or not) to earn the OETH token rewards. The token paper is updated and please check it out: https://www.oasiseth.org/assets/Oasis_ETH_gas_token.pdf , and also the updated beta deployment instruction: https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-Beta-on-the-oasis-mainnet.
+
+Also please take notice that OETH token will still be awarded proportionately base on your staked ROSE, which means it is still the more ROSE you stake the more OETH you get.
+
+The Oasis Ethereum mainnet launch date is postponed from end Feb. to Early March. The plan now is to have genesis on 4th March. We will emphasize by notifying this date again to make sure all the OETH slack, discord and TG group's validators are aware of this. The mainnet deployment instruction will be ready on March 3rd  and after the genesis on March 4th you will have 3 days to set up your node. Be mindful that you won't get any OETH token reward if your nodes are not online by March 7th. Then you need to run/maintain your nodes and keep them online. Your OETH token reward will be distributed every month. This means your OETH reward for the first month will be distributed to your OETH addresses on the first workday after April 7th.
