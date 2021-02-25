@@ -87,7 +87,10 @@ According to the oasis document, your first validator node setup should have:
 
 <br>
 
-Due to the current design of the oasis paratime limitation, we only accept those entity IDs who are running a validator nodes on the oasis mainnet, please notice that you don't need to be the top 80 on the consensus committee. This limitation will be removed, only when the oasis supports paratime governance in the future release.
+Please notice that you MUST run an validator node with some ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator nodes on the oasis mainnet.
+
+After receiving the community voice, the team decide to remove the limitation of the top 80 ROSE staker restriction, which means your oasis validator node is no need to be in the consensus committee, but you can still receive the OETH reward. 
+
 
 In this document, we will discuss how to
 - Run a ParaTime node alongside your validator node.
