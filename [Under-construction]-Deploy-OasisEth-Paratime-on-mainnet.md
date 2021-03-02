@@ -1,11 +1,6 @@
-# **Under construction**
+# WARNING
 
-If you want to join the OasisEth mainnet beta, please refer to [this guide](https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-Beta-on-the-oasis-mainnet)
-
-# NOTICE
-The following guide is based on Oasis **MAINNET** network.
-
-Please notice that this is ***NOT a production version of ParaTime***. We will run the SSVM ParaTime beta for several weeks before we launch the production version.
+This documentation is still under construction. Use it with your own risks.
 
 # Overview
 
@@ -16,7 +11,14 @@ In this guide, you will learn how to set up an OasisEth Paratime to join our com
 
 We suggest each node to be deployed on a separate virtual machine because the network ports will have a conflict with different nodes on the same machine.
 
-To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasiseth.org/ 
+The web3 gateway node is entirely optional. Your ParaTime node will participate in the consensus and earn OETHs regardless of whether you run the web3 gateway. However, if you do run a web3 gateway, it must reside on its own virtual machine.
+
+In summary, your node network may look like this:
+- Required: an Oasis validator node
+- Required: a ParaTime node
+- Optional: a web3 gateway
+
+To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasiseth.org/
 
 # TOC
 
@@ -39,13 +41,13 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
     + [1-3-2 Create your runtime data folder](#1-3-2-create-your-runtime-data-folder)
     + [1-3-3 Run a ParaTime Node](#1-3-3-run-a-paratime-node)
     + [1-3-4 Sign an update entity registration transaction on the machine which **has the private key**](#1-3-4-sign-an-update-entity-registration-transaction-on-the-machine-which---has-the-private-key--)
-      - [How to find your node ID](#how-to-find-your-node-id)
-      - [Commands to sign the transaction](#commands-to-sign-the-transaction)
     + [1-3-5 Submit your update entity registration transaction](#1-3-5-submit-your-update-entity-registration-transaction)
   * [1-4 Check Your ParaTime node Status](#1-4-check-your-paratime-node-status)
     + [1-4-1 Make sure your ParaTime node is fully synced up](#1-4-1-make-sure-your-paratime-node-is-fully-synced-up)
     + [1-4-2 Verify your ParaTime node is registered](#1-4-2-verify-your-paratime-node-is-registered)
   * [1-5 Your paratime nodes are synced and registered](#1-5-your-paratime-nodes-are-synced-and-registered)
+  * [1-6 (**Optional**) Set up the web3 RPC service within the paratime node](#1-6----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
+    + [1-6-1 Run web3 rpc gateway](#1-6-1-run-web3-rpc-gateway)
 - [Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC](#part-2----optional----set-up-a-gateway-node-for-the-web3-jsonrpc)
   * [2-1. Environment](#2-1-environment)
     + [2-1-1 Operating System](#2-1-1-operating-system)
@@ -55,41 +57,56 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [2-2 Setup a web3 gateway node](#2-2-setup-a-web3-gateway-node)
     + [2-2-1 Expose network ports](#2-2-1-expose-network-ports)
     + [2-2-2 Create your runtime data folder](#2-2-2-create-your-runtime-data-folder)
-    + [2-2-3 Create config.lightweight.yml in your `/home/user/mainnet](#2-2-3-create-configlightweightyml-in-your---home-user-mainnet)
+    + [2-2-3 Create config.lightweight.yml in your `/home/user/mainnet`](#2-2-3-create-configlightweightyml-in-your---home-user-mainnet-)
     + [2-2-4 Run client node](#2-2-4-run-client-node)
     + [2-2-5 Run web3 rpc gateway](#2-2-5-run-web3-rpc-gateway)
-  * [2-3 Now, your web3 rpc node is working](#2-3-now--your-web3-rpc-node-is-working)
+  * [2-3 Now, your web3 RPC node is working](#2-3-now--your-web3-rpc-node-is-working)
+- [Maintenance](#maintenance)
+  * [Part 1. OasisEth Paratime node](#part-1-oasiseth-paratime-node)
+  * [Part 2. Web3 RPC node](#part-2-web3-rpc-node)
 - [Reference](#reference)
   * [Create your entity if you don't have one](#create-your-entity-if-you-don-t-have-one)
   * [Setup an Oasis Validator node if you don't have one](#setup-an-oasis-validator-node-if-you-don-t-have-one)
+- [Troubleshooting](#troubleshooting)
 
 
-# Architecture
+# Minimum Requirements for running a paratime node
 
-To run the ParaTime node, you MUST already be an Oasis validator with a registered entity ID on the network. You are probably already running:
-- (**Required**) One or more validator nodes with at least 100 ROSE staked
-- (**Optional**) non-validator nodes
+## ROSEs stake requirements
 
-Due to the current design of the oasis paratime limitation, we only accept those entity IDs who are validators on the oasis mainnet. This limitation will be removed, only when the oasis supports paratime governance in the future release.
+To run the ParaTime node, you MUST already have an Oasis Validator Node with a registered entity ID on the Oasis Mainnet network. Hence, you are probably already running:
+- (**Required**) One validator node with at least ***400 ROSEs staked***
 
-In this document, we will discuss how to
-- Run a ParaTime node alongside your validator node.
-- Run an **optional** web3 gateway node to provide services to the public
+The 400 ROSEs staked contains:
+* (a) 100 ROSEs for the entity registration
+* (b) 100 ROSEs for the validator node
+* (c) 200 ROSEs for the paratime node
 
-The web3 gateway node is entirely optional. Your ParaTime node will participate in the consensus and earn OETHs regardless of whether you run the web3 gateway. However, if you do run a web3 gateway, it must reside on its own virtual machine.
+According to the paratime architecture, a paratime node contains two roles (a) compute role and (b) storage role.
+* (a) compute role will do the execution jobs such as transferring OETH, deploying smart contracts, and executing the smart contracts.
+* (b) storage role will handle the paratime states such as smart contract bytecode, account balance...
 
-In summary, your node network may look like this:
-- Required: validator node
-- Required: ParaTime node
-- Optional: additional non-validator nodes
-- Optional: web3 gateway nodes
+### Reference for setting up an Oasis Validator Node
+
+If you are starting from setting up an oasis validator node, please notice that oasis entity registration and validator node registration will ask extra ROSEs staked. See oasis document for more details: https://docs.oasis.dev/general/contribute-to-the-network/run-validator#stake-requirements
+According to the oasis document, your first validator node setup should have:
+* 100 ROSE staked for your entity's registration since that is the current entity's staking threshold.
+* 100 ROSE staked for your validator node's registration since that is the current validator node's staking threshold.
+
+## About the OETH Reward
+
+Please notice that you MUST run an validator node with at least 400 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 ROSEs staker). 
 
 # Current MAINNET network parameters
-- RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff00`
+- RUNTIME_ID: `TBD`
 - OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
-- CHAIN ID: `69`
-- Oasis-SSVM-Runtime & Gateway Version: [v1.5.1](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis-ssvm-runtime.tgz)
-- Oasis-node Version(Oasis-Core-Binary): [v20.12.2-git3df52204f, with several storage related patches](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.1/oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz)
+- CHAIN ID: `TBD`
+- The genesis timestamp is set to `TBD`.
+- The coinbase address is set to `TBD`.
+ 
+- SSVM-EVMC Version: [evmc6-0.1.1](https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so)
+- Oasis-SSVM-Runtime & Gateway Version: [TBD]()
+- Oasis-node Version(Oasis-Core-Binary): [TBD]()
 - Oasis-Genesis: [mainnet 2020-11-18](https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-11-18/genesis.json)
 
 # Recommended Hardware
@@ -97,7 +114,7 @@ In summary, your node network may look like this:
 - CPU: 2.0 GHz x86-64 CPU
 - Memory: 4GB RAM
 - Disk: 500GB High-Speed Storage (SSD)
-- For your reference, we deploy our own ParaTime node on Azure D4S V3 instances (4 VCPU, 16GB Memory, 500GB Disk space)
+- For your reference, we deploy our own ParaTime node on Azure B2S instances (2 VCPU, 4GB Memory, 500GB Disk space)
 
 # Part 1. Setting up a ParaTime node
 
@@ -113,9 +130,9 @@ Please use the ***Ubuntu 18.04/20.04*** to set up a machine.
 
 ### 1-1-2 Setup Dependency: SSVM
 
-The `libssvm-evmc.so` MUST be put into `/ssvm` folder.
+In this step, you will create a folder at path `/ssvm` and download ssvm dependency into this folder.
 
-So you will need to create a folder at path `/ssvm` and download ssvm dependency into this folder.
+Please notice that the `libssvm-evmc.so` MUST be put into `/ssvm` folder.
 
 ```bash
 mkdir -p /ssvm \
@@ -133,8 +150,8 @@ cd /home/user/mainnet
 
 # Oasis-Core
 wget <Oasis-Core-Binary URL, see the network parameter on the above section>
-tar zxvf oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz
-rm oasis_core_20.12.2_git3df52204f_linux_amd64.tar.gz
+tar zxvf oasis_core_20.12.4_linux_amd64.tar.gz
+rm oasis_core_20.12.4_linux_amd64.tar.gz
 
 # Mainnet genesis
 wget <Oasis-Genesis URL, see the network parameter on the above section>
@@ -205,7 +222,7 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 
 /home/user/mainnet/oasis-node \
   --datadir $DATA_DIR \
-  --log.level debug \
+  --log.level warn \
   --log.format json \
   --log.file $DATA_DIR/node.log \
   --worker.registration.entity $ENTITY_DIR/entity.json \
@@ -215,7 +232,6 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
   --worker.compute.enabled \
   --worker.runtime.provisioner unconfined \
   --worker.executor.schedule_check_tx.enabled \
-  --grpc.log.debug \
   --runtime.history.tag_indexer.backend bleve \
   --runtime.supported $RUNTIME_ID \
   --worker.runtime.paths $RUNTIME_ID=$RUNTIME_BINARY \
@@ -233,6 +249,8 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 - Join all your node IDs (Including your **validator node ID** and **other node IDs**) by `,` to get `$NODE_IDS`.
 
 #### How to find your node ID
+Please notice that the node ID will be generated automatically after running the oasis-node command in the first time.
+
 From `$DATA_DIR/identity_pub.pem`. Or `/home/user/mainnet/node/identity_pub.pem` in this guide.
 
 ```
@@ -249,7 +267,7 @@ k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
 ```
 export NONCE=<YOUR_NONCE>
 export ENTITY_DIR=/home/user/mainnet/entity/
-export GENESIS_JSON=/home/user/genesis.json
+export GENESIS_JSON=/home/user/mainnet/genesis.json
 export OUTPUT_TX=/home/user/update_entity.tx
 export NODE_IDS=<VALIDATOR_NODE_ID>,<PARATIME_NODE_ID>,<OTHER_NODE_ID_1>,...,<OTHER_NODE_ID_N>
 
@@ -273,7 +291,7 @@ oasis-node registry entity gen_register \
 ```bash
 oasis-node consensus submit_tx \
     --transaction.file /path/to/your/tx/file/in/previous/step \
-    --address unix:/path/to/internal.sock
+    --address unix:/home/user/mainnet/node/internal.sock
 ```
 
 ## 1-4 Check Your ParaTime node Status
@@ -281,7 +299,7 @@ oasis-node consensus submit_tx \
 ### 1-4-1 Make sure your ParaTime node is fully synced up
 
 ```bash
-oasis-node control is-synced -a unix:/path/to/internal.sock
+oasis-node control is-synced -a unix:/home/user/mainnet/node/internal.sock
 
 (output below)
 node completed initial syncing
@@ -296,7 +314,7 @@ oasis-node control status
 
 (output below)
 {
-  "software_version": "20.12.2-git3df52204f",
+  "software_version": "20.12.4",
   "identity": {
     ...(omitted)...
   },
@@ -319,7 +337,7 @@ oasis-node control status
       },
       "runtimes": [
         {
-          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wE=",
           "version": {
             "minor": 3
           },
@@ -335,6 +353,27 @@ oasis-node control status
 
 ## 1-5 Your paratime nodes are synced and registered
 
+Awesome! You already set up the paratime node!
+
+## 1-6 (**Optional**) Set up the web3 RPC service within the paratime node
+
+We don't recommend you run the web3 RPC service within the paratime node, but you can still do that.
+
+**If you are going to provide the web3 RPC service for public usage, please refer to the Part 2 to set up a single web3 RPC service node for stability and scalability.**
+
+### 1-6-1 Run web3 rpc gateway
+
+```bash
+# run gateway
+export RUNTIME_ID=<RUNTIME_ID>
+gateway \
+  --interface 0.0.0.0 \ # Remove this line, if you don't want to expose your gateway.
+  --node-address unix:/path/to/your/internal.sock \
+  --runtime-id $RUNTIME_ID
+```
+
+<br>
+<br>
 
 # Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC
 
@@ -422,9 +461,6 @@ genesis:
   file: /home/user/mainnet/genesis.json
 storage:
   backend: client
-grpc:
-  log:
-    debug: true
 runtime:
   supported: "<RUNTIME_ID>"
   history:
@@ -465,6 +501,24 @@ gateway \
 
 ## 2-3 Now, your web3 RPC node is working
 
+# Maintenance
+
+## Part 1. OasisEth Paratime node
+
+1. Stop your paratime node
+2. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
+3. Replace the old ones with the new ones which are downloaded in step 2
+4. Start your node
+
+## Part 2. Web3 RPC node
+
+1. Stop your gateway
+2. Stop your web3 rpc node
+3. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
+4. Replace the old ones with the new ones which are downloaded in step 3
+5. Start your web3 rpc node
+6. Start your gateway
+
 # Reference
 
 ## Create your entity if you don't have one
@@ -476,3 +530,87 @@ The **entity id** is required. We must add your entity id to our ParaTime allowl
 ## Setup an Oasis Validator node if you don't have one
 
 You need an Oasis node to submit `register node` transactions. If you don't have one of these nodes, please follow the oasis docs to set up a [Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator) or a [Non-Validator Node](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-non-validator)
+
+# Troubleshooting
+
+## Start node with wrong seed
+
+### Error message
+
+If you get one of the following error messages:
+
+```
+{"caller":"registry.go:435","err":"consensus: no committed blocks","level":"error","module":"registry/tendermint","msg":"runtime notifier: unable to get a list of runtimes","ts":"2021-01-11T16:26:31.847903663Z"}
+{"caller":"registry.go:423","err":"consensus: no committed blocks","level":"error","module":"registry/tendermint","msg":"node list notifier: unable to get a list of nodes","ts":"2021-01-11T16:26:31.885906513Z"}
+{"caller":"scheduler.go:152","err":"consensus: no committed blocks","level":"error","module":"scheduler/tendermint","msg":"couldn't get current committees. won't send them. good luck to the subscriber","ts":"2021-01-11T16:26:31.902684412Z"}
+{"caller":"grpc.go:202","err":"context canceled","level":"error","method":"/oasis-core.NodeController/WaitSync","module":"grpc/internal","msg":"request failed","req_seq":2,"ts":"2021-01-11T17:44:36.151422213Z"}
+```
+
+### How to fix it
+
+Please check your seed is setting to the right one.
+
+#### Command line options
+
+```
+oasis-node ...
+  --consensus.tendermint.p2p.seed $SEED_NODE_ADDRESS
+```
+
+#### Config.yml
+
+```yaml
+
+consensus:
+  tendermint:
+    ...
+    p2p:
+      seed:
+        - "<SEED_NODE_ADDRESS>"
+```
+
+## Why the `executor_role` and `storage_role` are `invalid`
+
+When you check the `oasis-node control status`, you can find your registration information and the worker status. You may find that your registration is done like this:
+
+```
+(...omitted...)
+"registration": {
+    "last_registration": "2021-02-08T10:38:06+01:00",
+    "descriptor": {
+      "v": 1,
+      "id": "...",
+      "entity_id": "...",
+      "expiration": 3148,
+(...omitted...)
+      "runtimes": [
+        {
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wE=",
+          "version": {
+            "minor": 3
+          },
+          "capabilities": {},
+          "extra_info": null
+        }
+      ],
+      "roles": 3
+    }
+  }
+(...omitted...)
+```
+
+But you still find that:
+
+```
+"is_validator": false
+"executor_role": "invalid",
+"storage_role": "invalid",
+"is_txn_scheduler": false,
+```
+
+* The `is_validator` means the current node is oasis validator or not. This should be always false, because paratime node is not a validator node.
+* The `executor_role` means the current node is in the executor committee in this epoch period. If is, the value will be `worker`, otherwise, the value will be `invalid`.
+* The `storage_role` means the current node is in the storage committee in this epoch period. If is, the value will be `worker`, otherwise, the value will be `invalid`.
+* The `is_txn_scheduler` means the current node is in executor/storage committee, and this node is the current block proposer. 
+
+Please notice that even your entity is in the paratime whitelist, you may not in each `executor` committee or `storage` committee. The committee will be chosen from the whitelist every epoch time.
