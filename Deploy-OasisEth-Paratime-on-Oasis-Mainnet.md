@@ -1,6 +1,6 @@
 # WARNING
 
-This documentation is still under construction. Use it with your own risks.
+This documentation is still under construction. Please check it later.
 
 # Overview
 
