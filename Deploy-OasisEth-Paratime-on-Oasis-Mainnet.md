@@ -116,6 +116,14 @@ Please notice that you MUST run an validator node with at least 400 ROSEs staked
 - Disk: 500GB High-Speed Storage (SSD)
 - For your reference, we deploy our own ParaTime node on Azure B2S instances (2 VCPU, 4GB Memory, 500GB Disk space)
 
+# If you've run the OasisEth Paratime mainnet beta
+
+Please remove the `NODE_DIR` folder to clean up all the node information and runtime data of `mainnet beta`. In case that you use the wrong configuration to set up your new OasisEth paratime mainnet node.
+
+```bash
+rm -rf /path/to/your/node-data # It will be the /home/user/mainnet/node in our previous tutorial.
+```
+
 # Part 1. Setting up a ParaTime node
 
 ## 1-1. Environment
