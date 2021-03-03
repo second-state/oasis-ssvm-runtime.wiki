@@ -560,6 +560,10 @@ consensus:
         - "<SEED_NODE_ADDRESS>"
 ```
 
+## Failed to create node: error on replay
+
+When you receive this error message, that means your node data is somewhere broken. You should remove your `NODE_DIR` and re-sync your node again.
+
 ## Why the `executor_role` and `storage_role` are `invalid`
 
 When you check the `oasis-node control status`, you can find your registration information and the worker status. You may find that your registration is done like this:
