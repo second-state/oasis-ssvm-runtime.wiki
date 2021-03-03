@@ -1,4 +1,4 @@
-# NOTICE
+# WARNING: This Tutorial is deprecated.
 The following guide is based on Oasis **MAINNET** network.
 
 Please notice that this is ***NOT a production version of ParaTime***.
