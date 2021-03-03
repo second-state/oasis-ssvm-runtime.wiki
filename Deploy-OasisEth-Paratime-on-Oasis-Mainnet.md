@@ -1,6 +1,6 @@
 # WARNING
 
-This documentation is still under construction. Please check it later.
+Some of [Current MAINNET network parameters](#current-mainnet-network-parameters) is To be determined. Please check it later.
 
 # Overview
 
@@ -83,13 +83,13 @@ Please notice that you MUST run a validator node with at least 400 ROSEs staked 
 # Current MAINNET network parameters
 - RUNTIME_ID: `TBD`
 - OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
-- CHAIN ID: `TBD`
-- The genesis timestamp is set to `TBD`.
-- The coinbase address is set to `TBD`.
+- CHAIN ID: `69`
+- The genesis timestamp is set to `2021/03/05 13:00:00 UTC+8`.
+- The coinbase address is set to `0x22aa096E896e16c0B99bdb93D6084C947c3bddAB`.
  
 - SSVM-EVMC Version: [evmc6-0.1.1](https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so)
-- Oasis-SSVM-Runtime & Gateway Version: [TBD]()
-- Oasis-node Version(Oasis-Core-Binary): [TBD]()
+- Oasis-SSVM-Runtime & Gateway Version: [v1.5.3](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.3/oasis-ssvm-runtime.tgz)
+- Oasis-node Version(Oasis-Core-Binary): [v20.12.4](https://github.com/oasisprotocol/oasis-core/releases/download/v20.12.4/oasis_core_20.12.4_linux_amd64.tar.gz)
 - Oasis-Genesis: [mainnet 2020-11-18](https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-11-18/genesis.json)
 
 # Recommended Hardware
