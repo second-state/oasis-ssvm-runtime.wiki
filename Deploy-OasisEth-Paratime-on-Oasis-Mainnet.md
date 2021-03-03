@@ -9,7 +9,7 @@ In this guide, you will learn how to set up an OasisEth Paratime to join our com
 1. an Oasis Ethereum ParaTime node (**required**) and
 1. a gateway node that provides public web3 RPC services (**optional**)
 
-We suggest each node to be deployed on a separate virtual machine because the network ports will have a conflict with different nodes on the same machine.
+We suggest each node be deployed on a separate virtual machine because the network ports will have a conflict with different nodes on the same machine.
 
 The web3 gateway node is entirely optional. Your ParaTime node will participate in the consensus and earn OETHs regardless of whether you run the web3 gateway. However, if you do run a web3 gateway, it must reside on its own virtual machine.
 
@@ -71,14 +71,14 @@ According to the paratime architecture, a paratime node contains two roles (a) c
 
 ### Reference for setting up an Oasis Validator Node
 
-If you are starting from setting up an oasis validator node, please notice that oasis entity registration and validator node registration will ask extra ROSEs staked. See oasis document for more details: https://docs.oasis.dev/general/contribute-to-the-network/run-validator#stake-requirements
+If you are starting from setting up an oasis validator node, please notice that oasis entity registration and validator node registration will ask for extra ROSEs staked. See oasis document for more details: https://docs.oasis.dev/general/contribute-to-the-network/run-validator#stake-requirements
 According to the oasis document, your first validator node setup should have:
 * 100 ROSE staked for your entity's registration since that is the current entity's staking threshold.
 * 100 ROSE staked for your validator node's registration since that is the current validator node's staking threshold.
 
 ## About the OETH Reward
 
-Please notice that you MUST run an validator node with at least 400 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 ROSEs staker). 
+Please notice that you MUST run a validator node with at least 400 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 validators). 
 
 # Current MAINNET network parameters
 - RUNTIME_ID: `TBD`
@@ -176,7 +176,7 @@ scp YourValidatorNode:/path/to/your/entity.json ./entity.json
 └── oasis-ssvm-runtime
 ```
 
-## 1-2 Submit your entity id to join oasiseth whitelist
+## 1-2 Submit your entity id to join OasisEth whitelist
 
 Please refer to [our ParaTime entities repo](https://github.com/second-state/oasis-ssvm-paratime-entities).
 Follow the README and [an example](https://github.com/second-state/oasis-ssvm-paratime-entities/pull/1) to learn how to submit your entity id. 
@@ -240,7 +240,7 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
 - Join all your node IDs (Including your **validator node ID** and **other node IDs**) by `,` to get `$NODE_IDS`.
 
 #### How to find your node ID
-Please notice that the node ID will be generated automatically after running the oasis-node command in the first time.
+Please notice that the node ID will be generated automatically after running the oasis-node command for the first time.
 
 From `$DATA_DIR/identity_pub.pem`. Or `/home/user/mainnet/node/identity_pub.pem` in this guide.
 
@@ -497,17 +497,17 @@ gateway \
 ## Part 1. OasisEth Paratime node
 
 1. Stop your paratime node
-2. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
+2. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime, and gateway
 3. Replace the old ones with the new ones which are downloaded in step 2
 4. Start your node
 
 ## Part 2. Web3 RPC node
 
 1. Stop your gateway
-2. Stop your web3 rpc node
-3. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime and gateway
+2. Stop your web3 RPC node
+3. Download the latest binary releases of oasis-node, ssvm-evmc, oasis-ssvm-runtime, and gateway
 4. Replace the old ones with the new ones which are downloaded in step 3
-5. Start your web3 rpc node
+5. Start your web3 RPC node
 6. Start your gateway
 
 # Reference
@@ -516,7 +516,7 @@ gateway \
 
 Please refer to the [Oasis: Create your entity guide](https://docs.oasis.dev/general/run-a-node/set-up-your-node/run-validator#creating-your-entity) to generate your own entity.
 
-The **entity id** is required. We must add your entity id to our ParaTime allowlist to make sure you have the permission to run a runtime node.
+The **entity id** is required. We must add your entity id to our ParaTime allowlist to make sure you have permission to run a runtime node.
 
 ## Setup an Oasis Validator node if you don't have one
 
@@ -599,9 +599,9 @@ But you still find that:
 "is_txn_scheduler": false,
 ```
 
-* The `is_validator` means the current node is oasis validator or not. This should be always false, because paratime node is not a validator node.
-* The `executor_role` means the current node is in the executor committee in this epoch period. If is, the value will be `worker`, otherwise, the value will be `invalid`.
-* The `storage_role` means the current node is in the storage committee in this epoch period. If is, the value will be `worker`, otherwise, the value will be `invalid`.
-* The `is_txn_scheduler` means the current node is in executor/storage committee, and this node is the current block proposer. 
+* The `is_validator` means the current node is oasis validator or not. This should be always false because the paratime node is not a validator node.
+* The `executor_role` means the current node is in the executor committee in this epoch period. If it's in the executor committee, the value will be `worker`, otherwise, the value will be `invalid`.
+* The `storage_role` means the current node is in the storage committee in this epoch period. If it's in the storage committee, the value will be `worker`, otherwise, the value will be `invalid`.
+* The `is_txn_scheduler` means the current node is in the executor/storage committee, and this node is the current block proposer. 
 
 Please notice that even your entity is in the paratime whitelist, you may not in each `executor` committee or `storage` committee. The committee will be chosen from the whitelist every epoch time.
