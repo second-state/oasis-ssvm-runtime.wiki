@@ -6,7 +6,7 @@ Before you start, please check the following information first:
 1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you've run the OasisEth Paratime mainnet beta](#if-you-ve-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.3)**.
 2. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
 3. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to receive the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
-4. If you deploy your paratime node before the `genesis token unlock timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
+4. If you deploy your paratime node before the genesis token unlock timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
 5. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
 
 # Overview
