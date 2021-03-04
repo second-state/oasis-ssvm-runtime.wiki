@@ -9,6 +9,8 @@ Before you start, please check the following information first:
 4. If you deploy your paratime node before the genesis token unlock timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
 5. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
 
+Latest updated: 2021/03/04 14:20 UTC+8
+
 # Overview
 
 In this guide, you will learn how to set up an OasisEth Paratime to join our committee. You will deploy two different nodes including 
