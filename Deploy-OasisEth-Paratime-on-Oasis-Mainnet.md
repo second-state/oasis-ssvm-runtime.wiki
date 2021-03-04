@@ -145,6 +145,9 @@ Please notice that you MUST run a validator node with at least 400 ROSEs staked 
 
 Please remove the `DATA_DIR` folder to clean up all the node information and runtime data of `mainnet beta`. In case that you use the wrong configuration to set up your new OasisEth paratime mainnet node.
 
+Please notice that remove the `DATA_DIR` folder will also remove your previous paratime node identity. This is expected. After removing the `DATA_DIR` you will also need to update your entity registration with the new paratime node identity. And do the `oasis-node registry entity update` step again.
+
+
 **Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in few days ago.**
 
 ```bash
