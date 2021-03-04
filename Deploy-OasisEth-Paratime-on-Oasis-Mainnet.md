@@ -9,10 +9,9 @@ Before you start, please check the following information first:
 4. If you deploy your paratime node before the genesis token unlock timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
 5. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
 
-6. The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. (Updated: 2021/03/04/14:45 UTC+8).
-- If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
+6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest updated: 2021/03/04 14:45 UTC+8
+Latest updated: 2021/03/04 14:42 UTC+8
 
 # Overview
 
