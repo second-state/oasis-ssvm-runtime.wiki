@@ -103,7 +103,7 @@ Please notice that you MUST run a validator node with at least 400 ROSEs staked 
 
 # If you've run the OasisEth Paratime mainnet beta
 
-Please remove the `NODE_DIR` folder to clean up all the node information and runtime data of `mainnet beta`. In case that you use the wrong configuration to set up your new OasisEth paratime mainnet node.
+Please remove the `DATA_DIR` folder to clean up all the node information and runtime data of `mainnet beta`. In case that you use the wrong configuration to set up your new OasisEth paratime mainnet node.
 
 **Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in few days ago.**
 
@@ -568,7 +568,7 @@ consensus:
 
 ## Failed to create node: error on replay
 
-When you receive this error message, that means your node data is somewhere broken. You should remove your `NODE_DIR` and re-sync your node again.
+When you receive this error message, that means your node data is somewhere broken. You should remove your `DATA_DIR` and re-sync your node again.
 
 ## Why the `executor_role` and `storage_role` are `invalid`
 
