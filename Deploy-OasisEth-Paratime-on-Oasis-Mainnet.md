@@ -11,7 +11,10 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest updated: 2021/03/04 14:42 UTC+8
+Latest updated: 2021/03/04 15:47 UTC+8
+Updated history:
+- 2021/03/04 15:47 UTC+8, add a note to mention that the node identity will also be remove when doing the clean up previous node step.
+- 2021/03/04 14:42 UTC+8, correct the runtime id.
 
 # Overview
 
