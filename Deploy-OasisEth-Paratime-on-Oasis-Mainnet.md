@@ -78,7 +78,9 @@ According to the oasis document, your first validator node setup should have:
 
 ## About the OETH Reward
 
-Please notice that you MUST run a validator node with at least 400 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 validators). 
+Please notice that you MUST run a validator node with at least 400 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 validators).
+
+**The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to join the OETH reward at the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
 
 # Current MAINNET network parameters
 - RUNTIME_ID: `TBD`
@@ -102,6 +104,8 @@ Please notice that you MUST run a validator node with at least 400 ROSEs staked 
 # If you've run the OasisEth Paratime mainnet beta
 
 Please remove the `NODE_DIR` folder to clean up all the node information and runtime data of `mainnet beta`. In case that you use the wrong configuration to set up your new OasisEth paratime mainnet node.
+
+**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in few days ago.**
 
 ```bash
 rm -rf /path/to/your/node-data # It will be the /home/user/mainnet/node in our previous tutorial.
