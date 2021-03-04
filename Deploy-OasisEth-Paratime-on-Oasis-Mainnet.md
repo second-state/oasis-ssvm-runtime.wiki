@@ -3,7 +3,7 @@
 Dear OasisEth Paratime runner,
 Before you start, please check the following information first:
 
-1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you've run the OasisEth Paratime mainnet beta](#if-you-ve-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.3)**.
+1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.3)**.
 2. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
 3. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to receive the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
 4. If you deploy your paratime node before the genesis token unlock timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
@@ -29,6 +29,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
 
 # TOC
 
+- [NOTICE](#notice)
 - [Overview](#overview)
 - [TOC](#toc)
 - [Minimum Requirements for running a paratime node](#minimum-requirements-for-running-a-paratime-node)
@@ -37,17 +38,41 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [About the OETH Reward](#about-the-oeth-reward)
 - [Current MAINNET network parameters](#current-mainnet-network-parameters)
 - [Recommended Hardware](#recommended-hardware)
-- [If you've run the OasisEth Paratime mainnet beta](#if-you-ve-run-the-oasiseth-paratime-mainnet-beta)
+- [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta)
 - [Part 1. Setting up a ParaTime node](#part-1-setting-up-a-paratime-node)
   * [1-1. Environment](#1-1-environment)
-  * [1-2 Submit your entity id to join oasiseth whitelist](#1-2-submit-your-entity-id-to-join-oasiseth-whitelist)
+    + [1-1-1 Operating System](#1-1-1-operating-system)
+    + [1-1-2 Setup Dependency: SSVM](#1-1-2-setup-dependency--ssvm)
+    + [1-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime](#1-1-3-get-oasis-core--mainnet-genesis--and-oasis-ssvm-runtime)
+    + [1-1-4 Copy the `entity.json` from your validator node](#1-1-4-copy-the--entityjson--from-your-validator-node)
+    + [1-1-5 In summary, your file structure should look like this:](#1-1-5-in-summary--your-file-structure-should-look-like-this-)
+  * [1-2 Submit your entity id to join OasisEth whitelist](#1-2-submit-your-entity-id-to-join-oasiseth-whitelist)
   * [1-3 Setup a ParaTime Node](#1-3-setup-a-paratime-node)
+    + [1-3-1 Expose network ports](#1-3-1-expose-network-ports)
+    + [1-3-2 Create your runtime data folder](#1-3-2-create-your-runtime-data-folder)
+    + [1-3-3 Run a ParaTime Node](#1-3-3-run-a-paratime-node)
+    + [1-3-4 Sign an update entity registration transaction on the machine which **has the private key**](#1-3-4-sign-an-update-entity-registration-transaction-on-the-machine-which---has-the-private-key--)
+      - [How to find your node ID](#how-to-find-your-node-id)
+      - [Commands to sign the transaction](#commands-to-sign-the-transaction)
+    + [1-3-5 Submit your update entity registration transaction](#1-3-5-submit-your-update-entity-registration-transaction)
   * [1-4 Check Your ParaTime node Status](#1-4-check-your-paratime-node-status)
+    + [1-4-1 Make sure your ParaTime node is fully synced up](#1-4-1-make-sure-your-paratime-node-is-fully-synced-up)
+    + [1-4-2 Verify your ParaTime node is registered](#1-4-2-verify-your-paratime-node-is-registered)
   * [1-5 Your paratime nodes are synced and registered](#1-5-your-paratime-nodes-are-synced-and-registered)
   * [1-6 (**Optional**) Set up the web3 RPC service within the paratime node](#1-6----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
+    + [1-6-1 Run web3 rpc gateway](#1-6-1-run-web3-rpc-gateway)
 - [Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC](#part-2----optional----set-up-a-gateway-node-for-the-web3-jsonrpc)
   * [2-1. Environment](#2-1-environment)
+    + [2-1-1 Operating System](#2-1-1-operating-system)
+    + [2-1-2 Setup Dependency: SSVM](#2-1-2-setup-dependency--ssvm)
+    + [2-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime](#2-1-3-get-oasis-core--mainnet-genesis--and-oasis-ssvm-runtime)
+    + [2-1-4 In summary, your file structure should look like this:](#2-1-4-in-summary--your-file-structure-should-look-like-this-)
   * [2-2 Setup a web3 gateway node](#2-2-setup-a-web3-gateway-node)
+    + [2-2-1 Expose network ports](#2-2-1-expose-network-ports)
+    + [2-2-2 Create your runtime data folder](#2-2-2-create-your-runtime-data-folder)
+    + [2-2-3 Create config.lightweight.yml in your `/home/user/mainnet`](#2-2-3-create-configlightweightyml-in-your---home-user-mainnet-)
+    + [2-2-4 Run client node](#2-2-4-run-client-node)
+    + [2-2-5 Run web3 rpc gateway](#2-2-5-run-web3-rpc-gateway)
   * [2-3 Now, your web3 RPC node is working](#2-3-now--your-web3-rpc-node-is-working)
 - [Maintenance](#maintenance)
   * [Part 1. OasisEth Paratime node](#part-1-oasiseth-paratime-node)
@@ -57,7 +82,11 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [Setup an Oasis Validator node if you don't have one](#setup-an-oasis-validator-node-if-you-don-t-have-one)
 - [Troubleshooting](#troubleshooting)
   * [Start node with wrong seed](#start-node-with-wrong-seed)
+  * [Failed to create node: error on replay](#failed-to-create-node--error-on-replay)
   * [Why the `executor_role` and `storage_role` are `invalid`](#why-the--executor-role--and--storage-role--are--invalid-)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 # Minimum Requirements for running a paratime node
@@ -108,7 +137,7 @@ Please notice that you MUST run a validator node with at least 400 ROSEs staked 
 - Disk: 500GB High-Speed Storage (SSD)
 - For your reference, we deploy our own ParaTime node on Azure B2S instances (2 VCPU, 4GB Memory, 500GB Disk space)
 
-# If you've run the OasisEth Paratime mainnet beta
+# If you have run the OasisEth Paratime mainnet beta
 
 Please remove the `DATA_DIR` folder to clean up all the node information and runtime data of `mainnet beta`. In case that you use the wrong configuration to set up your new OasisEth paratime mainnet node.
 
