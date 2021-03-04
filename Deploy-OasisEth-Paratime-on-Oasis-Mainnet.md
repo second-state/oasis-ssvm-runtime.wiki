@@ -1,6 +1,12 @@
-# WARNING
+# NOTICE
 
-Some of [Current MAINNET network parameters](#current-mainnet-network-parameters) is To be determined. Please check it later.
+Dear OasisEth Paratime runner,
+Before you start, please check the following information first:
+
+1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you've run the OasisEth Paratime mainnet beta](#if-you-ve-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.3)**.
+2. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
+3. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to receive the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
+4. Please take 1 minute to fill out this validator info collection form. If you have already filled it out, note that in order to receive your OETH reward, please use your previous account to log in and add your OETH receiving address. https://forms.gle/HzMqyAnaTJbtoh3G8
 
 # Overview
 
@@ -83,7 +89,7 @@ Please notice that you MUST run a validator node with at least 400 ROSEs staked 
 **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to join the OETH reward at the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
 
 # Current MAINNET network parameters
-- RUNTIME_ID: `TBD`
+- RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff02`
 - OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
 - CHAIN ID: `69`
 - The genesis timestamp is set to `2021/03/05 13:00:00 UTC+8`.
