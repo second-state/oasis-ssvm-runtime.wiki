@@ -105,11 +105,13 @@ Please notice that you MUST run a validator node with at least 400 ROSEs staked 
 
 Please remove the `NODE_DIR` folder to clean up all the node information and runtime data of `mainnet beta`. In case that you use the wrong configuration to set up your new OasisEth paratime mainnet node.
 
+**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in few days ago.**
+
 ```bash
+rm -rf /path/to/your/oasis-ssvm-runtime # Remove the previous version of oasis-ssvm-runtime. That is for the mainnet beta.
 rm -rf /path/to/your/node-data # It will be the /home/user/mainnet/node in our previous tutorial.
 ```
 
-**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in few days ago.**
 
 # Part 1. Setting up a ParaTime node
 
