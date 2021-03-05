@@ -1,4 +1,5 @@
 # WARNING: This Tutorial is deprecated.
+# If you want to join the OasisEth Paratime Mainnet, please refer to this link: https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-on-Oasis-Mainnet
 The following guide is based on Oasis **MAINNET** network.
 
 Please notice that this is ***NOT a production version of ParaTime***.
