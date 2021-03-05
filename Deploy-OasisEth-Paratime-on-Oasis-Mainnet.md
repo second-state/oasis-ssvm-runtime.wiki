@@ -11,9 +11,10 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest updated: 2021/03/04 15:47 UTC+8
+Latest updated: 2021/03/05 17:45 UTC+8
 
 Updated history:
+- 2021/03/05 17:45 UTC+8, add expected output when a OasisEth paratime node is running normally.
 - 2021/03/04 15:47 UTC+8, add a note to mention that the node identity will also be remove when doing the clean up previous node step.
 - 2021/03/04 14:42 UTC+8, correct the runtime id.
 
@@ -66,6 +67,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [1-4 Check Your ParaTime node Status](#1-4-check-your-paratime-node-status)
     + [1-4-1 Make sure your ParaTime node is fully synced up](#1-4-1-make-sure-your-paratime-node-is-fully-synced-up)
     + [1-4-2 Verify your ParaTime node is registered](#1-4-2-verify-your-paratime-node-is-registered)
+    + [1-4-3 The expected output of the OasisEth paratime node](#1-4-3-the-expected-output-of-the-oasiseth-paratime-node)
   * [1-5 Your paratime nodes are synced and registered](#1-5-your-paratime-nodes-are-synced-and-registered)
   * [1-6 (**Optional**) Set up the web3 RPC service within the paratime node](#1-6----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
     + [1-6-1 Run web3 rpc gateway](#1-6-1-run-web3-rpc-gateway)
@@ -92,9 +94,6 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [Start node with wrong seed](#start-node-with-wrong-seed)
   * [Failed to create node: error on replay](#failed-to-create-node--error-on-replay)
   * [Why the `executor_role` and `storage_role` are `invalid`](#why-the--executor-role--and--storage-role--are--invalid-)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 
 # Minimum Requirements for running a paratime node
@@ -393,6 +392,18 @@ oasis-node control status
     }
   }
 }
+```
+
+### 1-4-3 The expected output of the OasisEth paratime node
+
+When you start a node. The expected output will be the following:
+
+```
+{"msg":"Runtime is starting","level":"INFO","ts":"2021-03-04T22:30:37.631767781+00:00","module":"runtime"}
+{"msg":"Establishing connection with the worker host","level":"INFO","ts":"2021-03-04T22:30:37.649013270+00:00","module":"runtime"}
+{"msg":"Starting protocol handler","level":"INFO","ts":"2021-03-04T22:30:37.650019333+00:00","module":"runtime/protocol"}
+{"msg":"Starting the runtime dispatcher","level":"INFO","ts":"2021-03-04T22:30:37.762550640+00:00","module":"runtime/dispatcher"}
+...(No more output)...
 ```
 
 ## 1-5 Your paratime nodes are synced and registered
