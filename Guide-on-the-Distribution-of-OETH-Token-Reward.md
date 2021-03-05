@@ -1,4 +1,4 @@
-The blockchain unlocks 525,000 OETHs every 30 days in the first 20 epochs after the mainnet launch. The release for each epoch is cut
+The blockchain unlocks 525,000 OETHs every 30 days (defined as an "epoch") in the first 20 epochs after the mainnet launch. The release for each epoch is cut
 to 1/2 every 20 epochs. 70% of all unlocked OETHs will be awarded to node operators running the Oasis Ethereum paratime.
 
 ### Q: How exactly is OETH distributed? 
