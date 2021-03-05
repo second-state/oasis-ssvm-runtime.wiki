@@ -381,7 +381,7 @@ oasis-node control status
       },
       "runtimes": [
         {
-          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wE=",
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
           "version": {
             "minor": 3
           },
@@ -633,7 +633,7 @@ When you check the `oasis-node control status`, you can find your registration i
 (...omitted...)
       "runtimes": [
         {
-          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wE=",
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
           "version": {
             "minor": 3
           },
