@@ -2,7 +2,7 @@ After the Oasis Ethereum mainnet launch, the blockchain unlocks 525,000 OETHs ev
 
 ### Q: How exactly is OETH distributed? 
 
-A: From genesis on March 5th 1 pm UTC+8 to April 4th 1 pm UTC+8, exactly 30 days, is the first epoch. A snapshot will be taken at 1 pm UTC+8 every day 3 days after the genesis. The first snapshot is taken 3 days later because 3 days are given to allow the validators to get fully prepared. The OETH rewards will be distributed based on the average number of ROSEs staked on the Oasis nodes during the 30 days. 
+A: From genesis on March 5th 1 pm UTC+8 to April 4th 1 pm UTC+8, exactly 30 days, is the first epoch. A snapshot will be taken at 1 pm UTC+8 every day 3 days after the genesis，because 3 days are given to allow the validators to get fully prepared. The OETH rewards will be distributed based on the average number of ROSEs staked on the Oasis nodes during the 30 days. 
 
 ### Q: How many OETH the validators can get per staked ROSE?
 
