@@ -429,14 +429,48 @@ You can retrieve a list of online OasisEth Paratime Nodes via the following comm
 
 ```bash
 ./oasis-node registry node list -v -a unix:/path/to/your/node/internal.sock | grep "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM="
-
-...(omitted)...
 ```
 
 Then, you will get multiple OasisEth paratime nodes in this format:
 
 ```json
-{"v":1,"id":"FN4/IFFACdGqnp+hRDgaU0IVnRnILNU97SFyPXBEpk0=","entity_id":"UC0Aaa2Czc25G5+X2HOio6H0wQuBJR550chCE2kieN0=","expiration":3777,"tls":{"pub_key":"jHYVhcT8A/wCJDGi1I9y6VyQLER4D9Z0CZrub1g1DCk=","next_pub_key":"B4Z9WcS0h6b+dltzAbHVrkPuzJn2GM7AKr5kalw76lA=","addresses":["jHYVhcT8A/wCJDGi1I9y6VyQLER4D9Z0CZrub1g1DCk=@52.187.67.213:9100","B4Z9WcS0h6b+dltzAbHVrkPuzJn2GM7AKr5kalw76lA=@52.187.67.213:9100"]},"p2p":{"id":"71e8iRDjsTcvON1a9paAkYlst7enswVBjCGiT250IUc=","addresses":["52.187.67.213:9200"]},"consensus":{"id":"RFsavPSKFe5basHWfJBoWdnBigKVI76XbC41biT4Qhs=","addresses":null},"runtimes":[{"id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=","version":{"minor":3},"capabilities":{},"extra_info":null}],"roles":3}
+{
+   "v":1,
+   "id":"FN4/IFFACdGqnp+hRDgaU0IVnRnILNU97SFyPXBEpk0=",
+   "entity_id":"UC0Aaa2Czc25G5+X2HOio6H0wQuBJR550chCE2kieN0=",
+   "expiration":3777,
+   "tls":{
+      "pub_key":"jHYVhcT8A/wCJDGi1I9y6VyQLER4D9Z0CZrub1g1DCk=",
+      "next_pub_key":"B4Z9WcS0h6b+dltzAbHVrkPuzJn2GM7AKr5kalw76lA=",
+      "addresses":[
+         "jHYVhcT8A/wCJDGi1I9y6VyQLER4D9Z0CZrub1g1DCk=@52.187.67.213:9100",
+         "B4Z9WcS0h6b+dltzAbHVrkPuzJn2GM7AKr5kalw76lA=@52.187.67.213:9100"
+      ]
+   },
+   "p2p":{
+      "id":"71e8iRDjsTcvON1a9paAkYlst7enswVBjCGiT250IUc=",
+      "addresses":[
+         "52.187.67.213:9200"
+      ]
+   },
+   "consensus":{
+      "id":"RFsavPSKFe5basHWfJBoWdnBigKVI76XbC41biT4Qhs=",
+      "addresses":null
+   },
+   "runtimes":[
+      {
+         "id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
+         "version":{
+            "minor":3
+         },
+         "capabilities":{
+            
+         },
+         "extra_info":null
+      }
+   ],
+   "roles":3
+}
 ```
 
 If your node is register and online. You can find your `node id` in one of the lines.
