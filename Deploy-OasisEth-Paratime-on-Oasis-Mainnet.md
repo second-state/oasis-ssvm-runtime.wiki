@@ -11,10 +11,11 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest updated: 2021/03/05 17:45 UTC+8
+Latest updated: 2021/03/07 00:57 UTC+8
 
 Updated history:
-- 2021/03/05 17:45 UTC+8, add expected output when a OasisEth paratime node is running normally.
+- 2021/03/07 00:57 UTC+8, add expected output when an OasisEth paratime node is in the working committee; Add command to get the runtime node list.
+- 2021/03/05 17:45 UTC+8, add expected output when an OasisEth paratime node is running normally.
 - 2021/03/04 15:47 UTC+8, add a note to mention that the node identity will also be remove when doing the clean up previous node step.
 - 2021/03/04 14:42 UTC+8, correct the runtime id.
 
@@ -68,6 +69,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
     + [1-4-1 Make sure your ParaTime node is fully synced up](#1-4-1-make-sure-your-paratime-node-is-fully-synced-up)
     + [1-4-2 Verify your ParaTime node is registered](#1-4-2-verify-your-paratime-node-is-registered)
     + [1-4-3 The expected output of the OasisEth paratime node](#1-4-3-the-expected-output-of-the-oasiseth-paratime-node)
+    + [1-4-4 Get OasisEth Paratime Node List on the oasis network](#1-4-4-get-oasiseth-paratime-node-list-on-the-oasis-network)
   * [1-5 Your paratime nodes are synced and registered](#1-5-your-paratime-nodes-are-synced-and-registered)
   * [1-6 (**Optional**) Set up the web3 RPC service within the paratime node](#1-6----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
     + [1-6-1 Run web3 rpc gateway](#1-6-1-run-web3-rpc-gateway)
@@ -94,6 +96,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [Start node with wrong seed](#start-node-with-wrong-seed)
   * [Failed to create node: error on replay](#failed-to-create-node--error-on-replay)
   * [Why the `executor_role` and `storage_role` are `invalid`](#why-the--executor-role--and--storage-role--are--invalid-)
+
 
 
 # Minimum Requirements for running a paratime node
@@ -398,13 +401,46 @@ oasis-node control status
 
 When you start a node. The expected output will be the following:
 
-```
+```json
 {"msg":"Runtime is starting","level":"INFO","ts":"2021-03-04T22:30:37.631767781+00:00","module":"runtime"}
 {"msg":"Establishing connection with the worker host","level":"INFO","ts":"2021-03-04T22:30:37.649013270+00:00","module":"runtime"}
 {"msg":"Starting protocol handler","level":"INFO","ts":"2021-03-04T22:30:37.650019333+00:00","module":"runtime/protocol"}
 {"msg":"Starting the runtime dispatcher","level":"INFO","ts":"2021-03-04T22:30:37.762550640+00:00","module":"runtime/dispatcher"}
 ...(No more output)...
 ```
+
+If your paratime node is in the working committee, you will receive more output like this:
+```json
+{"msg":"Received transaction batch request","level":"DEBG","ts":"2021-03-06T02:41:03.403869523+00:00","module":"runtime/dispatcher","check_only":true,"round":48,"state_root":"7c26ad41aeea0dea16422fcd8e5acc2fd2544c1d9e6e6bcca79dea98f3aadca3"}
+{"msg":"Computing new block","level":"INFO","ts":"2021-03-06T02:41:03.406994419+00:00","module":"ethereum/block","round":48}
+{"msg":"Commiting state into storage","level":"INFO","ts":"2021-03-06T02:41:03.705115962+00:00","module":"ethereum/block"}
+{"msg":"Block finalized","level":"INFO","ts":"2021-03-06T02:41:03.706182128+00:00","module":"ethereum/block"}
+{"msg":"Transaction batch check complete","level":"DEBG","ts":"2021-03-06T02:41:03.706497048+00:00","module":"runtime/dispatcher"}
+{"msg":"Received transaction batch request","level":"DEBG","ts":"2021-03-06T02:41:08.569570167+00:00","module":"runtime/dispatcher","check_only":false,"round":49,"state_root":"7c26ad41aeea0dea16422fcd8e5acc2fd2544c1d9e6e6bcca79dea98f3aadca3"}
+{"msg":"Computing new block","level":"INFO","ts":"2021-03-06T02:41:08.570749741+00:00","module":"ethereum/block","round":49}
+{"msg":"Commiting state into storage","level":"INFO","ts":"2021-03-06T02:41:08.578648135+00:00","module":"ethereum/block"}
+{"msg":"Block finalized","level":"INFO","ts":"2021-03-06T02:41:08.579089563+00:00","module":"ethereum/block"}
+{"msg":"Transaction batch execution complete","level":"DEBG","ts":"2021-03-06T02:41:08.580159230+00:00","module":"runtime/dispatcher","state_root":"e51f19c24c7c3d0da88f1fbc38062bde96945dbf769567a7a0f6f86d95741c34","io_root":"f28478803a9906baeaa35ac811dc43b1415bd272f1761ab380bf0720335c8b93","previous_hash":"d2d203b2b6aed835c8515be7e613c0d948920ed03e0fa1e8faa8f26881bef011"}
+``` 
+
+### 1-4-4 Get OasisEth Paratime Node List on the oasis network
+
+You can retrieve a list of online OasisEth Paratime Nodes via the following command:
+
+```bash
+./oasis-node registry node list -v -a unix:/path/to/your/node/internal.sock | grep "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM="
+
+...(omitted)...
+```
+
+Then, you will get multiple OasisEth paratime nodes in this format:
+
+```json
+{"v":1,"id":"FN4/IFFACdGqnp+hRDgaU0IVnRnILNU97SFyPXBEpk0=","entity_id":"UC0Aaa2Czc25G5+X2HOio6H0wQuBJR550chCE2kieN0=","expiration":3777,"tls":{"pub_key":"jHYVhcT8A/wCJDGi1I9y6VyQLER4D9Z0CZrub1g1DCk=","next_pub_key":"B4Z9WcS0h6b+dltzAbHVrkPuzJn2GM7AKr5kalw76lA=","addresses":["jHYVhcT8A/wCJDGi1I9y6VyQLER4D9Z0CZrub1g1DCk=@52.187.67.213:9100","B4Z9WcS0h6b+dltzAbHVrkPuzJn2GM7AKr5kalw76lA=@52.187.67.213:9100"]},"p2p":{"id":"71e8iRDjsTcvON1a9paAkYlst7enswVBjCGiT250IUc=","addresses":["52.187.67.213:9200"]},"consensus":{"id":"RFsavPSKFe5basHWfJBoWdnBigKVI76XbC41biT4Qhs=","addresses":null},"runtimes":[{"id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=","version":{"minor":3},"capabilities":{},"extra_info":null}],"roles":3}
+```
+
+If your node is register and online. You can find your `node id` in one of the lines.
+For example, one of our OasisEth paratime node id is `FN4/IFFACdGqnp+hRDgaU0IVnRnILNU97SFyPXBEpk0=`.
 
 ## 1-5 Your paratime nodes are synced and registered
 
