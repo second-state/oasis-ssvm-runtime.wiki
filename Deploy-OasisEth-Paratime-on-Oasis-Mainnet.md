@@ -11,9 +11,10 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest updated: 2021/03/07 00:57 UTC+8
+Latest updated: 2021/03/10 22:39 UTC+8
 
 Updated history:
+- 2021/03/10 22:39 UTC+8, remove storage role when starting an Oasis paratime node.
 - 2021/03/07 00:57 UTC+8, add expected output when an OasisEth paratime node is in the working committee; Add command to get the runtime node list.
 - 2021/03/05 17:45 UTC+8, add expected output when an OasisEth paratime node is running normally.
 - 2021/03/04 15:47 UTC+8, add a note to mention that the node identity will also be remove when doing the clean up previous node step.
@@ -273,8 +274,6 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
   --log.file $DATA_DIR/node.log \
   --worker.registration.entity $ENTITY_DIR/entity.json \
   --genesis.file $GENESIS_JSON \
-  --worker.storage.backend badger \
-  --worker.storage.enabled \
   --worker.compute.enabled \
   --worker.runtime.provisioner unconfined \
   --worker.executor.schedule_check_tx.enabled \
