@@ -1,4 +1,4 @@
-## **Action Required before `2021/03/18 13:00:00 UTC+8` ** 
+## This is dismissed please see and follow this new instructions: https://github.com/second-state/oasis-ssvm-runtime/wiki/Restart-and-re-register-your-paratime-node-with-a-new-command-(Revised) ** 
 
 Dear OasisEth paratime node operators:
 
