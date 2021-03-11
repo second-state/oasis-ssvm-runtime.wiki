@@ -15,9 +15,14 @@ To make sure the storage is not affected, we are going to remove all the whiteli
 ### 2. How to fix it?
 
 - 1. Stop your current paratime node
-- 2. Use `oasis-node identity init --datadir $DATA_DIR` to generate new key pairs to overwrite the old paratime node ID and keys
-- 3. The new paratime node ID will be `$DATA_DIR/identity_pub.pem`
-- 4. Sign the update registration with your Oasis validator node ID and your new paratime node ID:
+- 2. Remove your previous node identity files.
+  ```bash
+  cd $DATA_DIR
+  rm *.pem
+  ```
+- 3. Use `oasis-node identity init --datadir $DATA_DIR` to generate new key pairs
+- 4. The new paratime node ID will be `$DATA_DIR/identity_pub.pem`
+- 5. Sign the update registration with your Oasis validator node ID and your new paratime node ID: (This step will use your private key to sign, so it should be run on the machine which has your `entity.pem`)
   ```bash
   export NONCE=<YOUR_NONCE>
   export ENTITY_DIR=/home/user/mainnet/entity/
@@ -38,13 +43,14 @@ To make sure the storage is not affected, we are going to remove all the whiteli
     --transaction.fee.amount 0 \
     --transaction.nonce $NONCE
   ```
-- 5. Submit the new registration transaction to the Oasis network:
+- 6. Submit the new registration transaction to the Oasis network:
   ```bash
   oasis-node consensus submit_tx \
       --transaction.file /path/to/your/tx/file/in/previous/step \
       --address unix:/home/user/mainnet/node/internal.sock
   ```
-- 6. Start the paratime node **WITHOUT `--worker.storage.enabled` and `--worker.storage.backend badger`** like the previous announcement do:
+- 7. Before your start the new paratime node, you should also remove `./node/tendermint/{oasis_priv_validator.json,config}` to avoid re-syncing the full oasis network states again.
+- 8. Start the paratime node **WITHOUT `--worker.storage.enabled` and `--worker.storage.backend badger`** like the previous announcement do:
 
   ```bash
   # The following commands should be executed in /home/user/mainnet folder
@@ -75,7 +81,7 @@ To make sure the storage is not affected, we are going to remove all the whiteli
     --worker.client.addresses $EXTERNAL_IP:9100 \
     --worker.p2p.addresses $EXTERNAL_IP:9200
   ```
-- 7. After the new node starts and finishes the registration, please use `./oasis-node stake account info -a unix:./node/internal.sock --stake.account.address <YOUR_ACCOUNT_ADDRESS>` to check your new paratime node only has the ` Global: node-compute` property . The output should be:
+- 9. After the new node starts and finishes the registration, please use `./oasis-node stake account info -a unix:./node/internal.sock --stake.account.address <YOUR_ACCOUNT_ADDRESS>` to check your new paratime node only has the ` Global: node-compute` property . The output should be:
 
   ```bash
   General Account:
