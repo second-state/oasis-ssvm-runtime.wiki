@@ -1,4 +1,4 @@
-## This is dismissed please see and follow this new instructions: https://github.com/second-state/oasis-ssvm-runtime/wiki/Restart-and-re-register-your-paratime-node-with-a-new-command-REVISED
+## This is dismissed please see and follow this new announcement: https://github.com/second-state/oasis-ssvm-runtime/wiki/Restart-and-re-register-your-paratime-node-with-a-new-command-REVISED
 
 Dear OasisEth paratime node operators:
 
