@@ -81,7 +81,19 @@ To make sure the storage is not affected, we are going to remove all the whiteli
     --worker.client.addresses $EXTERNAL_IP:9100 \
     --worker.p2p.addresses $EXTERNAL_IP:9200
   ```
-- 9. After the new node starts and finishes the registration, please use `./oasis-node stake account info -a unix:./node/internal.sock --stake.account.address <YOUR_ACCOUNT_ADDRESS>` to check your new paratime node only has the ` Global: node-compute` property . The output should be:
+- 9. To check your new paratime ID is in your entity registration, you can use the following command to show the information:
+  ```bash
+  ./oasis-node registry entity list -v -a unix:./node/internal.sock | grep "<YOUR_ENTITY_ID>"
+  # The output should be:
+  {"v":1,"id":"<YOUR_ENTITY_ID>","nodes":["<YOUR_VALIDATOR_NODE_ID>","<YOUR_NEW_PARATIME_NODE_ID>"]}
+  ```
+- 10. After the new node starts, please fill [this form (https://forms.gle/nELzzMmEsiHiJtGP9)](https://forms.gle/nELzzMmEsiHiJtGP9), so we can add your entity ID back to the whitelist. However, the current design of paratime node registration will be finished when your entity ID is in the whitelist. In this moment, your new paratime node may receive one of the following error messages:
+
+  ```bash
+  {"caller":"worker.go:746","err":"registry: forbidden by policy","level":"error","module":"worker/registration","msg":"failed to register node",...}
+  {"caller":"transactions.go:244","entity":"YOUR_ENTITY_ID","level":"error","mode":"deliver tx","module":"consensus/tendermint/abci","msg":"RegisterNode: node's entity not in a runtime's whitelist","runtime":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=","ts":"2021-03-12T04:46:13.339426568Z"}
+  ```
+- 11. Since the adding whitelist cannot be done automatically for the security issue, we will update the whitelist based on the form manually. You can use [this spreadsheet](https://docs.google.com/spreadsheets/d/1c_CgSS-KR04KCDFGZzXQS-5kqUeQ9nSukZCoU55a84s/edit?usp=sharing) to check if your entity ID is added back to the whitelist or not. Once your entity ID is added back to the whitelist, your new node should finish the registration, then use `./oasis-node stake account info -a unix:./node/internal.sock --stake.account.address <YOUR_ACCOUNT_ADDRESS>` to check your new paratime node only has the ` Global: node-compute` property . The output should be:
 
   ```bash
   General Account:
