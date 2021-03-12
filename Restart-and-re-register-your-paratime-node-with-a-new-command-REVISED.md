@@ -131,7 +131,7 @@ To make sure the storage is not affected, we are going to remove all the whiteli
             - Global: node-compute
   #---------------------------------------------------------------
 
-        - Name: registry.RegisterNode.RClDxygiGYEFeO90jnfHAIXm2QrP5TNQ5F50N77zKY4=
+        - Name: registry.RegisterNode.<VALIDATOR_NODE_ID>
           Staking Thresholds:
             - Global: node-validator
   ```
