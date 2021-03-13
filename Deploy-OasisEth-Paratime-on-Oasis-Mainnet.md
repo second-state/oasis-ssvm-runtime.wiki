@@ -6,18 +6,19 @@ Before you start, please check the following information first:
 1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.3)**.
 2. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
 3. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to receive the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
-4. If you deploy your paratime node before the genesis token unlock timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
+4. If you deploy your paratime node before the genesis token unlocks timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
 5. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest updated: 2021/03/10 22:39 UTC+8
+Latest update: 2021/03/10 22:39 UTC+8
 
 Updated history:
+- 2021/03/13 21:23 UTC+8, update the staked amount requirement since the storage role is disabled for now.
 - 2021/03/10 22:39 UTC+8, remove storage role when starting an Oasis paratime node.
 - 2021/03/07 00:57 UTC+8, add expected output when an OasisEth paratime node is in the working committee; Add command to get the runtime node list.
 - 2021/03/05 17:45 UTC+8, add expected output when an OasisEth paratime node is running normally.
-- 2021/03/04 15:47 UTC+8, add a note to mention that the node identity will also be remove when doing the clean up previous node step.
+- 2021/03/04 15:47 UTC+8, add a note to mention that the node identity will also be removed when doing the clean up previous node step.
 - 2021/03/04 14:42 UTC+8, correct the runtime id.
 
 # Overview
@@ -105,16 +106,19 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
 ## ROSEs stake requirements
 
 To run the ParaTime node, you MUST already have an Oasis Validator Node with a registered entity ID on the Oasis Mainnet network. Hence, you are probably already running:
-- (**Required**) One validator node with at least ***400 ROSEs staked***
+- (**Required**) One validator node with at least ***300 ROSEs staked***
 
 The 400 ROSEs staked contains:
 * (a) 100 ROSEs for the entity registration
 * (b) 100 ROSEs for the validator node
-* (c) 200 ROSEs for the paratime node
+* (c) 100 ROSEs for the paratime node with compute role only
 
 According to the paratime architecture, a paratime node contains two roles (a) compute role and (b) storage role.
 * (a) compute role will do the execution jobs such as transferring OETH, deploying smart contracts, and executing the smart contracts.
 * (b) storage role will handle the paratime states such as smart contract bytecode, account balance...
+But the Oasis-Core v20.12.x has a bug in the paratime storage node synchronization. As a workaround, we have to disable the storage role for the paratime node operators. So the paratime node operators will only run the paratime node with compute role.
+
+
 
 ### Reference for setting up an Oasis Validator Node
 
@@ -127,7 +131,7 @@ According to the oasis document, your first validator node setup should have:
 
 Please notice that you MUST run a validator node with at least 400 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 validators).
 
-**The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to join the OETH reward at the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
+**The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to join the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
 
 # Current MAINNET network parameters
 - RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff03`
@@ -155,7 +159,7 @@ Please remove the `DATA_DIR` folder to clean up all the node information and run
 Please notice that remove the `DATA_DIR` folder will also remove your previous paratime node identity. This is expected. After removing the `DATA_DIR` you will also need to update your entity registration with the new paratime node identity. And do the `oasis-node registry entity update` step again.
 
 
-**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in few days ago.**
+**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in a few days ago.**
 
 ```bash
 rm -rf /path/to/your/oasis-ssvm-runtime # Remove the previous version of oasis-ssvm-runtime. That is for the mainnet beta.
@@ -693,7 +697,7 @@ consensus:
         - "<SEED_NODE_ADDRESS>"
 ```
 
-## Failed to create node: error on replay
+## Failed to create a node: error on replay
 
 When you receive this error message, that means your node data is somewhere broken. You should remove your `DATA_DIR` and re-sync your node again.
 
