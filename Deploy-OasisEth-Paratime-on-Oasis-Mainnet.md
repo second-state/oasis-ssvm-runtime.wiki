@@ -11,7 +11,7 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest update: 2021/03/10 22:39 UTC+8
+Latest update: 2021/03/13 21:23 UTC+8
 
 Updated history:
 - 2021/03/13 21:23 UTC+8, update the staked amount requirement since the storage role is disabled for now.
