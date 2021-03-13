@@ -138,3 +138,15 @@ To make sure the storage is not affected, we are going to remove all the whiteli
 
 
 We are sorry for the inconvenience. To maintain the network stability, we have to ask you to update the running command again. We appreciate all your help.
+
+
+
+## There will be an issue if you only staked the minimum requirement ROSEs on your validator node after running this instructions
+
+We found some people will need to increase the staked amount when running our latest instructions to resolve the storage related issue.
+
+For those who only stake the MINIMUM REQUIREMENTS amount of running a paratime node (400 ROSEs staked), please check if your new paratime node receives an error message of the insufficient staked amount to register a new node.
+
+Because the previous stake claim (200 ROSEs) is still locked for the previous paratime node (compute role + storage role), and the current Oasis Network debonding time is 14 days. Your 200 ROSEs will be unlocked after the debonding time. However, your new paratime node WILL NOT GET REGISTERED at this moment, because your current staked amount is not enough to register a new paratime node.
+
+To fix this issue, you will need to add another 100 ROSEs to make your new paratime node register.
