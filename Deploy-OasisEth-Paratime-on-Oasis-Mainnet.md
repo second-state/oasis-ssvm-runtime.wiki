@@ -108,7 +108,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
 To run the ParaTime node, you MUST already have an Oasis Validator Node with a registered entity ID on the Oasis Mainnet network. Hence, you are probably already running:
 - (**Required**) One validator node with at least ***300 ROSEs staked***
 
-The 400 ROSEs staked contains:
+The 300 ROSEs staked contains:
 * (a) 100 ROSEs for the entity registration
 * (b) 100 ROSEs for the validator node
 * (c) 100 ROSEs for the paratime node with compute role only
@@ -129,7 +129,7 @@ According to the oasis document, your first validator node setup should have:
 
 ## About the OETH Reward
 
-Please notice that you MUST run a validator node with at least 400 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 validators).
+Please notice that you MUST run a validator node with at least 300 ROSEs staked to receive the OETH reward. We only accept those entity IDs who are running a validator node on the Oasis mainnet. And your Oasis validator node doesn't need to be the Oasis consensus committee (the top 80 validators).
 
 **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to join the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
 
