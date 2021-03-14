@@ -482,7 +482,7 @@ For example, one of our OasisEth paratime node id is `FN4/IFFACdGqnp+hRDgaU0IVnR
 
 ### 1-4-5 Check the OasisEth whitelist and registered nodes on status.oasiseth.org
 
-We provides a simple website to show the current network status: [status.oasiseth.org](http://status.oasiseth.org/).
+We provides a simple website to show the current network status: [http://status.oasiseth.org/](http://status.oasiseth.org/).
 
 You can find the current whitelist and all registered paratime nodes.
 
