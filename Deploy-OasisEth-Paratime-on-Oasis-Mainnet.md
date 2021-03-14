@@ -11,9 +11,10 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
 
-Latest update: 2021/03/13 21:23 UTC+8
+Latest update: 2021/03/14 21:18 UTC+8
 
 Updated history:
+- 2021/03/14 21:18 UTC+8, add status.oasiseth.org website link.
 - 2021/03/13 21:23 UTC+8, update the staked amount requirement since the storage role is disabled for now.
 - 2021/03/10 22:39 UTC+8, remove storage role when starting an Oasis paratime node.
 - 2021/03/07 00:57 UTC+8, add expected output when an OasisEth paratime node is in the working committee; Add command to get the runtime node list.
@@ -72,6 +73,7 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
     + [1-4-2 Verify your ParaTime node is registered](#1-4-2-verify-your-paratime-node-is-registered)
     + [1-4-3 The expected output of the OasisEth paratime node](#1-4-3-the-expected-output-of-the-oasiseth-paratime-node)
     + [1-4-4 Get OasisEth Paratime Node List on the oasis network](#1-4-4-get-oasiseth-paratime-node-list-on-the-oasis-network)
+    + [1-4-5 Check the OasisEth whitelist and registered nodes on status.oasiseth.org](#1-4-5-check-the-oasiseth-whitelist-and-registered-nodes-on-statusoasisethorg)
   * [1-5 Your paratime nodes are synced and registered](#1-5-your-paratime-nodes-are-synced-and-registered)
   * [1-6 (**Optional**) Set up the web3 RPC service within the paratime node](#1-6----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
     + [1-6-1 Run web3 rpc gateway](#1-6-1-run-web3-rpc-gateway)
@@ -96,9 +98,8 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
   * [Setup an Oasis Validator node if you don't have one](#setup-an-oasis-validator-node-if-you-don-t-have-one)
 - [Troubleshooting](#troubleshooting)
   * [Start node with wrong seed](#start-node-with-wrong-seed)
-  * [Failed to create node: error on replay](#failed-to-create-node--error-on-replay)
+  * [Failed to create a node: error on replay](#failed-to-create-a-node--error-on-replay)
   * [Why the `executor_role` and `storage_role` are `invalid`](#why-the--executor-role--and--storage-role--are--invalid-)
-
 
 
 # Minimum Requirements for running a paratime node
@@ -478,6 +479,12 @@ Then, you will get multiple OasisEth paratime nodes in this format:
 
 If your node is register and online. You can find your `node id` in one of the lines.
 For example, one of our OasisEth paratime node id is `FN4/IFFACdGqnp+hRDgaU0IVnRnILNU97SFyPXBEpk0=`.
+
+### 1-4-5 Check the OasisEth whitelist and registered nodes on status.oasiseth.org
+
+We provides a simple website to show the current network status: [status.oasiseth.org](http://status.oasiseth.org/).
+
+You can find the current whitelist and all registered paratime nodes.
 
 ## 1-5 Your paratime nodes are synced and registered
 
