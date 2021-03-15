@@ -12,7 +12,7 @@ The upgrading process:
 4. Start your paratime node.
 
 
-Also, we provide a web page [http://status.oasiseth.org/](http://status.oasiseth.org/) to query the registered paratime nodes and current whitelist. You can also check if your paratime node is on the list or not.
+Also, we provide a web page [http://status.oasiseth.org/](http://status.oasiseth.org/) to query the registered paratime nodes and current whitelist every minute. The data comes from the oasis-node registry runtime list -v | grep AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM= and oasis-node registry node list -v | grep AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM= 
 
 
 Best wishes,
