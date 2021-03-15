@@ -2,7 +2,7 @@ Dear OasisEth Paratime Node Operators,
 
 Due to the Oasis Foundation released the 20.12.5 version of Oasis Core, the Second State Team also released the 1.5.4 to adopt the changes.
 
-**ACTION REQUIRED**: The Oasis Core 20.12.5 and OasisEth Paratime 1.5.4 are available now, please upgrade at your convenience.
+**ACTION REQUIRED**: The Oasis Core 20.12.5 and OasisEth Paratime 1.5.4 are available now, please upgrade at your earliest convenience. The Oasis network plans to do the first major network upgrade in April. Please make sure you finish the upgrade process before the major network upgrade happens. 
 
 The upgrading process:
 
