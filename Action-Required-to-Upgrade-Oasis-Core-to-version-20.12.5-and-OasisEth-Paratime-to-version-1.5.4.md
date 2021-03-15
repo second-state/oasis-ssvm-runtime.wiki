@@ -7,8 +7,8 @@ Due to the Oasis Foundation released the 20.12.5 version of Oasis Core, the Seco
 The upgrading process:
 
 1. Stop your paratime node.
-2. Download [Oasis Core 20.12.5](https://github.com/oasisprotocol/oasis-core/releases/tag/v20.12.5). And copy the `oasis-node` to overwrite the old one.
-3. Download [OasisEth Paratime 1.5.4](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.5.4). And copy the `gateway` and `oasis-ssvm-runtime` to overwrite the old ones.
+2. Download [Oasis Core 20.12.5](https://github.com/oasisprotocol/oasis-core/releases/tag/v20.12.5). After decompressing, copy the `oasis-node` to overwrite the old one.
+3. Download [OasisEth Paratime 1.5.4](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.5.4). After decompressing, copy the `gateway` and `oasis-ssvm-runtime` to overwrite the old ones.
 4. Start your paratime node.
 
 
