@@ -3,17 +3,18 @@
 Dear OasisEth Paratime runner,
 Before you start, please check the following information first:
 
-1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.3)**.
+1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.4)**.
 2. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
 3. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to receive the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
 4. If you deploy your paratime node before the genesis token unlocks timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
 5. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
 
-6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.3).
+6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.4).
 
-Latest update: 2021/03/14 21:18 UTC+8
+Latest update: 2021/03/15 14:49 UTC+8
 
 Updated history:
+- 2021/03/15 14:49 UTC+8, update software version: OasisEth v1.5.4, Oasis-Core v20.12.5
 - 2021/03/14 21:18 UTC+8, add status.oasiseth.org website link.
 - 2021/03/13 21:23 UTC+8, update the staked amount requirement since the storage role is disabled for now.
 - 2021/03/10 22:39 UTC+8, remove storage role when starting an Oasis paratime node.
@@ -142,8 +143,8 @@ Please notice that you MUST run a validator node with at least 300 ROSEs staked 
 - The coinbase address is set to `0x22aa096E896e16c0B99bdb93D6084C947c3bddAB`.
  
 - SSVM-EVMC Version: [evmc6-0.1.1](https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so)
-- Oasis-SSVM-Runtime & Gateway Version: [v1.5.3](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.3/oasis-ssvm-runtime.tgz)
-- Oasis-node Version(Oasis-Core-Binary): [v20.12.4](https://github.com/oasisprotocol/oasis-core/releases/download/v20.12.4/oasis_core_20.12.4_linux_amd64.tar.gz)
+- Oasis-SSVM-Runtime & Gateway Version: [v1.5.4](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.4/oasis-ssvm-runtime.tgz)
+- Oasis-node Version(Oasis-Core-Binary): [v20.12.5](https://github.com/oasisprotocol/oasis-core/releases/download/v20.12.5/oasis_core_20.12.5_linux_amd64.tar.gz)
 - Oasis-Genesis: [mainnet 2020-11-18](https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-11-18/genesis.json)
 
 # Recommended Hardware
@@ -160,7 +161,7 @@ Please remove the `DATA_DIR` folder to clean up all the node information and run
 Please notice that remove the `DATA_DIR` folder will also remove your previous paratime node identity. This is expected. After removing the `DATA_DIR` you will also need to update your entity registration with the new paratime node identity. And do the `oasis-node registry entity update` step again.
 
 
-**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.3 for the mainnet in a few days ago.**
+**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.4 for the mainnet in a few days ago.**
 
 ```bash
 rm -rf /path/to/your/oasis-ssvm-runtime # Remove the previous version of oasis-ssvm-runtime. That is for the mainnet beta.
@@ -202,8 +203,8 @@ cd /home/user/mainnet
 
 # Oasis-Core
 wget <Oasis-Core-Binary URL, see the network parameter on the above section>
-tar zxvf oasis_core_20.12.4_linux_amd64.tar.gz
-rm oasis_core_20.12.4_linux_amd64.tar.gz
+tar zxvf oasis_core_20.12.5_linux_amd64.tar.gz
+rm oasis_core_20.12.5_linux_amd64.tar.gz
 
 # Mainnet genesis
 wget <Oasis-Genesis URL, see the network parameter on the above section>
@@ -364,7 +365,7 @@ oasis-node control status
 
 (output below)
 {
-  "software_version": "20.12.4",
+  "software_version": "20.12.5",
   "identity": {
     ...(omitted)...
   },
