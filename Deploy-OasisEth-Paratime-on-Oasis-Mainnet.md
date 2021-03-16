@@ -11,9 +11,10 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.4).
 
-Latest update: 2021/03/15 14:49 UTC+8
+Latest update: 2021/03/16 18:27 UTC+8
 
 Updated history:
+- 2021/03/16 18:27 UTC+8, move the entity registration part to the first step.
 - 2021/03/15 14:49 UTC+8, update software version: OasisEth v1.5.4, Oasis-Core v20.12.5
 - 2021/03/14 21:18 UTC+8, add status.oasiseth.org website link.
 - 2021/03/13 21:23 UTC+8, update the staked amount requirement since the storage role is disabled for now.
@@ -48,49 +49,49 @@ To learn more about the Oasis Ethereum ParaTime, please visit https://www.oasise
 - [TOC](#toc)
 - [Minimum Requirements for running a paratime node](#minimum-requirements-for-running-a-paratime-node)
   * [ROSEs stake requirements](#roses-stake-requirements)
-    + [Reference for setting up an Oasis Validator Node](#reference-for-setting-up-an-oasis-validator-node)
   * [About the OETH Reward](#about-the-oeth-reward)
 - [Current MAINNET network parameters](#current-mainnet-network-parameters)
 - [Recommended Hardware](#recommended-hardware)
 - [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta)
-- [Part 1. Setting up a ParaTime node](#part-1-setting-up-a-paratime-node)
-  * [1-1. Environment](#1-1-environment)
-    + [1-1-1 Operating System](#1-1-1-operating-system)
-    + [1-1-2 Setup Dependency: SSVM](#1-1-2-setup-dependency--ssvm)
-    + [1-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime](#1-1-3-get-oasis-core--mainnet-genesis--and-oasis-ssvm-runtime)
-    + [1-1-4 Copy the `entity.json` from your validator node](#1-1-4-copy-the--entityjson--from-your-validator-node)
-    + [1-1-5 In summary, your file structure should look like this:](#1-1-5-in-summary--your-file-structure-should-look-like-this-)
-  * [1-2 Submit your entity id to join OasisEth whitelist](#1-2-submit-your-entity-id-to-join-oasiseth-whitelist)
-  * [1-3 Setup a ParaTime Node](#1-3-setup-a-paratime-node)
-    + [1-3-1 Expose network ports](#1-3-1-expose-network-ports)
-    + [1-3-2 Create your runtime data folder](#1-3-2-create-your-runtime-data-folder)
-    + [1-3-3 Run a ParaTime Node](#1-3-3-run-a-paratime-node)
-    + [1-3-4 Sign an update entity registration transaction on the machine which **has the private key**](#1-3-4-sign-an-update-entity-registration-transaction-on-the-machine-which---has-the-private-key--)
-      - [How to find your node ID](#how-to-find-your-node-id)
-      - [Commands to sign the transaction](#commands-to-sign-the-transaction)
-    + [1-3-5 Submit your update entity registration transaction](#1-3-5-submit-your-update-entity-registration-transaction)
-  * [1-4 Check Your ParaTime node Status](#1-4-check-your-paratime-node-status)
-    + [1-4-1 Make sure your ParaTime node is fully synced up](#1-4-1-make-sure-your-paratime-node-is-fully-synced-up)
-    + [1-4-2 Verify your ParaTime node is registered](#1-4-2-verify-your-paratime-node-is-registered)
-    + [1-4-3 The expected output of the OasisEth paratime node](#1-4-3-the-expected-output-of-the-oasiseth-paratime-node)
-    + [1-4-4 Get OasisEth Paratime Node List on the oasis network](#1-4-4-get-oasiseth-paratime-node-list-on-the-oasis-network)
-    + [1-4-5 Check the OasisEth whitelist and registered nodes on status.oasiseth.org](#1-4-5-check-the-oasiseth-whitelist-and-registered-nodes-on-statusoasisethorg)
-  * [1-5 Your paratime nodes are synced and registered](#1-5-your-paratime-nodes-are-synced-and-registered)
-  * [1-6 (**Optional**) Set up the web3 RPC service within the paratime node](#1-6----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
-    + [1-6-1 Run web3 rpc gateway](#1-6-1-run-web3-rpc-gateway)
-- [Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC](#part-2----optional----set-up-a-gateway-node-for-the-web3-jsonrpc)
+- [Part 1. Submit your entity registration to join the OasisEth committee](#part-1-submit-your-entity-registration-to-join-the-oasiseth-committee)
+  * [1-1 Submit your entity id to join the OasisEth whitelist](#1-1-submit-your-entity-id-to-join-the-oasiseth-whitelist)
+- [Part 2. Setting up a ParaTime node](#part-2-setting-up-a-paratime-node)
   * [2-1. Environment](#2-1-environment)
     + [2-1-1 Operating System](#2-1-1-operating-system)
-    + [2-1-2 Setup Dependency: SSVM](#2-1-2-setup-dependency--ssvm)
+    + [2-1-2 Setup SSVM Dependency](#2-1-2-setup-ssvm-dependency)
     + [2-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime](#2-1-3-get-oasis-core--mainnet-genesis--and-oasis-ssvm-runtime)
-    + [2-1-4 In summary, your file structure should look like this:](#2-1-4-in-summary--your-file-structure-should-look-like-this-)
-  * [2-2 Setup a web3 gateway node](#2-2-setup-a-web3-gateway-node)
+    + [2-1-4 Copy the entity.json from your validator node](#2-1-4-copy-the-entityjson-from-your-validator-node)
+    + [2-1-5 In summary, your file structure should look like this:](#2-1-5-in-summary--your-file-structure-should-look-like-this-)
+  * [2-2 Setup a ParaTime Node](#2-2-setup-a-paratime-node)
     + [2-2-1 Expose network ports](#2-2-1-expose-network-ports)
     + [2-2-2 Create your runtime data folder](#2-2-2-create-your-runtime-data-folder)
-    + [2-2-3 Create config.lightweight.yml in your `/home/user/mainnet`](#2-2-3-create-configlightweightyml-in-your---home-user-mainnet-)
-    + [2-2-4 Run client node](#2-2-4-run-client-node)
-    + [2-2-5 Run web3 rpc gateway](#2-2-5-run-web3-rpc-gateway)
-  * [2-3 Now, your web3 RPC node is working](#2-3-now--your-web3-rpc-node-is-working)
+    + [2-2-3 Run a ParaTime Node](#2-2-3-run-a-paratime-node)
+    + [2-2-4 Sign an update entity registration transaction on the machine which **has the private key**](#2-2-4-sign-an-update-entity-registration-transaction-on-the-machine-which---has-the-private-key--)
+      - [2-2-4-1 How to find your node ID](#2-2-4-1-how-to-find-your-node-id)
+      - [2-2-4-2 Commands to sign the transaction](#2-2-4-2-commands-to-sign-the-transaction)
+    + [2-2-5 Submit your update entity registration transaction](#2-2-5-submit-your-update-entity-registration-transaction)
+  * [2-3 Check Your ParaTime node Status](#2-3-check-your-paratime-node-status)
+    + [2-3-1 Make sure your ParaTime node is fully synced up](#2-3-1-make-sure-your-paratime-node-is-fully-synced-up)
+    + [2-3-2 Verify your ParaTime node is registered](#2-3-2-verify-your-paratime-node-is-registered)
+    + [2-3-3 The expected output of the OasisEth paratime node](#2-3-3-the-expected-output-of-the-oasiseth-paratime-node)
+    + [2-3-4 Get OasisEth Paratime Node List on the oasis network](#2-3-4-get-oasiseth-paratime-node-list-on-the-oasis-network)
+    + [2-3-5 Check the OasisEth whitelist and registered nodes on status.oasiseth.org](#2-3-5-check-the-oasiseth-whitelist-and-registered-nodes-on-statusoasisethorg)
+  * [2-4 Your paratime nodes are synced and registered](#2-4-your-paratime-nodes-are-synced-and-registered)
+  * [2-5 (**Optional**) Set up the web3 RPC service within the paratime node](#2-5----optional----set-up-the-web3-rpc-service-within-the-paratime-node)
+    + [2-5-1 Run web3 rpc gateway](#2-5-1-run-web3-rpc-gateway)
+- [Part 3. (**Optional**) Set up a gateway node for the web3 JSONRPC](#part-3----optional----set-up-a-gateway-node-for-the-web3-jsonrpc)
+  * [3-1. Environment](#3-1-environment)
+    + [3-1-1 Operating System](#3-1-1-operating-system)
+    + [3-1-2 Setup Dependency: SSVM](#3-1-2-setup-dependency--ssvm)
+    + [3-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime](#3-1-3-get-oasis-core--mainnet-genesis--and-oasis-ssvm-runtime)
+    + [3-1-4 In summary, your file structure should look like this:](#3-1-4-in-summary--your-file-structure-should-look-like-this-)
+  * [3-2 Setup a web3 gateway node](#3-2-setup-a-web3-gateway-node)
+    + [3-2-1 Expose network ports](#3-2-1-expose-network-ports)
+    + [3-2-2 Create your runtime data folder](#3-2-2-create-your-runtime-data-folder)
+    + [3-2-3 Create config.lightweight.yml in your `/home/user/mainnet`](#3-2-3-create-configlightweightyml-in-your---home-user-mainnet-)
+    + [3-2-4 Run client node](#3-2-4-run-client-node)
+    + [3-2-5 Run web3 rpc gateway](#3-2-5-run-web3-rpc-gateway)
+  * [3-3 Now, your web3 RPC node is working](#3-3-now--your-web3-rpc-node-is-working)
 - [Maintenance](#maintenance)
   * [Part 1. OasisEth Paratime node](#part-1-oasiseth-paratime-node)
   * [Part 2. Web3 RPC node](#part-2-web3-rpc-node)
@@ -168,20 +169,30 @@ rm -rf /path/to/your/oasis-ssvm-runtime # Remove the previous version of oasis-s
 rm -rf /path/to/your/node-data # It will be the /home/user/mainnet/node in our previous tutorial.
 ```
 
+# Part 1. Submit your entity registration to join the OasisEth committee
 
-# Part 1. Setting up a ParaTime node
+## 1-1 Submit your entity id to join the OasisEth whitelist
 
-## 1-1. Environment
+Please refer to [our ParaTime entities repo](https://github.com/second-state/oasis-ssvm-paratime-entities).
+
+Follow the README and [an example](https://github.com/second-state/oasis-ssvm-paratime-entities/pull/1) to learn how to submit your entity id.
+
+After submitting the pull request, you can go ahead to do the remaining steps to deploy your paratime node. However, your paratime node may not be registered before your pull request is merged.
+
+
+# Part 2. Setting up a ParaTime node
+
+## 2-1. Environment
 
 Prepare the environment and download pre-built binaries
 
-### 1-1-1 Operating System
+### 2-1-1 Operating System
 
 Our pre-built binaries only support ***Ubuntu 18.04 and Ubuntu 20.04***
 
 Please use the ***Ubuntu 18.04/20.04*** to set up a machine.
 
-### 1-1-2 Setup Dependency: SSVM
+### 2-1-2 Setup SSVM Dependency
 
 In this step, you will create a folder at path `/ssvm` and download ssvm dependency into this folder.
 
@@ -193,7 +204,7 @@ mkdir -p /ssvm \
     && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
 ```
 
-### 1-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime
+### 2-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime
 
 In the following guide, we use `/home/user/mainnet` as an example. Feel free to replace this path with your own `/path/to/mainnet/folder/`.
 
@@ -215,7 +226,7 @@ tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
 
-### 1-1-4 Copy the `entity.json` from your validator node
+### 2-1-4 Copy the entity.json from your validator node
 
 ```bash
 mkdir -p /home/user/mainnet/entity
@@ -224,7 +235,7 @@ scp YourValidatorNode:/path/to/your/entity.json ./entity.json
 ```
 
 
-### 1-1-5 In summary, your file structure should look like this:
+### 2-1-5 In summary, your file structure should look like this:
 
 ```bash
 /ssvm/libssvm-evmc.so
@@ -238,14 +249,9 @@ scp YourValidatorNode:/path/to/your/entity.json ./entity.json
 └── oasis-ssvm-runtime
 ```
 
-## 1-2 Submit your entity id to join OasisEth whitelist
+## 2-2 Setup a ParaTime Node
 
-Please refer to [our ParaTime entities repo](https://github.com/second-state/oasis-ssvm-paratime-entities).
-Follow the README and [an example](https://github.com/second-state/oasis-ssvm-paratime-entities/pull/1) to learn how to submit your entity id. 
-
-## 1-3 Setup a ParaTime Node
-
-### 1-3-1 Expose network ports
+### 2-2-1 Expose network ports
 
 - Make sure you should use a proper IP for `$EXTERNAL_IP`.
 - You should expose the following ports: `9100`, `9200`, `26656`, `8545`
@@ -254,13 +260,13 @@ Follow the README and [an example](https://github.com/second-state/oasis-ssvm-pa
   - `26656`: This port is for tendermint consensus gossip.
   - `8545`: This port is for the JSONRPC endpoint.
 
-### 1-3-2 Create your runtime data folder
+### 2-2-2 Create your runtime data folder
 
 ```bash
 mkdir -m 700 -p /home/user/mainnet/node
 ```
 
-### 1-3-3 Run a ParaTime Node
+### 2-2-3 Run a ParaTime Node
 ```
 # The following commands should be executed in /home/user/mainnet folder
 cd /home/user/mainnet
@@ -293,13 +299,13 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
   --worker.p2p.addresses $EXTERNAL_IP:9200
 ```
 
-### 1-3-4 Sign an update entity registration transaction on the machine which **has the private key**
+### 2-2-4 Sign an update entity registration transaction on the machine which **has the private key**
 
 - **Since your private key is not on any online machine, you should sign this transaction offline.**
 - This step is to add your new ParaTime node to your entity.
 - Join all your node IDs (Including your **validator node ID** and **other node IDs**) by `,` to get `$NODE_IDS`.
 
-#### How to find your node ID
+#### 2-2-4-1 How to find your node ID
 Please notice that the node ID will be generated automatically after running the oasis-node command for the first time.
 
 From `$DATA_DIR/identity_pub.pem`. Or `/home/user/mainnet/node/identity_pub.pem` in this guide.
@@ -313,7 +319,7 @@ k3g1TUDwhI5ELAVxaomUq5zKEGnzTF74QgIdyTdYadM=
 -----END ED25519 PUBLIC KEY-----
 ```
 
-#### Commands to sign the transaction
+#### 2-2-4-2 Commands to sign the transaction
 
 ```
 export NONCE=<YOUR_NONCE>
@@ -333,11 +339,10 @@ oasis-node registry entity gen_register \
   --transaction.file $OUTPUT_TX \
   --transaction.fee.gas 7000 \
   --transaction.fee.amount 0 \
-  --transaction.nonce $NONCE \
-  --debug.dont_blame_oasis
+  --transaction.nonce $NONCE
 ```
 
-### 1-3-5 Submit your update entity registration transaction
+### 2-2-5 Submit your update entity registration transaction
 
 ```bash
 oasis-node consensus submit_tx \
@@ -345,9 +350,9 @@ oasis-node consensus submit_tx \
     --address unix:/home/user/mainnet/node/internal.sock
 ```
 
-## 1-4 Check Your ParaTime node Status
+## 2-3 Check Your ParaTime node Status
 
-### 1-4-1 Make sure your ParaTime node is fully synced up
+### 2-3-1 Make sure your ParaTime node is fully synced up
 
 ```bash
 oasis-node control is-synced -a unix:/home/user/mainnet/node/internal.sock
@@ -356,7 +361,7 @@ oasis-node control is-synced -a unix:/home/user/mainnet/node/internal.sock
 node completed initial syncing
 ```
 
-### 1-4-2 Verify your ParaTime node is registered
+### 2-3-2 Verify your ParaTime node is registered
 
 If your paratime node is registered, you can find an external `runtimes` information in the `registration` like this:
 
@@ -402,7 +407,9 @@ oasis-node control status
 }
 ```
 
-### 1-4-3 The expected output of the OasisEth paratime node
+Or you can check if your paratime node is registered on [http://status.oasiseth.org/](http://status.oasiseth.org/).
+
+### 2-3-3 The expected output of the OasisEth paratime node
 
 When you start a node. The expected output will be the following:
 
@@ -428,7 +435,7 @@ If your paratime node is in the working committee, you will receive more output 
 {"msg":"Transaction batch execution complete","level":"DEBG","ts":"2021-03-06T02:41:08.580159230+00:00","module":"runtime/dispatcher","state_root":"e51f19c24c7c3d0da88f1fbc38062bde96945dbf769567a7a0f6f86d95741c34","io_root":"f28478803a9906baeaa35ac811dc43b1415bd272f1761ab380bf0720335c8b93","previous_hash":"d2d203b2b6aed835c8515be7e613c0d948920ed03e0fa1e8faa8f26881bef011"}
 ``` 
 
-### 1-4-4 Get OasisEth Paratime Node List on the oasis network
+### 2-3-4 Get OasisEth Paratime Node List on the oasis network
 
 You can retrieve a list of online OasisEth Paratime Nodes via the following command:
 
@@ -479,25 +486,25 @@ Then, you will get multiple OasisEth paratime nodes in this format:
 ```
 
 If your node is register and online. You can find your `node id` in one of the lines.
-For example, one of our OasisEth paratime node id is `FN4/IFFACdGqnp+hRDgaU0IVnRnILNU97SFyPXBEpk0=`.
+For example, one of our OasisEth paratime node ids is `FN4/IFFACdGqnp+hRDgaU0IVnRnILNU97SFyPXBEpk0=`.
 
-### 1-4-5 Check the OasisEth whitelist and registered nodes on status.oasiseth.org
+### 2-3-5 Check the OasisEth whitelist and registered nodes on status.oasiseth.org
 
-We provides a simple website to show the current network status: [http://status.oasiseth.org/](http://status.oasiseth.org/).
+We provide a simple website to show the current network status: [http://status.oasiseth.org/](http://status.oasiseth.org/).
 
 You can find the current whitelist and all registered paratime nodes.
 
-## 1-5 Your paratime nodes are synced and registered
+## 2-4 Your paratime nodes are synced and registered
 
 Awesome! You already set up the paratime node!
 
-## 1-6 (**Optional**) Set up the web3 RPC service within the paratime node
+## 2-5 (**Optional**) Set up the web3 RPC service within the paratime node
 
 We don't recommend you run the web3 RPC service within the paratime node, but you can still do that.
 
 **If you are going to provide the web3 RPC service for public usage, please refer to the Part 2 to set up a single web3 RPC service node for stability and scalability.**
 
-### 1-6-1 Run web3 rpc gateway
+### 2-5-1 Run web3 rpc gateway
 
 ```bash
 # run gateway
@@ -511,19 +518,19 @@ gateway \
 <br>
 <br>
 
-# Part 2. (**Optional**) Set up a gateway node for the web3 JSONRPC
+# Part 3. (**Optional**) Set up a gateway node for the web3 JSONRPC
 
-## 2-1. Environment
+## 3-1. Environment
 
 Prepare the environment and download pre-built binaries
 
-### 2-1-1 Operating System
+### 3-1-1 Operating System
 
 Our pre-built binaries only support ***Ubuntu 18.04 and Ubuntu 20.04***
 
 Please use the ***Ubuntu 18.04/20.04*** to set up a machine.
 
-### 2-1-2 Setup Dependency: SSVM
+### 3-1-2 Setup Dependency: SSVM
 
 The `libssvm-evmc.so` MUST be put into `/ssvm` folder.
 
@@ -535,7 +542,7 @@ mkdir /ssvm \
     && curl -LO https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so
 ```
 
-### 2-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime
+### 3-1-3 Get oasis-core, mainnet genesis, and oasis-ssvm-runtime
 
 In the following guide, we use `/home/user/mainnet` as an example. Feel free to replace this path with your own `/path/to/mainnet/folder/`.
 
@@ -555,7 +562,7 @@ tar zxvf oasis-ssvm-runtime.tgz
 rm oasis-ssvm-runtime.tgz
 ```
 
-### 2-1-4 In summary, your file structure should look like this:
+### 3-1-4 In summary, your file structure should look like this:
 
 ```bash
 /ssvm/libssvm-evmc.so
@@ -568,9 +575,9 @@ rm oasis-ssvm-runtime.tgz
 ```
 
 
-## 2-2 Setup a web3 gateway node
+## 3-2 Setup a web3 gateway node
 
-### 2-2-1 Expose network ports
+### 3-2-1 Expose network ports
 
 - Make sure you should use a proper IP for `$EXTERNAL_IP`.
 - You should expose the following ports: `9100`, `9200`, `26656`, `8545`
@@ -579,13 +586,13 @@ rm oasis-ssvm-runtime.tgz
   - `26656`: This port is for tendermint consensus gossip.
   - `8545`: This port is for the JSONRPC endpoint.
 
-### 2-2-2 Create your runtime data folder
+### 3-2-2 Create your runtime data folder
 
 ```bash
 mkdir -m 700 -p /home/user/mainnet/node
 ```
 
-### 2-2-3 Create config.lightweight.yml in your `/home/user/mainnet`
+### 3-2-3 Create config.lightweight.yml in your `/home/user/mainnet`
 
 ```yml
 datadir: /home/user/mainnet/node
@@ -614,7 +621,7 @@ consensus:
         - "<OASIS_SEED_NODE_ADDRESS>"
 ```
 
-### 2-2-4 Run client node
+### 3-2-4 Run client node
 
 This is only running the oasis-node
 
@@ -624,7 +631,7 @@ cd /home/user/mainnet
 oasis-node --config ./config.lightweight.yml &
 ```
 
-### 2-2-5 Run web3 rpc gateway
+### 3-2-5 Run web3 rpc gateway
 
 ```bash
 # run gateway
@@ -635,7 +642,7 @@ gateway \
   --runtime-id $RUNTIME_ID
 ```
 
-## 2-3 Now, your web3 RPC node is working
+## 3-3 Now, your web3 RPC node is working
 
 # Maintenance
 
