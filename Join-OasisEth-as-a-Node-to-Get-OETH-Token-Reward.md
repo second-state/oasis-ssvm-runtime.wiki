@@ -9,4 +9,8 @@ If you want to get whitelisted to run a node on OasisEth and win OETH, you can a
 3. We will take a snapshot at 13:00 UTC+8, the beginning of each epoch. If your paratime node is not online and running when the snapshot is taken, your entity ID will be removed from the whitelist, and you have to wait for the next epoch to join.
 
 #### Details timeline of the second epoch:
-OasisEth's Genesis is `2021/03/05 13:00:00 UTC+8`. Therefore, the second epoch is from `2021/04/05 13:00:00 UTC+8` to `2021/05/04 13:00:00 UTC+8`. So the pull request should be merged before `2021/03/31 13:00:00 UTC+8`. We will check all the registration and have you added to the whitelist. And the snapshot will be taken at `2021/04/05 13:00:00 UTC+8`, please make sure your paratime node is online and running at that time.
+OasisEth's Genesis is `2021/03/05 13:00:00 UTC+8`. Therefore, the second epoch is from `2021/04/05 13:00:00 UTC+8` to `2021/05/04 13:00:00 UTC+8`.
+
+- The second epoch registration starts at `2021/03/26 13:00:00 UTC+8`
+- The second epoch registration closes at `2021/03/31 13:00:00 UTC+8`, please make sure your PR is merged before this time.
+- The first snapshot of second epoch will be `2021/04/05 13:00:00 UTC+8`, your paratime node should be deployed and registered before this deadline.
