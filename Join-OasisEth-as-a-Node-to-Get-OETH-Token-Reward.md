@@ -5,7 +5,7 @@ Dear Community,
 If you want to get whitelisted to run a node on OasisEth and win OETH, you can always join to get the next epoch's OETH token reward and future reward, please follow the steps:
 
 1. Submit a pull request to our [Oasis-SSVM-Paratime-Entities repository](https://github.com/second-state/oasis-ssvm-paratime-entities) 10 days before each epoch (30 days) starts. And the submission will be closed 5 days before the next epoch starts. If you had submitted a pull request before and got removed, please create another pull request.
-2. Once your pull request got merged, your entity ID is in the whitelist. Then, node operators must deploy their paratime node as soon as possible by following the deployment instructions: [Deploy OasisEth Paratime on Oasis Mainnet](https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-on-Oasis-Mainnet).
+2. Once your pull request got merged, your entity ID will be whitelisted when the submission closed. Then, node operators must deploy their paratime node as soon as possible by following the deployment instructions: [Deploy OasisEth Paratime on Oasis Mainnet](https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-on-Oasis-Mainnet).
 3. We will take a snapshot at 13:00pm UTC+8 on the first day of each epoch. If your paratime node is not online and running when the snapshot is taken, your entity ID will be removed from the whitelist, and you have to wait for the next epoch to join.
 
 #### Details timeline of the second epoch:
