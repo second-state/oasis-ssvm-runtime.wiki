@@ -1,6 +1,6 @@
 Dear Community,
 
-*All nodes need to take 1 min to fill out the [info collection form](https://forms.gle/RriWbkTbKy2kAgyp9) if you have not filled it before. 
+*All nodes need to take 1 min to fill out the [OasisEth Node Info Collection Form](https://forms.gle/RriWbkTbKy2kAgyp9) if you have not filled it before. 
 
 If you want to get whitelisted to run a node on OasisEth and win OETH, you can always join to get the next epoch's OETH token reward and future reward, please follow the steps:
 
