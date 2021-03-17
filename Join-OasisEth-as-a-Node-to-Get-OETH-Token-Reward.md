@@ -14,3 +14,13 @@ OasisEth's Genesis is `2021/03/05 13:00:00 UTC+8`. Therefore, the second epoch i
 - The second epoch registration starts at `2021/03/25 13:00:00 UTC+8`. You submit PR to wait to get whitelisted on 30th.
 - The second epoch registration closes at `2021/03/30 13:00:00 UTC+8`. Your PR is merged and whitelisted at the point. You have a few days to deploy following the guide.
 - The first snapshot of second epoch will be `2021/04/04 13:00:00 UTC+8`. If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/ 
+
+### FAQ
+
+Q1. If my entity id is whitelisted in the previous round, do I need to submit a new pull request again?
+
+A1. Nope, your entity id will be kept unless your paratime node is not online when the next snapshot takes. Please keep your node alive at the snapshot period.
+
+Q2. I've submitted a pull request and got merged. However, my entity id is removed from the whitelist, because of some issues (e.g. not registered before the snapshot). Should I need to submit a new pull request again? 
+
+A2. Yes. You have to submit a new pull request again. Because we have no idea which entity id is ready for joining the network.
