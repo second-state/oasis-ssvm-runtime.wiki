@@ -1,4 +1,6 @@
+```
 pragma solidity >=0.4.0 <0.6.0;
+
 
 // File: openzeppelin-solidity/contracts/introspection/IERC165.sol
 
@@ -979,3 +981,4 @@ contract MyNFT is ERC721Full, ERC721Mintable {
   }
 
 }
+```
