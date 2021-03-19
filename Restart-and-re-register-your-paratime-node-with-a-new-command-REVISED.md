@@ -1,4 +1,5 @@
-## **Action Required** to restart and re-register your paratime node with a new command before `2021/03/19 13:00:00 UTC+8`
+## **Action Required** to restart and re-register your paratime node with a new command before `2021/03/19 13:00:00 UTC+8`.
+## The form is closed. Thanks for your submissions and contributions.
 
 
 ### 1. What are the storage-related issues?
