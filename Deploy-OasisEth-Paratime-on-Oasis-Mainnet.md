@@ -366,7 +366,7 @@ node completed initial syncing
 If your paratime node is registered, you can find an external `runtimes` information in the `registration` like this:
 
 ```bash
-oasis-node control status
+oasis-node control status -address unix:/home/user/mainnet/node/internal.sock
 
 (output below)
 {
