@@ -1,6 +1,6 @@
 # NOTICE
 
-Dear OasisEth Paratime runner,
+Dear OasisEth Paratime operators,
 Before you start, please check the following information first:
 
 1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.4)**.
@@ -11,9 +11,12 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.4).
 
-Latest update: 2021/03/16 18:27 UTC+8
+7. To join the OasisEth Paratime committee, please refer to this announcement for the detail timeline: (Join OsisEth as a node to get OETH token reward)[https://github.com/second-state/oasis-ssvm-runtime/wiki/Join-OasisEth-as-a-Node-to-Get-OETH-Token-Reward].
+
+Latest update: 2021/03/24 12:14 UTC+8
 
 Updated history:
+- 2021/03/24 12:14 UTC+8, Add a link to joining process.
 - 2021/03/16 18:27 UTC+8, move the entity registration part to the first step.
 - 2021/03/15 14:49 UTC+8, update software version: OasisEth v1.5.4, Oasis-Core v20.12.5
 - 2021/03/14 21:18 UTC+8, add status.oasiseth.org website link.
