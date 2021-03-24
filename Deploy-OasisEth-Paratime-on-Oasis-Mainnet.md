@@ -11,7 +11,7 @@ Before you start, please check the following information first:
 
 6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.4).
 
-7. To join the OasisEth Paratime committee, please refer to this announcement for the detail timeline: (Join OsisEth as a node to get OETH token reward)[https://github.com/second-state/oasis-ssvm-runtime/wiki/Join-OasisEth-as-a-Node-to-Get-OETH-Token-Reward].
+7. To join the OasisEth Paratime committee, please refer to this announcement for the detail timeline: [Join OsisEth as a node to get OETH token reward](https://github.com/second-state/oasis-ssvm-runtime/wiki/Join-OasisEth-as-a-Node-to-Get-OETH-Token-Reward).
 
 Latest update: 2021/03/24 12:14 UTC+8
 
