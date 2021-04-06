@@ -13,7 +13,7 @@ OasisEth's Genesis is `2021/03/05 13:00:00 UTC+8`. Therefore, the second epoch i
 
 - The second epoch registration starts at `2021/03/25 13:00:00 UTC+8`. You submit PR to wait to get whitelisted on 30th.
 - The second epoch registration closes at `2021/03/30 13:00:00 UTC+8`. Your PR is merged and whitelisted at the point. You have a few days to deploy following the guide.
-- The first snapshot of second epoch will be `2021/04/04 13:00:00 UTC+8`. If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/ 
+- The first snapshot of second epoch will be `2021/04/04 13:00:00 UTC+8` (The snapshot is taken: [2021/04/04 13:00 UTC+8](https://github.com/second-state/oasis-eth-snapshot/tree/master/2021-04-04-05-00-01)). If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/ 
 
 ### FAQ
 
