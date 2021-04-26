@@ -1,4 +1,4 @@
-# INFO
+# About the Oasis Cobalt Upgrade
 
 The Oasis network will upgrade at 2021/04/28. If you are looking for the upgrade document. Please refer to [this page](https://github.com/second-state/oasis-ssvm-runtime/wiki/%5BAction-Required%5D-OasisEth-Mainnet-Upgrade-with-Oasis-Cobalt-Upgrade)
 
