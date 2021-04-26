@@ -1,3 +1,7 @@
+# INFO
+
+The Oasis network will upgrade at 2021/04/28. If you are looking for the upgrade document. Please refer to [this page](https://github.com/second-state/oasis-ssvm-runtime/wiki/%5BAction-Required%5D-OasisEth-Mainnet-Upgrade-with-Oasis-Cobalt-Upgrade)
+
 # NOTICE
 
 Dear OasisEth Paratime operators,
@@ -13,9 +17,10 @@ Before you start, please check the following information first:
 
 7. To join the OasisEth Paratime committee, please refer to this announcement for the detail timeline: [Join OsisEth as a node to get OETH token reward](https://github.com/second-state/oasis-ssvm-runtime/wiki/Join-OasisEth-as-a-Node-to-Get-OETH-Token-Reward).
 
-Latest update: 2021/03/24 12:14 UTC+8
+Latest update: 2021/04/26 19:00 UTC+8
 
 Updated history:
+- 2021/04/26 19:00 UTC+8, Add Oasis Cobalt Upgrade information.
 - 2021/03/24 12:14 UTC+8, Add a link to joining process.
 - 2021/03/16 18:27 UTC+8, move the entity registration part to the first step.
 - 2021/03/15 14:49 UTC+8, update software version: OasisEth v1.5.4, Oasis-Core v20.12.5
