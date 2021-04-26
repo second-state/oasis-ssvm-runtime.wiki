@@ -45,7 +45,7 @@ oasis-node control upgrade-binary \
   * Replace the old version of Oasis Node with version [21.1.1](https://github.com/oasisprotocol/oasis-core/releases/tag/v21.1.1).
   * Replace the old version of oasis-ssvm-runtime and gateway with version [v1.7.0](https://github.com/second-state/oasis-ssvm-runtime/releases/tag/v1.7.0).
   * [Wipe state](https://docs.oasis.dev/general/run-a-node/maintenance-guides/wiping-node-state#state-wipe-and-keep-node-identity)
-  * Start your paratime node **with new options**. The oasis-core has some breaking on the commandline options, please use the following command to start your paratime node:
+  * Start your paratime node **with new options**. The oasis-core has some breaking changes on the commandline options, please use the following command to start your paratime node:
 
 ```bash
 #!/bin/bash
