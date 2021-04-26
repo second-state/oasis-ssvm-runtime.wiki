@@ -8,7 +8,8 @@ If you want to get whitelisted to run a node on OasisEth and win OETH, you can a
 2. Once your pull request got merged, your entity ID will be whitelisted when the submission closed. Then, node operators must deploy their paratime node as soon as possible by following the deployment instructions: [Deploy OasisEth Paratime on Oasis Mainnet](https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-on-Oasis-Mainnet).
 3. We will take a snapshot at 13:00pm UTC+8 on the first day of each epoch. If your paratime node is not online and running when the snapshot is taken, your entity ID will be removed from the whitelist, and you have to wait for the next epoch to join.
 
-####Detailed timeline of the second epoch:
+###Detailed timeline of the second epoch:
+
 OasisEth's Genesis is `2021/03/05 13:00:00 UTC+8`. The second epoch is from `2021/04/04 13:00:00 UTC+8` to `2021/05/04 13:00:00 UTC+8`. And the third epoch is from `2021/05/03 13:00:00 UTC+8` to `2021/06/02 13:00:00 UTC+8`.
 
 The third epoch registration starts at `2021/04/24 13:00:00 UTC+8`. You submit PR to wait to get whitelisted on 29th.
@@ -16,7 +17,8 @@ The third epoch registration closes at `2021/04/29 13:00:00 UTC+8`. Your PR is m
 
 The first snapshot of forth epoch will be `2021/05/03 13:00:00 UTC+8` (The snapshot is taken: `2021/05/03 13:00 UTC+8`). If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/
 
-FAQ
+###FAQ
+
 Q1. If my entity id is whitelisted in the previous round, do I need to submit a new pull request again?
 
 A1. Nope, your entity id will be kept unless your paratime node is not online when the next snapshot takes. Please keep your node alive at the snapshot period.
