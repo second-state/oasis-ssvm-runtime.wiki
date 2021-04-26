@@ -10,6 +10,7 @@
 * Make sure you are running the latest Mainnet-compatible Oasis Node version: 20.12.7.
   * If you are running a different 20.12.x Oasis Node version, update to version 20.12.7 before the upgrade.
   * [Oasis-Node 20.12.7](https://github.com/oasisprotocol/oasis-core/releases/tag/v20.12.7)
+* The Oasis Node 20.12.7 is fully compatible with existed OasisEth Paratime binary. So you don't need to change the OasisEth binary before upgrade.
   
 ### 2. Ensure your node will stop at epoch 5046
 
