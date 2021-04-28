@@ -292,11 +292,11 @@ export SEED_NODE_ADDRESS=<OASIS_SEED_NODE_ADDRESS>
   --worker.registration.entity $ENTITY_DIR/entity.json \
   --genesis.file $GENESIS_JSON \
   --worker.compute.enabled \
-  --worker.runtime.provisioner unconfined \
   --worker.executor.schedule_check_tx.enabled \
-  --runtime.history.tag_indexer.backend bleve \
+  --runtime.provisioner unconfined \
   --runtime.supported $RUNTIME_ID \
-  --worker.runtime.paths $RUNTIME_ID=$RUNTIME_BINARY \
+  --runtime.history.tag_indexer.backend bleve \
+  --runtime.paths $RUNTIME_ID=$RUNTIME_BINARY \
   --debug.dont_blame_oasis \
   --consensus.tendermint.p2p.seed $SEED_NODE_ADDRESS \
   --consensus.tendermint.core.listen_address tcp://0.0.0.0:26656 \
