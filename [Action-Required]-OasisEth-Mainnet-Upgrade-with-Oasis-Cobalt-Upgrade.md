@@ -2,6 +2,7 @@
 
 * Due to this upgrade contains storage-related bugfix, we will reduce the whitelist size to make sure the upgrade smooth. Hence, the entity IDs of second epoch node operators will be removed from the whitelist temporally. But this will not affect the reward, we will use the snapshot whitelist to calculate rewards.
 * After the upgrade day, the second epoch node operators will be added back to the whitelist and join the OasisEth network again. Please make sure you have upgraded the paratime node.
+* **The whitelist will be updated before 04/29 13:00:00 UTC+8.**
 
 ## Instructions - Before Upgrade
 
