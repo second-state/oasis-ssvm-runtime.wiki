@@ -75,3 +75,9 @@ $HOME/mainnet/oasis-node \
   --worker.client.addresses $EXTERNAL_IP:9100 \
   --worker.p2p.addresses $EXTERNAL_IP:9200
 ```
+
+## Q&A
+
+### About Error message: `failed to fetch genesis runtime block`
+
+* If your node received this error `"err":"consensus: no committed blocks","level":"error","module":"oasis-node","msg":"failed to fetch genesis runtime block"` , please restart your node after the first block of Cobalt Upgrade is processed (~04/28 16:00 UTC). This issue should be fixed at the master branch of oasis-core. However, it is not contained in the 21.1.1 release.
