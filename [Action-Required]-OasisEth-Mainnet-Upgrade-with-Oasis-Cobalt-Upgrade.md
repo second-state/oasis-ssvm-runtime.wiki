@@ -51,7 +51,6 @@ oasis-node control upgrade-binary \
 #!/bin/bash
 export ENTITY_DIR=<Your/Mainnet/Entity/Folder>
 export DATA_DIR=<Your/Mainnet/NodeData/Folder>
-export ENTITY_ID=<Your_Entity_ID>
 export GENESIS_JSON=<Path/to/genesis.json>
 export RUNTIME_BINARY=<Path/to/oasis-ssvm-runtime>
 export RUNTIME_ID=000000000000000000000000000000000000000000000000000000000000ff03
