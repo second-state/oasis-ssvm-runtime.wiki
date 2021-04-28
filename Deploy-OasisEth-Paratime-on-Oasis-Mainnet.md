@@ -1,5 +1,7 @@
 # About the Oasis Cobalt Upgrade
 
+**This document is updated to fit the Oasis Cobalt Upgrade. If you are going to deploy your paratime after the Cobalt Upgrade, please check the details carefully. There are several breaking changes**
+
 The Oasis network will upgrade at 2021/04/28. If you are looking for the upgrade document. Please refer to [this page](https://github.com/second-state/oasis-ssvm-runtime/wiki/%5BAction-Required%5D-OasisEth-Mainnet-Upgrade-with-Oasis-Cobalt-Upgrade)
 
 # NOTICE
@@ -7,19 +9,16 @@ The Oasis network will upgrade at 2021/04/28. If you are looking for the upgrade
 Dear OasisEth Paratime operators,
 Before you start, please check the following information first:
 
-1. If you've joined the OasisEth MAINNET BETA network, you should follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part to **clean up the previous node data** and **upgrade your paratime software(v1.5.4)**.
-2. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
-3. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to receive the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
-4. If you deploy your paratime node before the genesis token unlocks timestamp. You may receive an error about your entity ID is not in the whitelist. That will be fine. We are going to update the whitelist at `2021/03/05 13:00:00 UTC+8` also.
-5. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
+1. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
+1. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`.
+1. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
+1. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.7.0).
+1. To join the OasisEth Paratime committee, please refer to this announcement for the detail timeline: [Join OsisEth as a node to get OETH token reward](https://github.com/second-state/oasis-ssvm-runtime/wiki/Join-OasisEth-as-a-Node-to-Get-OETH-Token-Reward).
 
-6. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.5.4).
-
-7. To join the OasisEth Paratime committee, please refer to this announcement for the detail timeline: [Join OsisEth as a node to get OETH token reward](https://github.com/second-state/oasis-ssvm-runtime/wiki/Join-OasisEth-as-a-Node-to-Get-OETH-Token-Reward).
-
-Latest update: 2021/04/26 19:00 UTC+8
+Latest update: 2021/04/28 16:46 UTC+8
 
 Updated history:
+- 2021/04/28 16:46 UTC+8, Update document for the Oasis Cobalt Upgrade.
 - 2021/04/26 19:00 UTC+8, Add Oasis Cobalt Upgrade information.
 - 2021/03/24 12:14 UTC+8, Add a link to joining process.
 - 2021/03/16 18:27 UTC+8, move the entity registration part to the first step.
@@ -152,9 +151,9 @@ Please notice that you MUST run a validator node with at least 300 ROSEs staked 
 - The coinbase address is set to `0x22aa096E896e16c0B99bdb93D6084C947c3bddAB`.
  
 - SSVM-EVMC Version: [evmc6-0.1.1](https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so)
-- Oasis-SSVM-Runtime & Gateway Version: [v1.5.4](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.5.4/oasis-ssvm-runtime.tgz)
-- Oasis-node Version(Oasis-Core-Binary): [v20.12.5](https://github.com/oasisprotocol/oasis-core/releases/download/v20.12.5/oasis_core_20.12.5_linux_amd64.tar.gz)
-- Oasis-Genesis: [mainnet 2020-11-18](https://github.com/oasisprotocol/mainnet-artifacts/releases/download/2020-11-18/genesis.json)
+- Oasis-SSVM-Runtime & Gateway Version: [v1.7.0](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.7.0/oasis-ssvm-runtime.tgz)
+- Oasis-node Version(Oasis-Core-Binary): [v21.1.1](https://github.com/oasisprotocol/oasis-core/releases/download/v21.1.1/oasis_core_21.1.1_linux_amd64.tar.gz)
+- Oasis-Genesis: [mainnet TBD](https://github.com/oasisprotocol/mainnet-artifacts/releases/tag/2021-04-28)
 
 # Recommended Hardware
 
@@ -169,8 +168,6 @@ Please remove the `DATA_DIR` folder to clean up all the node information and run
 
 Please notice that remove the `DATA_DIR` folder will also remove your previous paratime node identity. This is expected. After removing the `DATA_DIR` you will also need to update your entity registration with the new paratime node identity. And do the `oasis-node registry entity update` step again.
 
-
-**Also, you should upgrade the software version to the latest. We just released the OasisEth paratime v1.5.4 for the mainnet in a few days ago.**
 
 ```bash
 rm -rf /path/to/your/oasis-ssvm-runtime # Remove the previous version of oasis-ssvm-runtime. That is for the mainnet beta.
@@ -222,8 +219,8 @@ cd /home/user/mainnet
 
 # Oasis-Core
 wget <Oasis-Core-Binary URL, see the network parameter on the above section>
-tar zxvf oasis_core_20.12.5_linux_amd64.tar.gz
-rm oasis_core_20.12.5_linux_amd64.tar.gz
+tar zxvf oasis_core_21.1.1_linux_amd64.tar.gz
+rm oasis_core_21.1.1_linux_amd64.tar.gz
 
 # Mainnet genesis
 wget <Oasis-Genesis URL, see the network parameter on the above section>
@@ -378,7 +375,7 @@ oasis-node control status -address unix:/home/user/mainnet/node/internal.sock
 
 (output below)
 {
-  "software_version": "20.12.5",
+  "software_version": "21.1.1",
   "identity": {
     ...(omitted)...
   },
