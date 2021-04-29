@@ -153,7 +153,7 @@ Please notice that you MUST run a validator node with at least 300 ROSEs staked 
 - SSVM-EVMC Version: [evmc6-0.1.1](https://github.com/second-state/ssvm-evmc/releases/download/evmc6-0.1.1-rc1/libssvm-evmc.so)
 - Oasis-SSVM-Runtime & Gateway Version: [v1.7.0](https://github.com/second-state/oasis-ssvm-runtime/releases/download/v1.7.0/oasis-ssvm-runtime.tgz)
 - Oasis-node Version(Oasis-Core-Binary): [v21.1.1](https://github.com/oasisprotocol/oasis-core/releases/download/v21.1.1/oasis_core_21.1.1_linux_amd64.tar.gz)
-- Oasis-Genesis: [mainnet TBD](https://github.com/oasisprotocol/mainnet-artifacts/releases/tag/2021-04-28)
+- Oasis-Genesis: [mainnet 2021-04-28](https://github.com/oasisprotocol/mainnet-artifacts/releases/tag/2021-04-28)
 
 # Recommended Hardware
 
