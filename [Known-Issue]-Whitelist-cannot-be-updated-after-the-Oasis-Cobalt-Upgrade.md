@@ -6,13 +6,13 @@ Dear OasisEth node operators,
 
 ### What happens?
 
-We encountered a technical issue to add your entities back to the whitelist. There are some breaking changes related to the Oasis Paratime Configuration (Ref: [ADR 0004: Runtime Governance](https://github.com/oasisprotocol/oasis-core/blob/master/docs/adr/0004-runtime-governance.md)). However, the related issue ([cli: Add support for new runtime entity whitelist admission policy format #3626](https://github.com/oasisprotocol/oasis-core/issues/3626)) is not implemented on the Oasis-Node 21.1.1. Hence, we cannot use the current Oasis-Node CLI tool to generate a valid transaction to update the runtime information.
+We encountered a technical issue to add the entities back to the whitelist. There are some breaking changes related to the Oasis Paratime Configuration (Ref: [ADR 0004: Runtime Governance](https://github.com/oasisprotocol/oasis-core/blob/master/docs/adr/0004-runtime-governance.md)). However, the related issue ([cli: Add support for new runtime entity whitelist admission policy format #3626](https://github.com/oasisprotocol/oasis-core/issues/3626)) is not implemented on the Oasis-Node 21.1.1. Hence, we cannot use the current Oasis-Node CLI tool to generate a valid transaction to update the runtime information.
 
 Now, we are working with the Oasis Team to figure out a hotfix to add the entities back to the whitelist. The timeline is still TBD.
 
 ### For the existed OasisEth node operators
 
-We will use the snapshot whitelist to calculate the rewards. Please keep the OasisEth paratime node running, and your node will get registered and listed after we fix the above issue.
+We will use the snapshot whitelist to calculate the rewards. Please keep the OasisEth paratime node running, and your paratime node will get registered and listed after we fix the above issue.
 
 All node operators who already joined the second epoch will be listed in the third epoch by default. 
 
