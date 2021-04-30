@@ -2,7 +2,7 @@ Dear OasisEth node operators,
 
 **The whitelist update will be postponed.**
 
-### What happens
+### What happens?
 
 We encountered a technical issue to add your entities back to the whitelist. There are some breaking changes related to the Oasis Paratime Configuration (Ref: [ADR 0004: Runtime Governance](https://github.com/oasisprotocol/oasis-core/blob/master/docs/adr/0004-runtime-governance.md)). However, the related issue ([cli: Add support for new runtime entity whitelist admission policy format #3626](https://github.com/oasisprotocol/oasis-core/issues/3626)) is not implemented on the Oasis-Node 21.1.1. Hence, we cannot use the current Oasis-Node CLI tool to generate a valid transaction to update the runtime information.
 
