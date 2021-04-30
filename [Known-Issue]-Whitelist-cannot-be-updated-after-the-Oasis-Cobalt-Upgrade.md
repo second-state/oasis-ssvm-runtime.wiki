@@ -1,6 +1,8 @@
+### TL;DR
+
 Dear OasisEth node operators,
 
-**The whitelist update will be postponed.**
+**The whitelist update will be postponed due to the technical issue related to runtime update tool.**
 
 ### What happens?
 
