@@ -1,3 +1,5 @@
+## Update: a hotfix is on the way, please refer to the latest announcement: https://github.com/second-state/oasis-ssvm-runtime/wiki/%5BAction-Required%5D-OasisEth-Mainnet-Upgrade-to-fix-critical-issues-caused-by-Oasis-Cobalt-Upgrade
+
 ### TL;DR
 
 Dear OasisEth node operators,
@@ -28,5 +30,6 @@ ts=2021-04-30T02:32:18.059392477Z level=error module=cmd/consensus caller=consen
 ```
 
 ### Update History
-Last Update: 2021/04/30 12:09 UTC+8
+Last Update: 2021/05/18 17:53 UTC+8
+* 2021/05/18 17:53 UTC+8, Update the hotfix guideline
 * 2021/04/30 12:09 UTC+8, Initial Announcement
