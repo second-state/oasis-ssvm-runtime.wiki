@@ -12,12 +12,12 @@ Before you start, please check the following information first:
 1. [The OasisEth Paratime MAINNET network parameters](#current-mainnet-network-parameters) are all set.
 1. **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`.
 1. Please take 1 minute to fill out this validator info collection form if you have not filled it out. https://forms.gle/HzMqyAnaTJbtoh3G8
-1. (Updated: 2021/03/04/14:42 UTC+8) The correct runtime id should be `000000000000000000000000000000000000000000000000000000000000ff03`. If you already set the runtime ID to `000000000000000000000000000000000000000000000000000000000000ff02` , please follow the [If you have run the OasisEth Paratime mainnet beta](#if-you-have-run-the-oasiseth-paratime-mainnet-beta) part again to clean up the previous node data and upgrade your paratime software(v1.7.0).
 1. To join the OasisEth Paratime committee, please refer to this announcement for the detail timeline: [Join OsisEth as a node to get OETH token reward](https://github.com/second-state/oasis-ssvm-runtime/wiki/Join-OasisEth-as-a-Node-to-Get-OETH-Token-Reward).
 
-Latest update: 2021/04/28 16:46 UTC+8
+Latest update: 2021/05/20 15:38 UTC+8
 
 Updated history:
+- 2021/05/20 15:38 UTC+8, Update the runtime id to fix the issues caused by Oasis Cobalt Upgrade.
 - 2021/04/28 16:46 UTC+8, Update document for the Oasis Cobalt Upgrade.
 - 2021/04/26 19:00 UTC+8, Add Oasis Cobalt Upgrade information.
 - 2021/03/24 12:14 UTC+8, Add a link to joining process.
@@ -144,7 +144,7 @@ Please notice that you MUST run a validator node with at least 300 ROSEs staked 
 **The genesis token unlock timestamp is set to `2021/03/05 13:00:00 UTC+8`. If you want to join the OETH reward in the first month, please deploy your paratime node before the following timestamp `2021/03/08 13:00:00 UTC+8`.**
 
 # Current MAINNET network parameters
-- RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff03`
+- RUNTIME_ID: `000000000000000000000000000000000000000000000000000000000000ff04`
 - OASIS_SEED_NODE_ADDRESS: `E27F6B7A350B4CC2B48A6CBE94B0A02B0DCB0BF3@35.199.49.168:26656`
 - CHAIN ID: `69`
 - The genesis timestamp is set to `2021/03/05 13:00:00 UTC+8`.
@@ -398,7 +398,7 @@ oasis-node control status -address unix:/home/user/mainnet/node/internal.sock
       },
       "runtimes": [
         {
-          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wQ=",
           "version": {
             "minor": 3
           },
@@ -445,7 +445,7 @@ If your paratime node is in the working committee, you will receive more output 
 You can retrieve a list of online OasisEth Paratime Nodes via the following command:
 
 ```bash
-./oasis-node registry node list -v -a unix:/path/to/your/node/internal.sock | grep "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM="
+./oasis-node registry node list -v -a unix:/path/to/your/node/internal.sock | grep "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wQ="
 ```
 
 Then, you will get multiple OasisEth paratime nodes in this format:
@@ -476,7 +476,7 @@ Then, you will get multiple OasisEth paratime nodes in this format:
    },
    "runtimes":[
       {
-         "id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
+         "id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wQ=",
          "version":{
             "minor":3
          },
@@ -737,7 +737,7 @@ When you check the `oasis-node control status`, you can find your registration i
 (...omitted...)
       "runtimes": [
         {
-          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wM=",
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wQ=",
           "version": {
             "minor": 3
           },
