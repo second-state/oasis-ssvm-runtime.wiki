@@ -6,6 +6,10 @@
 
 **We will take a snapshot at 2021/05/27 13:00 UTC+8, if the OasisEth nodes are not registered at that time. Otherwise, the entity of inactive nodes will be removed from the whitelist.**
 
+**New runtime id is announced: `000000000000000000000000000000000000000000000000000000000000ff04`.**
+
+Last Update: 2021/05/20 14:47 UTC+8, announced the new runtime id.
+
 # What's happened
 
 ## Issue 1. Wrong logic in oasis-core
@@ -39,7 +43,7 @@ The Oasis Team had fixed this issue by [#3910](https://github.com/oasisprotocol/
 
 1. OasisEth network will suspend after 2021/05/19 12:00 UTC+8. We will wait for 3 Oasis Epoch to make sure all genesis nodes are finished at the debonding time.
 2. Backup the current OasisEth network state.
-3. Migrate the current OasisEth network state to a new runtime id (TBD, will be announced after finished the migration).
+3. Migrate the current OasisEth network state to a new runtime id `000000000000000000000000000000000000000000000000000000000000ff04`(The migration is finished, Node Operators can use this new id to start their nodes).
 4. Register a new runtime id with migrated network state.
 5. Start all genesis nodes with the new runtime id.
 6. Check if the functionalities are all good.
@@ -49,7 +53,7 @@ The Oasis Team had fixed this issue by [#3910](https://github.com/oasisprotocol/
 
 1. Stop OasisEth nodes.
 2. Replace the oasis-node binary with [Oasis-Node v21.1.2 release](https://github.com/oasisprotocol/oasis-core/releases/tag/v21.1.2)
-3. Replace the RUNTIME_ID with `TBD`. (This will be announced before 2021/05/21 17:00 UTC+8)
+3. Replace the RUNTIME_ID with `000000000000000000000000000000000000000000000000000000000000ff04`. (This will be announced before 2021/05/21 17:00 UTC+8)
 4. Restart it with the following configuration:
 
 ```bash
