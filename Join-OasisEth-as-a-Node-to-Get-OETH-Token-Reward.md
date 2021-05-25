@@ -1,5 +1,12 @@
 Dear Community,
 
+*Updated on May, 25th 2021
+
+Now the OasisEth's 4th Epoch is about to start, but it is decided that the new Node Operator application will be paused for this 4th Epoch and will be resumed before the 5th Epoch.
+
+***
+
+
 *All nodes need to take 1 min to fill out the [OasisEth Node Info Collection Form](https://forms.gle/RriWbkTbKy2kAgyp9) if you have not filled it before. 
 
 If you want to get whitelisted to run a node on OasisEth and win OETH, you can always join to get the next epoch's OETH token reward and future reward, please follow the steps:
