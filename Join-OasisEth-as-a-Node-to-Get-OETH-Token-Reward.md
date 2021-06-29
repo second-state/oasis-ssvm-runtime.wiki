@@ -1,14 +1,14 @@
-* Updated on May, 25th 2021
+* Updated on June, 28th 2021
 
 ## Current Stage
 
 Dear Community,
 
-Now the OasisEth's 4th Epoch is about to start, but it is decided that the new Node Operator application will be paused for this 4th Epoch and will be resumed before the 5th Epoch.
+Now the OasisEth's 5th Epoch is about to start, the new Node Operator application is now open.
 
 ## How to join
 
-*All nodes need to take 1 min to fill out the [OasisEth Node Info Collection Form](https://forms.gle/RriWbkTbKy2kAgyp9) if you have not filled it before. 
+*All nodes need to take 1 min to fill out the [OasisEth Node Info Collection Form](https://forms.gle/RriWbkTbKy2kAgyp9) if you have not filled it before. Please only fill it out once.
 
 If you want to get whitelisted to run a node on OasisEth and win OETH, you can always join to get the next epoch's OETH token reward and future reward, please follow the steps:
 
@@ -22,10 +22,10 @@ If you want to get whitelisted to run a node on OasisEth and win OETH, you can a
 
 OasisEth's Genesis is 2021/03/05 13:00:00 UTC+8. Therefore, The fourth epoch is from `2021/06/03 13:00:00 UTC+8` to `2021/07/03 13:00:00 UTC+8`.
 
-The fourth epoch registration starts at `***`. (Paused for 4th Epoch) You submit PR to wait to get whitelisted on 29th.
-The fourth epoch registration closes at `***`. Your PR is merged and whitelisted at the point. You have a few days to deploy following the guide.
+The fifth epoch registration starts at ``2021/06/30 13:00:00 UTC+8``. (Paused for 4th Epoch) You submit PR to wait to get whitelisted on the 30th.
+The fifth epoch registration closes at `2021/07/01 13:00:00 UTC+8`. Your PR is merged and whitelisted at the point. You have a few days to deploy following the guide.
 
-The first snapshot of forth epoch will be `2021/06/03 13:00:00 UTC+8`. If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/
+The first snapshot of the fifth epoch will be `2021/07/03 13:00:00 UTC+8`. If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/
 
 
 ## OasisEth Epoch Period
@@ -36,6 +36,8 @@ OasisEth's Genesis is `2021/03/05 13:00:00 UTC+8`.
 2. Second Epoch: `2021/04/04 13:00:00 UTC+8` ~ `2021/05/04 13:00:00 UTC+8`
 3. Third Epoch: `2021/05/04 13:00:00 UTC+8` ~ `2021/06/03 13:00:00 UTC+8`
 4. Fourth Epoch: `2021/06/03 13:00:00 UTC+8` ~ `2021/07/03 13:00:00 UTC+8`
+5. Fourth Epoch: `2021/07/03 13:00:00 UTC+8` ~ `2021/08/02 13:00:00 UTC+8`
+
 
 
 ## FAQ
