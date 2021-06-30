@@ -4,7 +4,7 @@
 
 Dear Community,
 
-Now the OasisEth's 5th Epoch is about to start, the new Node Operator application is now open. Thank you for the waiting. 
+Now the OasisEth's 5th Epoch is about to start, the new Node Operator application is now open. Thank you for the waiting. We will add those Nodes that have already applied last month but haven't been added due to the previous Oasis Mainnet bug.
 
 We have got the feedback from the community that before the registration and deployment time is not enough, so we will be open for applications, starting with the next epoch. i.e. the sixth epoch. It will be open every 3-month instead of 1 month like before.
 
@@ -14,7 +14,7 @@ We have got the feedback from the community that before the registration and dep
 
 If you want to get whitelisted to run a node on OasisEth and win OETH, you can always join to get the next epoch's OETH token reward and future reward, please follow the steps:
 
-1. Submit a pull request to our [Oasis-SSVM-Paratime-Entities repository](https://github.com/second-state/oasis-ssvm-paratime-entities) 7 days before each epoch starts. And the submission will be closed 5 days before each epoch starts. If you had submitted a pull request before and got removed, please create another pull request.
+1. Submit a pull request to our [Oasis-SSVM-Paratime-Entities repository](https://github.com/second-state/oasis-ssvm-paratime-entities) 30 days before the epoch starts. And the submission will be closed 10 days before the next epoch starts. And the next round will be another 3 epochs later. If you had submitted a pull request before and got removed, please create another pull request.
 2. Once your pull request got merged, your entity ID will be whitelisted when the submission closes. Then, node operators must deploy their paratime node as soon as possible by following the deployment instructions: [Deploy OasisEth Paratime on Oasis Mainnet](https://github.com/second-state/oasis-ssvm-runtime/wiki/Deploy-OasisEth-Paratime-on-Oasis-Mainnet).
 3. We will take a snapshot at 13:00pm UTC+8 on the first day of each epoch. If your paratime node is not online and running when the snapshot is taken, your entity ID will be removed from the whitelist, and you have to wait for the next epoch to join.
 
