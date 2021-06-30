@@ -24,10 +24,10 @@ If you want to get whitelisted to run a node on OasisEth and win OETH, you can a
 
 OasisEth's Genesis is 2021/03/05 13:00:00 UTC+8. Therefore, The fourth epoch is from `2021/06/03 13:00:00 UTC+8` to `2021/07/03 13:00:00 UTC+8`.
 
-The Sixth epoch registration starts at ``2021/07/10 13:00:00 UTC+8``. (Paused for 4th Epoch) You submit PR to wait to get whitelisted on the 30th.
-The Sixth epoch registration closes at `2021/07/30 13:00:00 UTC+8`. Your PR is merged and whitelisted at the point. You have a few days to deploy following the guide.
+The Sixth epoch registration starts at ``2021/07/12 13:00:00 UTC+8``. (Paused for 5th Epoch) You submit PR to wait to get whitelisted on the 30th.
+The Sixth epoch registration closes at `2021/07/23 13:00:00 UTC+8`. Your PR is merged and whitelisted at the point.
 
-The first snapshot of the Sixth epoch will be `2021/08/01 13:00:00 UTC+8`. If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/
+The first snapshot of the Sixth epoch will be `2021/08/02 13:00:00 UTC+8`. If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/
 
 
 ## OasisEth Epoch Period
