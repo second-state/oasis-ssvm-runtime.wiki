@@ -4,7 +4,7 @@
 
 Dear Community,
 
-The new Node Operator application will be open every 3-month. Thank you for the waiting. 
+The new Node Operator application will be open every 3-month. Thank you for the waiting. The next epoch registration is TBD.
 
 ## How to join
 
