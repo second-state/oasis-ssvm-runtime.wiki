@@ -1,12 +1,10 @@
-* Updated on June, 30th 2021
+* Updated on August, 6th 2021
 
 ## Current Stage
 
 Dear Community,
 
-Now the OasisEth's 5th Epoch is about to start, the new Node Operator application is now open. Thank you for the waiting. We will add those Nodes that have already applied last month but haven't been added due to the previous Oasis Mainnet bug.
-
-We have got the feedback from the community that before the registration and deployment time is not enough, so we will be open for applications, starting with the next epoch. i.e. the sixth epoch. It will be open every 3-month instead of every 1 month like before.
+The new Node Operator application will be open every 3-month. Thank you for the waiting. 
 
 ## How to join
 
@@ -20,12 +18,10 @@ If you want to get whitelisted to run a node on OasisEth and win OETH, you can a
 
 ### Detailed timeline of the current epoch:
 
-**The Fifth epoch registration is paused as mentioned above.**
+OasisEth's Genesis is 2021/03/05 13:00:00 UTC+8. Therefore, The Sixth epoch is from `2021/08/02 13:00:00 UTC+8` to `2021/09/01 13:00:00 UTC+8`.
 
-OasisEth's Genesis is 2021/03/05 13:00:00 UTC+8. Therefore, The fourth epoch is from `2021/06/03 13:00:00 UTC+8` to `2021/07/03 13:00:00 UTC+8`.
-
-The Sixth epoch registration starts at ``2021/07/12 13:00:00 UTC+8``. (Paused for 5th Epoch) You submit PR to wait to get whitelisted on the 30th.
-The Sixth epoch registration closes at `2021/07/23 13:00:00 UTC+8`. Your PR is merged and whitelisted at the point.
+The next epoch registration starts at ``TBD``. (Every three month since Sixth epoch registration) You submit PR to wait to get whitelisted on the 30th.
+The next epoch registration closes at `TBD`. Your PR is merged and whitelisted at the point.
 
 The first snapshot of the Sixth epoch will be `2021/08/02 13:00:00 UTC+8`. If your steps are correct, you node should be registered and displayed here http://status.oasiseth.org/
 
@@ -40,8 +36,6 @@ OasisEth's Genesis is `2021/03/05 13:00:00 UTC+8`.
 4. Fourth Epoch: `2021/06/03 13:00:00 UTC+8` ~ `2021/07/03 13:00:00 UTC+8`
 5. Fifth Epoch: `2021/07/03 13:00:00 UTC+8` ~ `2021/08/02 13:00:00 UTC+8`
 6. Sixth Epoch: `2021/08/02 13:00:00 UTC+8` ~ `2021/09/01 13:00:00 UTC+8`
-
-
 
 
 ## FAQ
