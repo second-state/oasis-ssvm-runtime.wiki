@@ -4,4 +4,4 @@ As seen, after the major upgrade of the Oasis mainnet in early September, the OE
 
 2 For the immediate future, we will focus on providing Wasm dev tools for Oasis’s confidential computing ParaTime at this time so that Solidity contracts can deploy on those ParaTimes.
 
-Note: The hackathon winners and all the OETH holders will not be able to check their OETH balances and the validators will not be receiving any OETH reward before the re-launch in the future.
+Note: The hackathon winners and all the OETH holders will not be able to check their OETH balances and the validators will not be receiving any OETH reward before the resumption in the future.
